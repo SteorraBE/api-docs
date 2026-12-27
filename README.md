@@ -1,14 +1,41 @@
 # Steorra Plugin API 1.1
 
-[Live documentation](https://api-docs-xi.vercel.app/) · [Timings viewer](https://api-docs-xi.vercel.app/timings/)
+[Live documentation](https://api-docs-xi.vercel.app/) · [Plugins](https://api-docs-xi.vercel.app/plugins/) · [Timings viewer](https://api-docs-xi.vercel.app/timings/)
 
 ## Deploy on Vercel
 
 Import [SteorraBE/api-docs](https://github.com/SteorraBE/api-docs) into Vercel. Leave Root Directory at the repository root (`.`). For the standalone ZIP, extract it first and use the directory containing `vercel.json` as the project root.
 
-Choose the Other preset, leave the build command empty, and deploy. The configuration serves the prebuilt `public` directory at the domain root. Keep both files in `public/downloads` alongside their license. No secrets, database, or server process are required.
+Choose the Other preset, leave the build command empty, and deploy. The configuration serves the prebuilt `public` directory at the domain root. Keep both files in `public/downloads` alongside their license. The static documentation works without credentials. Enable plugin submissions and staff reviews using the setup below.
 
 See [Vercel build settings](https://vercel.com/docs/builds/configure-a-build).
+
+## Plugin directory setup
+
+The [plugin directory](https://api-docs-xi.vercel.app/plugins/) uses the Node.js function in `api/plugins.js`. Deploy the repository root, including `api/` and `public/`. A static preview shows the layout and form with submissions disabled.
+
+1. [Register a GitHub OAuth app](https://github.com/settings/applications/new) with homepage `https://api-docs-xi.vercel.app` and callback `https://api-docs-xi.vercel.app/api/plugins/`. Keep the trailing slash on the callback. Use the same production domain throughout.
+2. Create a dedicated [Upstash Redis database](https://console.upstash.com/). Use its REST URL and read/write REST token. Keep eviction disabled to retain reviews.
+3. In Vercel, open the project settings and add the following production environment variables. Keep credentials out of source control, frontend assets and chat.
+4. Redeploy and sign in from Plugins. Check that the owner sees **Review queue** and **History**. Test a submission with a separate account. Check visibility while signed out before and after approval.
+
+| Variable | Value |
+| --- | --- |
+| `PLUGIN_SITE_ORIGIN` | `https://api-docs-xi.vercel.app` without a trailing slash |
+| `PLUGIN_OWNER_ID` | Your numeric GitHub user ID |
+| `PLUGIN_STAFF_IDS` | Optional comma-separated numeric GitHub user IDs |
+| `GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
+| `GITHUB_CLIENT_SECRET` | GitHub OAuth app secret |
+| `UPSTASH_REDIS_REST_URL` | Dedicated database REST URL |
+| `UPSTASH_REDIS_REST_TOKEN` | Dedicated database REST token |
+
+Find the numeric `id` at `https://api.github.com/users/USERNAME`. Update the staff allowlist and redeploy to grant or revoke access. Roles are checked server-side on each request. Both staff and owner can approve, reject and unpublish. Any signed-in GitHub user can submit. Sessions expire after eight hours. The function uses the GitHub token to identify the user and stores only the user ID and login in the session.
+
+### Reviewing releases
+
+Open the tagged source and release, check the submitter, inspect the code, and verify the JAR and API version before approving. Anyone can submit a public release. The submitter may differ from the original author. The service checks the release asset ID and available digest again when approving. Direct GitHub links can change after approval. Prefer immutable releases and compare the downloaded file against the displayed digest. The service does not scan or execute uploaded code.
+
+Rejections and removals need a reason that the submitter can read. Approved releases appear immediately after refresh. Each version has its own listing. To replace a release at the same URL, unpublish it before resubmission. The service retains review history and limits the directory to 1,000 total submissions including archived decisions. Each user has 12 submission attempts per hour. GitHub public API rate limits also apply.
 
 ## Shared reports
 

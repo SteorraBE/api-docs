@@ -62,15 +62,15 @@ def page(key,content,desc,name=''):
     folder.mkdir(exist_ok=True,parents=True)
     section=key.split('/')[0]
     title=name or titles[section]
-    tab=section if section in ['reference','examples','timings','converter'] else ''
-    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('timings','Timings'),('converter','Converter')])
+    tab=section if section in ['reference','examples','timings','converter','plugins'] else ''
+    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('plugins','Plugins'),('timings','Timings'),('converter','Converter')])
     menu=''
     for group,items in groups:
         menu+=f'<div class="navgroup"><h3>{group}</h3>'
         for k,t,i in items:
             menu+=f'<a class="{"current" if section==k else ""}" href="{url(k)}">{ic(i)}{t}</a>'
         menu+='</div>'
-    if key:
+    if key and section!='plugins':
         top='API reference' if section=='reference' and name else 'Documentation'
         up='/reference/' if top=='API reference' else '/'
         crumbs=f'<div class="crumb"><a href="{up}">{top}</a>{ic("chevron-right")}{title}</div>'
@@ -128,6 +128,10 @@ public final class Welcome extends Plugin {
 }''','Welcome.java')+'</section>'
 page('',home,desc)
 search=[]
+plugins=Path('plugins.html').read_text(encoding='utf8')
+plugins=re.sub(r'@([a-z-]+)@',lambda m:ic(m.group(1)),plugins)
+page('plugins',plugins,'Browse approved SteorraBE plugins, submit a GitHub release and track staff reviews.', 'Plugins')
+search.append(['Plugin directory','Community','/plugins/','Browse download submit approve plugins staff review GitHub'])
 converter=Path('converter.html').read_text(encoding='utf8')
 for icon in ['earth','arrow-up','arrow-right','download','shield-check','file-box','refresh-cw']:
     converter=converter.replace('@'+icon+'@',ic(icon))
@@ -233,6 +237,6 @@ for name,(pkg,decl) in types.items():
 print(len(types),'types,',len(search),'search records')
 
 with zipfile.ZipFile(dist/'Steorra-API-1.1-Vercel.zip','w',zipfile.ZIP_DEFLATED) as bundle:
-    for file in [Path('vercel.json'),Path('README.md'),*sorted(out.rglob('*'))]:
+    for file in [Path('vercel.json'),Path('README.md'),Path('api/plugins.js'),*sorted(out.rglob('*'))]:
         if file.is_file():
             bundle.write(file,file.as_posix())

@@ -1,0 +1,46 @@
+<link rel="stylesheet" href="/assets/plugins.css">
+<script defer src="/assets/plugins.js"></script>
+<section id="plugins">
+<div class="phero">
+<div><div class="plabel">@puzzle@ STEORRABE COMMUNITY</div>
+<h1>Plugin directory</h1>
+<p>Find staff-reviewed plugins for your SteorraBE server or share a release of your own.</p>
+<div class="prow"><button id="submitPlugin" class="btn primary">@package@ Submit a plugin</button>
+<a class="btn" href="/quickstart/">Build a plugin @arrow-up-right@</a></div></div>
+<img src="/assets/island.svg" alt="" width="268" height="210"></div>
+<div id="pnotice" role="status"></div>
+<div class="prow pbar">
+<nav aria-label="Plugin views" class="prow" id="pviews">
+<button data-view="browse" aria-pressed="true">Browse</button>
+<button data-view="mine" hidden>My submissions</button>
+<button data-view="review" hidden>Review queue <span id="pcount"></span></button>
+<button data-view="history" hidden>History</button></nav>
+<div class="prow" id="paccount"><span id="puser"></span><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button></div>
+</div>
+<section id="pformpanel" hidden>
+<div class="prow pspread"><h2>Submit a plugin</h2><button id="cancelPlugin">Close</button></div>
+<p>Sign in with GitHub to submit a public release. Your GitHub username will appear on the listing. Staff review every release before it goes live.</p>
+<form id="pform">
+<label>Plugin name<input name="name" required minlength="2" maxlength="48" placeholder="Plugin name"></label>
+<label>Category<select name="category" required><option value="">Choose a category</option></select></label>
+<label class="pwide">Short description<textarea rows="3" required minlength="20" maxlength="320" name="description" placeholder="What does your plugin do?"></textarea></label>
+<label>Steorra API version<input required name="api" maxlength="16" value="1.1"></label>
+<label>GitHub release JAR<input name="url" type="url" required maxlength="420" placeholder="https://github.com/…/releases/download/v1.0/Plugin.jar"></label>
+<small class="pwide">Copy the .jar asset link from GitHub Releases. The source link and version come from the same repository and tag.</small>
+<div class="prow pwide"><button class="btn primary" id="psend" disabled>Submit for review @arrow-right@</button><span id="pformstatus"></span></div>
+</form></section>
+<div class="ptools">
+<label class="pquery">@search@<input type="search" id="psearch" placeholder="Search plugins or authors" aria-label="Search plugins or authors"></label>
+<select id="pcategory" aria-label="Filter by category"><option value="">All categories</option></select>
+<select id="psort" aria-label="Sort plugins"><option value="recent">Newest first</option><option value="name">Name A–Z</option></select>
+<button id="preload" aria-label="Refresh directory" title="Refresh directory">@refresh-cw@</button></div>
+<div id="pmeta" aria-live="polite"></div>
+<div id="plist"></div>
+<div id="pempty" hidden><span class="picon">@package-open@</span><h2></h2><p></p><button id="pclear" class="btn" hidden>Clear filters</button></div>
+<section class="pdev prow"><span class="picon">@code-xml@</span><div><strong>Building your first plugin?</strong><p>Start with a working command, a form and player preferences.</p></div><a href="https://github.com/SteorraBE/example-plugin" class="btn">@github@ Example plugin @arrow-up-right@</a></section>
+<template id="ptemplate"><article class="pentry">
+<div class="prow"><span class="picon">@package@</span><div class="phead"><h2></h2><small></small></div><span class="pbadge"></span></div>
+<p class="pdesc"></p><div class="pdetails"></div>
+<div class="prow plinks"><a class="psource" target="_blank" rel="noopener noreferrer">@github@ Source</a><a class="prelease" target="_blank" rel="noopener noreferrer">Release @external-link@</a><a class="btn pdownload">@download@ JAR</a></div>
+<div class="padmin"></div></article></template>
+</section>
