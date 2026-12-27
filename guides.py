@@ -225,7 +225,9 @@ api.listen(PlayerJoinEvent.class, event -> {
 A [Sidebar](/reference/Sidebar/) has a nonblank title and up to 15 lines. Call `clearSidebar(player.uniqueId())` when it's no longer needed.
 
 ## Change worlds
-Call `api.server().world("arena")` and handle the empty result if that world is unavailable. Pass a loaded [World](/reference/World/) to `transferPlayer`. Its future resolves to a boolean. Avoid changing a player's location directly during a dimension transfer.
+Look up the destination with `api.server().world("arena")` just before the transfer. Handle an empty result if the world is unavailable. The server manages the lifetime of each [World](/reference/World/). Leave it open when your plugin finishes using it.
+
+Pass the destination to [transferPlayer](/reference/PluginServer/#transferPlayer) and check the boolean result of the returned future. The server calls [WorldManager.isRegistered](/reference/WorldManager/#isRegistered) for you. If the world was unloaded and replaced, a transfer using the old reference resolves to `false` even when the replacement has the same UUID. Look up the world again before retrying.
 
 ## World rules
 Read `world.rules()` for the border radius, daylight and weather cycles, fire ticks, fall damage and natural regeneration. Changes through `world.setRules(...)` affect the whole world. Apply changes on the tick thread. See [WorldRules](/reference/WorldRules/).'''),

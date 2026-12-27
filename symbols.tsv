@@ -940,6 +940,7 @@ com.jaiden.steorra.api.world	WorldManager	Constructors	WorldManager	WorldManager
 com.jaiden.steorra.api.world	WorldManager	Methods	register	void register(World world)
 com.jaiden.steorra.api.world	WorldManager	Methods	find	Optional<World> find(String name)
 com.jaiden.steorra.api.world	WorldManager	Methods	find	Optional<World> find(UUID id)
+com.jaiden.steorra.api.world	WorldManager	Methods	isRegistered	boolean isRegistered(World world)
 com.jaiden.steorra.api.world	WorldManager	Methods	world	World world(String name)
 com.jaiden.steorra.api.world	WorldManager	Methods	worlds	Collection<World> worlds()
 com.jaiden.steorra.api.world	WorldManager	Methods	defaultWorld	World defaultWorld()

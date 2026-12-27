@@ -218,6 +218,8 @@ for name,(pkg,decl) in types.items():
             if group!='Constructors' and counts[key]==1:search.append([title,group[:-1],url(target)+'#'+anchor,sig])
             text=linktypes(sig,name)
             note=methodnotes.get(key) if name=='PluginContext' else None
+            if (name,key)==('WorldManager','isRegistered'):
+                note='Returns true only for the exact World instance registered under its UUID. A null argument, an unloaded world, or an older instance with the same UUID returns false. The check does not keep the world loaded.'
             content+=f'<div class="ref" id="{anchor}"><a class="anchor" aria-label="Link to {key}" href="#{anchor}">{ic("link")}</a>{text}'+(f'<p>{note}</p>' if note else '')+'</div>'
     content+=f'<div class="pager">{mini("/reference/#"+section,"Back to "+section)}</div>'
     page(target,content,esc(notes.get(name,pkg)),name)
