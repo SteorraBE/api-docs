@@ -1,0 +1,5 @@
+!public/downloads/steorra-api-1.1.jar
+__pycache__/
+.vercel/
+
+/dist/

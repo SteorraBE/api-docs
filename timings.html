@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/assets/timings.css">
+<script defer src="/assets/timings.js"></script>
+<div id="viewer">
+<div id="loading" role="status" hidden>Loading report from mclo.gs…</div>
+<section id="importer">
+<div id="drop">
+<div class="tools"><label for="report">@activity@ Report text</label><button id="demo">Try sample report @arrow-right@</button></div>
+<textarea id="report" spellcheck="false" autocomplete="off" maxlength="2097152" placeholder="Paste the report here or drop a .txt file…"></textarea>
+<div class="tools">
+<div class="actions"><button class="btn primary" id="analyze">View report @arrow-right@</button><button class="btn" id="openfile">@file-text@ Open file</button></div>
+<input type="file" id="picker" accept=".txt,.log,text/plain" hidden>
+<small>@shield-check@ Processed in this browser</small>
+</div>
+<div role="alert" id="problem"></div>
+</div>
+<h2>Capture a report</h2>
+<ol><li>Run <code>/timings on</code> to start a fresh recording.</li>
+<li>Reproduce the slowdown, then run <code>/timings off</code> to pause sampling.</li>
+<li>Run <code>/timings paste</code> to upload the report to mclo.gs and open the viewer link it returns. To keep the report local, use <code>/timings report</code> and paste the output here.</li></ol>
+</section>
+<section id="dashboard" hidden>
+<div class="tools"><strong id="window"></strong><button id="reset">@refresh-cw@ Change report</button></div>
+<div id="metrics"></div>
+<div id="details"></div>
+<div class="tools"><h2>Section breakdown</h2><input id="sections" type="search" placeholder="Filter sections…" aria-label="Filter sections"></div>
+<small>Times are in milliseconds. Each bar shows the share of its own group. Parent sections include their children.</small>
+<div id="groups"></div>
+</section>
+</div>
