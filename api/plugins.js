@@ -3,6 +3,7 @@ const {randomBytes, randomUUID, createHash} = require('node:crypto')
 const env = process.env
 const categories = ['Administration','Chat','Economy','Gameplay','Protection','Utilities','Worlds','Other']
 const catalog = 'steorra:plugins:v1'
+const profilesKey = 'steorra:profiles:v1'
 const token = () => randomBytes(32).toString('base64url')
 const key = value => createHash('sha256').update(value).digest('base64url')
 const fail = (status, message) => { throw Object.assign(new Error(message), {status}) }
@@ -88,12 +89,14 @@ async function verifyRelease(url) {
 
 function publicEntry(p) {
   const {id,name,description,category,api,repo,tag,url,digest,author,reviewed}=p
-  return {id,name,description,category,api,repo,tag,url,digest,author,reviewed}
+  return {id,name,description,category,api,repo,tag,url,digest,author,reviewed,profileId:p.authorId,overview:p.overview || ''}
 }
 
 async function create(body,user) {
   const name=field(body.name,'Plugin name',2,48)
   const description=field(body.description,'Description',20,320)
+  const overview=typeof body.overview==='string'?body.overview.trim().replaceAll('\r\n','\n'):''
+  check(overview.length<=1200 && !/[\x00-\x09\x0b-\x1f\x7f]/.test(overview),400,'Use up to 1200 characters of plain text for the overview.')
   const api=field(body.api,'API version',3,16)
   check(/^\d+\.\d+(?:\.\d+)?$/.test(api),400,'Enter a numeric API version such as 1.1.')
   check(categories.includes(body.category),400,'Choose a category.')
@@ -102,7 +105,7 @@ async function create(body,user) {
   const attempts=await redis('EVAL', "local n=redis.call('INCR', KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],3600) end; return n",1,quota)
   check(attempts<=12,429,'Submission limit reached. Try again in an hour.')
   const release=await verifyRelease(url)
-  const entry={id:randomUUID(),name,description,category:body.category,api,url,...release,
+  const entry={id:randomUUID(),name,description,overview,category:body.category,api,url,...release,
     author:user.login,authorId:user.id,created:Date.now(),status:'pending',revision:1}
   const saved=await redis('EVAL',`
     if redis.call('HLEN',KEYS[1]) >= 1000 then return -1 end
@@ -167,16 +170,28 @@ module.exports = async function handler(req,res) {
         else if (user && p.authorId===user.id) entries.push({...publicEntry(p),status:p.status,reason:p.reason,created:p.created,authorId:user.id})
         else if (p.status==='approved') entries.push({...publicEntry(p),status:p.status})
       }
-      return res.json({configured:true,user:user?{...user,role:role(user.id)}:null,entries})
+      const ids=new Set(entries.filter(p=>p.status==='approved').map(p=>p.profileId || p.authorId))
+      if(user) ids.add(user.id)
+      const profiles={}
+      if(ids.size){
+        const rows=await redis('HMGET',profilesKey,...ids)
+        Array.from(ids).forEach((id,i)=>{ if(rows[i]) profiles[id]=JSON.parse(rows[i]) })
+      }
+      return res.json({configured:true,profiles,user:user?{...user,role:role(user.id)}:null,entries})
     }
     check(req.method==='POST',405,'Method not allowed.')
     check(req.headers.origin===origin && req.headers['content-type']?.split(';')[0]==='application/json',403,'Invalid request origin.')
     check(user,401,'Sign in again to continue.')
     const body=req.body
-    check(body && typeof body==='object' && JSON.stringify(body).length<=2400,400,'Invalid request.')
+    check(body && typeof body==='object' && JSON.stringify(body).length<=6500,400,'Invalid request.')
     if (body.action==='logout') {
       await redis('DEL',sessionKey(sid))
       res.setHeader('Set-Cookie',cookie('session','',0))
+    } else if (body.action==='profile') {
+      const display=field(body.display,'Display name',0,40)
+      const bio=field(body.bio,'Bio',0,200)
+      if(display || bio) await redis('HSET',profilesKey,user.id,JSON.stringify({display,bio}))
+      else await redis('HDEL',profilesKey,user.id)
     } else if (body.action==='submit') await create(body,user)
     else if (['approve','reject','unpublish'].includes(body.action)) await review(body,user)
     else fail(400,'Unknown action.')

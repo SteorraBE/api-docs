@@ -31,11 +31,21 @@ The [plugin directory](https://api-docs-xi.vercel.app/plugins/) uses the Node.js
 
 Find the numeric `id` at `https://api.github.com/users/USERNAME`. Update the staff allowlist and redeploy to grant or revoke access. Roles are checked server-side on each request. Both staff and owner can approve, reject and unpublish. Any signed-in GitHub user can submit. Sessions expire after eight hours. The function uses the GitHub token to identify the user and stores only the user ID and login in the session.
 
+### Browsing projects and profiles
+
+Browse by category, search by creator or repository, or choose an API version to see compatible releases. A filtered card opens the matching version. The **Saved** tab uses local browser storage on this device. Bookmarks survive sign-out and do not sync across devices.
+
+Open a project to view its overview, supported API versions, tagged source, JAR and approval dates. Select a version to share its link. To update your own project, choose **Submit new version** and provide another GitHub Releases JAR from the same repository. Staff review the new submission separately.
+
+Sign in and select your handle to edit your display name and short bio. The site stores these fields in Redis under your GitHub user ID. It displays unreviewed profile text alongside your GitHub handle and avatar. A profile is public only while it has at least one approved release. Your private submissions and review notes stay out of the public profile.
+
+For a local design preview, serve the public folder on localhost and open `/plugins/?preview=1`. This shows labeled sample listings when the API is unconfigured. Downloads and sign-in are disabled in the preview.
+
 ### Reviewing releases
 
 Open the tagged source and release, check the submitter, inspect the code, and verify the JAR and API version before approving. Anyone can submit a public release. The submitter may differ from the original author. The service checks the release asset ID and available digest again when approving. Direct GitHub links can change after approval. Prefer immutable releases and compare the downloaded file against the displayed digest. The service does not scan or execute uploaded code.
 
-Rejections and removals need a reason that the submitter can read. Approved releases appear immediately after refresh. Each version has its own listing. To replace a release at the same URL, unpublish it before resubmission. The service retains review history and limits the directory to 1,000 total submissions including archived decisions. Each user has 12 submission attempts per hour. GitHub public API rate limits also apply.
+Rejections and removals need a reason that the submitter can read. Approved releases appear immediately after refresh. Each version has its own review decision. Approved versions from the same GitHub user ID, repository and plugin name share one project page. The most recently approved release appears first. To replace a release at the same URL, unpublish it before resubmission. The service retains review history and limits the directory to 1,000 total submissions including archived decisions. Each user has 12 submission attempts per hour. GitHub public API rate limits also apply.
 
 ## Shared reports
 

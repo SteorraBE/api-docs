@@ -2,20 +2,19 @@
 <script defer src="/assets/plugins.js"></script>
 <section id="plugins">
 <div class="phero">
-<div><div class="plabel">@puzzle@ STEORRABE COMMUNITY</div>
-<h1>Plugin directory</h1>
-<p>Find staff-reviewed plugins for your SteorraBE server or share a release of your own.</p>
-<div class="prow"><button id="submitPlugin" class="btn primary">@package@ Submit a plugin</button>
-<a class="btn" href="/quickstart/">Build a plugin @arrow-up-right@</a></div></div>
-<img src="/assets/island.svg" alt="" width="268" height="210"></div>
+<div><h1>Explore plugins</h1><p>Discover community projects for SteorraBE.</p></div>
+<div class="prow"><a class="btn" href="/quickstart/">@code-xml@ Developer guide</a>
+<button id="submitPlugin" class="btn primary">@package@ Submit plugin</button></div>
+</div>
+<div id="pdemo" hidden>Local preview · Sample projects and profiles · Downloads disabled</div>
 <div id="pnotice" role="status"></div>
 <div class="prow pbar">
 <nav aria-label="Plugin views" class="prow" id="pviews">
-<button data-view="browse" aria-pressed="true">Browse</button>
+<button data-view="browse" aria-pressed="true">@compass@ Discover</button><button data-view="saved">@book-marked@ Saved</button>
 <button data-view="mine" hidden>My submissions</button>
 <button data-view="review" hidden>Review queue <span id="pcount"></span></button>
 <button data-view="history" hidden>History</button></nav>
-<div class="prow" id="paccount"><span id="puser"></span><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button></div>
+<div class="prow" id="paccount"><a id="puser" hidden></a><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button></div>
 </div>
 <section id="pformpanel" hidden>
 <div class="prow pspread"><h2>Submit a plugin</h2><button id="cancelPlugin">Close</button></div>
@@ -24,20 +23,31 @@
 <label>Plugin name<input name="name" required minlength="2" maxlength="48" placeholder="Plugin name"></label>
 <label>Category<select name="category" required><option value="">Choose a category</option></select></label>
 <label class="pwide">Short description<textarea rows="3" required minlength="20" maxlength="320" name="description" placeholder="What does your plugin do?"></textarea></label>
+<label class="pwide">Project overview (optional)<textarea name="overview" maxlength="1200" rows="5" placeholder="Features, setup instructions and commands. Use plain text."></textarea></label>
 <label>Steorra API version<input required name="api" maxlength="16" value="1.1"></label>
 <label>GitHub release JAR<input name="url" type="url" required maxlength="420" placeholder="https://github.com/…/releases/download/v1.0/Plugin.jar"></label>
 <small class="pwide">Copy the .jar asset link from GitHub Releases. The source link and version come from the same repository and tag.</small>
 <div class="prow pwide"><button class="btn primary" id="psend" disabled>Submit for review @arrow-right@</button><span id="pformstatus"></span></div>
 </form></section>
+<div id="pdetail" hidden></div>
+<div id="pbrowser">
+<div class="pfilters">
+<div class="prow pspread"><strong>@list-filter@ Filters</strong><button id="preset">Reset</button></div>
+<h3>Categories</h3><div id="pcategories"></div>
+<label for="pversion">API version</label><select id="pversion"><option value="">All versions</option></select>
+</div>
+<div class="presults">
 <div class="ptools">
-<label class="pquery">@search@<input type="search" id="psearch" placeholder="Search plugins or authors" aria-label="Search plugins or authors"></label>
-<select id="pcategory" aria-label="Filter by category"><option value="">All categories</option></select>
-<select id="psort" aria-label="Sort plugins"><option value="recent">Newest first</option><option value="name">Name A–Z</option></select>
+<label class="pquery">@search@<input type="search" id="psearch" placeholder="Search plugins or creators" aria-label="Search plugins or authors"></label>
 <button id="preload" aria-label="Refresh directory" title="Refresh directory">@refresh-cw@</button></div>
-<div id="pmeta" aria-live="polite"></div>
+<div class="prow pspread psummary"><div id="pmeta" aria-live="polite"></div>
+<div class="prow"><select id="psort" aria-label="Sort plugins"><option value="recent">Last updated</option><option value="name">Name A–Z</option><option value="versions">Most versions</option></select>
+<div id="pmode"><button aria-label="List view" aria-pressed="true">@align-left@</button><button aria-label="Grid view" aria-pressed="false">@layout-grid@</button></div></div></div>
 <div id="plist"></div>
 <div id="pempty" hidden><span class="picon">@package-open@</span><h2></h2><p></p><button id="pclear" class="btn" hidden>Clear filters</button></div>
+</div></div>
 <section class="pdev prow"><span class="picon">@code-xml@</span><div><strong>Building your first plugin?</strong><p>Start with a working command, a form and player preferences.</p></div><a href="https://github.com/SteorraBE/example-plugin" class="btn">@github@ Example plugin @arrow-up-right@</a></section>
+<template id="ptiles">@layers@@settings@@text-cursor-input@@database@@pickaxe@@shield@@zap@@earth@@box@@book-marked@@arrow-left@@github@@download@@calendar-clock@@package@@user-round@@arrow-right@</template>
 <template id="ptemplate"><article class="pentry">
 <div class="prow"><span class="picon">@package@</span><div class="phead"><h2></h2><small></small></div><span class="pbadge"></span></div>
 <p class="pdesc"></p><div class="pdetails"></div>
