@@ -248,6 +248,20 @@ com.jaiden.steorra.api.event	PlayerItemDropEvent	type	PlayerItemDropEvent	class 
 com.jaiden.steorra.api.event	PlayerItemDropEvent	Constructors	PlayerItemDropEvent	PlayerItemDropEvent(SteorraPlayer player, BuildingInventory.Stack item)
 com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	player	SteorraPlayer player()
 com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	type	PlayerInteractEntityEvent	class PlayerInteractEntityEvent extends Event
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Constructors	PlayerInteractEntityEvent	PlayerInteractEntityEvent(SteorraPlayer player, long targetRuntimeId, String entityType, PlayerInteractEntityEvent.Action action, int slot, int itemId)
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	targetRuntimeId	long targetRuntimeId()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	action	PlayerInteractEntityEvent.Action action()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	slot	int slot()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	itemId	int itemId()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	type	PlayerInteractEntityEvent.Action	enum PlayerInteractEntityEvent.Action
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Methods	values	static PlayerInteractEntityEvent.Action[] values()
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Methods	valueOf	static PlayerInteractEntityEvent.Action valueOf(String name)
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	INTERACT	static final PlayerInteractEntityEvent.Action INTERACT
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	ITEM_INTERACT	static final PlayerInteractEntityEvent.Action ITEM_INTERACT
+com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	NPC_OPEN	static final PlayerInteractEntityEvent.Action NPC_OPEN
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	type	PlayerHotbarChangeEvent	class PlayerHotbarChangeEvent extends Event
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Constructors	PlayerHotbarChangeEvent	PlayerHotbarChangeEvent(SteorraPlayer player, int before, int after)
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Methods	player	SteorraPlayer player()

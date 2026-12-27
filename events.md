@@ -64,6 +64,7 @@ The existing `PlayerBlockBreakEvent`, `PlayerBlockPlaceEvent`, and `PlayerBlockI
 | `EntityDespawnEvent` | Active, after mob removal |
 | `EntityTargetEvent` | Active, cancellable, when a zombie selects a new player target |
 | `EntityExplodeEvent` | Active, cancellable, before primed TNT detonates |
+| `PlayerInteractEntityEvent` | Fires for a validated main-hand interaction with a visible, reachable player or mob. `action()` distinguishes `INTERACT`, `ITEM_INTERACT` and `NPC_OPEN` for custom entities. Cancel to prevent built-in feeding. Attacks use the damage events. |
 | `PlayerThrowEvent` | Fires for pearls and splash potions. Cancel when `launched()` is false to prevent use. When true, the throw has succeeded and the event is informational. |
 | `ProjectileHitEvent` | Active, cancellable, before an arrow, pearl or splash potion hits a block, mob or player |
 | `SpawnerSpawnEvent` | Active, cancellable, before a configured mob spawner creates a mob |
