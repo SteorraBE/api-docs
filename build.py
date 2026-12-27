@@ -132,7 +132,7 @@ converter=Path('converter.html').read_text(encoding='utf8')
 for icon in ['earth','arrow-up','arrow-right','download','shield-check','file-box','refresh-cw']:
     converter=converter.replace('@'+icon+'@',ic(icon))
 page('converter',converter,'Convert Java or Bedrock Overworld terrain into a SteorraBE world on your device.', 'World converter')
-search.append(['World converter','Tool','/converter/','Java Bedrock Minecraft worlds ZIP mcworld MCA region LevelDB Steorra terrain import'])
+search.append(['World converter','Tool','/converter/','Java Bedrock Minecraft worlds ZIP mcworld .world WorldPainter MCA region LevelDB Steorra terrain import'])
 viewer=Path('timings.html').read_text(encoding='utf8')
 for icon in ['activity','file-text','arrow-right','shield-check','refresh-cw']:
     viewer=viewer.replace('@'+icon+'@',ic(icon))

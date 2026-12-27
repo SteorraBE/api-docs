@@ -21,15 +21,22 @@
 <button type="button" id="zone">
 <span class="mapicon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /></svg></span>
 <strong id="filename">Drop a world here or choose files</strong>
-<span id="filehint">Java .zip or .mca regions · Bedrock .mcworld or .zip · 512 MiB max</span>
+<span id="filehint">Java .mca · Bedrock .mcworld · ZIP · WorldPainter .world · 512 MiB max</span>
 </button>
-<input hidden type="file" multiple id="maps" accept=".mca,.zip,.mcworld">
+<input hidden type="file" multiple id="maps" accept=".mca,.zip,.mcworld,.world">
 <div class="mapactions">
 <label>World folder name<input id="worldname" value="ConvertedWorld" maxlength="48" spellcheck="false" autocomplete="off"></label>
 <button class="btn primary" id="convert" disabled>Convert world <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button>
 </div>
 </div>
 <div id="working" hidden><strong id="stage"></strong><progress max="100" value="0"></progress><button class="btn" id="cancel">Cancel</button></div>
+<div id="review" hidden>
+<strong>Choose replacement blocks</strong>
+<p id="replacehint"></p>
+<div id="choices"></div>
+<div id="pages" class="mapactions"><button class="btn" id="prev">Previous</button><span id="pagecount"></span><button class="btn" id="nextpage">Next</button></div>
+<div class="mapactions"><button class="btn primary" id="applyblocks">Continue</button><button class="btn" id="backmaps">Cancel</button></div>
+</div>
 <div id="ready" hidden>
 <strong id="summary"></strong><p id="stats"></p>
 <details><summary>View conversion report</summary><div id="reporttext"></div></details>
@@ -40,10 +47,11 @@
 <div class="privacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg> Your files stay in this browser. Nothing is uploaded.</div>
 </section>
 <h2>What gets converted</h2>
-<p>Overworld blocks from Y −64 to 319. Unknown blocks become air. Some properties use defaults and all biomes become plains. Check the report for substitutions. The converter skips Nether and End terrain, players, mobs, inventories, block entity data and scheduled ticks.</p>
+<p>Overworld blocks from Y −64 to 319. Choose replacements for unmapped blocks before downloading. Unchanged selections use the displayed defaults. Some properties use defaults and all biomes become plains. Check the report for substitutions. The converter skips Nether and End terrain, players, mobs, inventories, block entity data and scheduled ticks.</p>
 <p><strong>Java Edition</strong> · Zip your world with its <code>region/</code> folder or choose one or more <code>r.x.z.mca</code> files. Supports legacy block IDs and modern palettes with zlib, gzip or uncompressed chunks.</p>
 <p><strong>Bedrock Edition</strong> · Export a <code>.mcworld</code> or zip a closed world with its complete <code>db/</code> folder. Supports LevelDB subchunk versions 8 and 9 with persistent block palettes.</p>
-<details><summary>Large worlds and format limits</summary><p>Use a desktop browser for large maps. The converter accepts up to 512 MiB of input, 128 MiB per map file inside an archive, 2 GiB of expanded map files and 320 MiB of Bedrock subchunk records. Output is limited to 200,000 chunks and 256 MiB of region data. ZIP64, encrypted archives, external Java chunks, LZ4 and WorldPainter project files are unsupported.</p></details>
+<p><strong>WorldPainter .world (beta)</strong> · Imports compatible gzip projects up to 384 MiB expanded. Rebuilds Overworld heights and water with simplified surface and underground materials. Layers, masks, caves and custom objects are skipped. For higher fidelity, export a Java world from WorldPainter first. ZIP archives named <code>.world</code> also work if they contain a Java or Bedrock world.</p>
+<details><summary>Large worlds and format limits</summary><p>Use a desktop browser for large maps. The converter accepts up to 512 MiB of input, 128 MiB per map file inside an archive, 2 GiB of expanded map files and 320 MiB of Bedrock subchunk records. Output is limited to 200,000 chunks and 256 MiB of region data. ZIP64, encrypted archives, external Java chunks, LZ4 and unrecognized project formats are unsupported.</p></details>
 <h2>Install on SteorraBE</h2>
 <ol><li>Stop the server and back up your worlds and <code>steorra.yml</code>.</li>
 <li>Extract the ZIP. Copy the new folder inside <code>worlds/</code> to your server’s <code>worlds/</code> directory. Use a fresh name to avoid overwriting existing terrain.</li>

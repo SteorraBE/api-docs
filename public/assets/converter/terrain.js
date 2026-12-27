@@ -1,6 +1,13 @@
 'use strict'
 const definitions=new Map(),states=[null],empty=new Uint32Array(4096)
 const missing=new Set(),approx=new Set()
+const defaults=new Map(),replacements=new Map()
+function substitute(source,fallback='minecraft:air'){
+  if(defaults.size<4096)defaults.set(source,fallback)
+  const target=replacements.get(source)??fallback
+  if(target==='minecraft:air' && missing.size<4096)missing.add(source)
+  return definitions.get(target).id
+}
 let legacy
 async function loadPalette(){
   const [palette,mappings]=await Promise.all([fetch('palette.bin'),fetch('legacy.json')])
@@ -23,6 +30,7 @@ async function loadPalette(){
   check(states[0]?.name==='minecraft:air','Invalid server palette.')
 }
 const alias=new Map(Object.entries({
+  end_stone_bricks:'end_bricks',magma_block:'magma',melon:'melon_block',nether_quartz_ore:'quartz_ore',
   cave_air:'air',void_air:'air',grass_path:'dirt_path',grass:'grass_block',snow_block:'snow',
   spawner:'mob_spawner',cobweb:'web',sugar_cane:'reeds',terracotta:'hardened_clay',
   lily_pad:'waterlily',bricks:'brick_block',nether_bricks:'nether_brick',oak_door:'wooden_door',
@@ -54,8 +62,7 @@ function resolve(original,props,java){
   let def=definitions.get('minecraft:'+name)
   if(!def)def=definitions.get('minecraft:'+alias.get(name))
   if(!def){
-    if(missing.size<4096)missing.add(original)
-    return 0
+    return substitute(original)
   }
   const base=states[def.id].props
   const used=new Set()

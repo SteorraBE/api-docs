@@ -104,7 +104,7 @@ async function archive(file) {
   const tail=new Reader(await slice(file,file.size-len,len),true)
   let end=len-22
   while(end>=0 && tail.v.getUint32(end,true)!==0x06054b50)end--
-  check(end>=0,'Select a complete world ZIP, .mcworld or Java .mca region.')
+  check(end>=0,'Select a valid ZIP, .mcworld, Java .mca region or gzip WorldPainter .world project.')
   tail.p=end+10
   const count=tail.u16(),size=tail.u32(),start=tail.u32()
   check(count<65535 && size<32*MiB && start!==0xffffffff,'ZIP64 is unsupported. Split the world into smaller exports.')
