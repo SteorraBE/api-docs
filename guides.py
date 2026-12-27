@@ -12,7 +12,7 @@ groups=[
  ('Resources',[('reference','API reference','book-open'),('examples','Examples','code-xml'),('migration','Migration to 1.2','layers')])]
 guides={
 'worlds':('Create, reopen and unload worlds with API 1.2.',Path('worlds.md').read_text(encoding='utf8').split('\n',1)[1]),
-'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''The 1.2 preview requires a matching Steorra 0.2.0 build. For v0.1.19 use the [API 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) or [1.1 JAR](/downloads/steorra-api-1.1.jar).
+'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''Use API 1.2 with [Steorra v1.2.0](https://github.com/SteorraBE/SteorraBE/releases/tag/v1.2.0). For v0.1.19 use the [API 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) or [1.1 JAR](/downloads/steorra-api-1.1.jar).
 
 ## 1. Open the starter
 [Download the plugin kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) and extract it. Open the folder containing `pom.xml` in IntelliJ IDEA. Set the project SDK and Maven runner to JDK 21, then reload the Maven project.
@@ -139,7 +139,7 @@ api.listen(PlayerChatEvent.class, event -> {
 Cancellation has no effect on completion notifications. [Browse all event classes](/reference/#event).
 
 ## World lifecycle in 1.2
-[WorldLifecycleEvent](/reference/WorldLifecycleEvent/) reports successful service operations. Read `action()` for `LOAD`, `SAVE` or `UNLOAD`. Use [PlayerWorldChangeEvent](/reference/PlayerWorldChangeEvent/) to cancel a travel request before preparation. [See the listener example](/changes/#next-worldlifecycleevent).
+[WorldLifecycleEvent](/reference/WorldLifecycleEvent/) reports successful service operations. Read `action()` for `LOAD`, `SAVE` or `UNLOAD`. Use [PlayerWorldChangeEvent](/reference/PlayerWorldChangeEvent/) to cancel a travel request before preparation. [See the listener example](/changes/#v1.2.0-worldlifecycleevent).
 
 ## New in 1.1
 Use [PlayerGameModeChangeEvent](/reference/PlayerGameModeChangeEvent/) and [PlayerHotbarChangeEvent](/reference/PlayerHotbarChangeEvent/) to intercept changes. Cancelling [PlayerScreenSelectEvent](/reference/PlayerScreenSelectEvent/) suppresses a selection result. [CustomBlockEvent](/reference/CustomBlockEvent/) reports placement and removal.'''),
@@ -331,8 +331,8 @@ api.server().sendMessage(player.uniqueId(), message);
 
 ## Durability
 Metadata flushes on autosave, backup and disable. Call `flush()` when you must persist a change sooner. It performs file I/O. For larger datasets use `api.dataFolder()` with a storage format suited to the data. The file is `plugins/<name>/metadata.properties`.'''),
-'migration':('Move a plugin from API 1.0 or 1.1 to the API 1.2 preview.', '''## Check compatibility
-Steorra 0.2.0 preview accepts `1.0`, `1.1` and `1.2`. Steorra 0.1.19 rejects a 1.2 descriptor. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
+'migration':('Move a plugin from API 1.0 or 1.1 to the API 1.2.', '''## Check compatibility
+Steorra 1.2.0 accepts `1.0`, `1.1` and `1.2`. Steorra 0.1.19 rejects a 1.2 descriptor. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
 
 ## Upgrade a project
 1. Compile against [the 1.2 kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) with Java 21.
@@ -347,7 +347,7 @@ Use [WorldService](/reference/WorldService/) instead of opening provider files i
 Wait for `transferPlayer` to return true before charging players. A cancelled move, failed preparation, timeout or unsafe destination returns false. A full world queue fails the operation exceptionally. Retry later with a limit.
 
 ## Server data
-Stop the old server and archive the whole installation first. Format 13 player records preserve potion durations. Earlier builds cannot open them. To roll back, stop the preview and restore the full old snapshot into an empty directory.
+Stop the old server and archive the whole installation first. Format 13 player records preserve potion durations. Earlier builds cannot open them. To roll back, stop the server and restore the full old snapshot into an empty directory.
 
 ## Earlier entry points
 Explore [forms and inventories](/screens/), [custom actors](/entities/), [block identities](/items/), [metadata](/data/) and [permission defaults](/permissions/). Native item definitions are fixed at startup. Restart after changing them.'''),

@@ -94,13 +94,13 @@ def page(key,content,desc,name=''):
 <button id="theme" type="button" aria-label="Toggle light theme"><span class="sun">{ic("sun")}</span><span class="moon">{ic("moon")}</span></button></div>
 </div></header>
 <div class="shell"><aside><nav class="mobile">{tabs}</nav><nav aria-label="Documentation">{menu}</nav></aside>
-<main>{content}<footer><a href="/">Steorra Docs · API 1.2 preview</a><a href="/downloads/{jar}" download>Download API JAR {ic("download")}</a></footer></main></div>
+<main>{content}<footer><a href="/">Steorra Docs · API 1.2</a><a href="/downloads/{jar}" download>Download API JAR {ic("download")}</a></footer></main></div>
 <dialog aria-label="Search documentation"><div class="dialogtop">{ic("search")}<input autocomplete="off" id="query" aria-label="Search guides, classes, and methods" placeholder="Search guides, classes, and methods"><button id="dismiss"><kbd>Esc</kbd></button></div>
 <div id="results"></div><div class="hint">↑ ↓ &nbsp; Navigate &nbsp; &nbsp; ↵ &nbsp; Open result &nbsp; &nbsp; Esc &nbsp; Close</div></dialog>
 <template id="resulticon">{ic("hash")}</template></body></html>'''
     (folder/'index.html').write_text(html,encoding='utf8')
 desc='Build Java plugins for Minecraft Bedrock servers. Create commands, handle events, and customize your world.'
-home=f'''<section class="hero"><div class="intro"><div class="version"><div class="badge">API v1.2 preview</div><span></span>Java 21</div>
+home=f'''<section class="hero"><div class="intro"><div class="version"><div class="badge">API v1.2</div><span></span>Java 21</div>
 <h1>Steorra Plugin <span>API</span></h1><p>{desc}</p>
 <div class="actions"><a class="btn primary" href="/quickstart/">Get started {ic("arrow-right")}</a><a href="/downloads/{kit}" class="btn" download>{ic("download")}Download kit</a></div></div>
 <div class="art"><img src="/assets/island.svg" alt="" fetchpriority="high"></div></section>
@@ -137,7 +137,7 @@ def change_page():
     releases = []
     preview = Path('changes/next.md')
     if preview.exists():
-        releases.append(('next', 'API 1.2', 'Unreleased', preview))
+        releases.append(('next', 'Upcoming', 'Unreleased', preview))
     for i, path in enumerate(versions):
         releases.append(('v'+path.stem, 'v'+path.stem, 'Latest release' if i == 0 else 'Released', path))
     content = '<nav class="release-jump" aria-label="API versions">'

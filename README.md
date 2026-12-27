@@ -1,4 +1,4 @@
-# Steorra Plugin API 1.2 preview
+# Steorra Plugin API 1.2
 
 [Live documentation](https://api-docs-xi.vercel.app/) · [Plugins](https://api-docs-xi.vercel.app/plugins/) · [Timings viewer](https://api-docs-xi.vercel.app/timings/)
 
@@ -93,6 +93,6 @@ The server refresh also runs `ExportPalette.java` to export Steorra's registered
 
 ## API changes
 
-Edit `changes/next.md` for unreleased plugin changes. Use `changes/0.1.19.md` as an example for a published version. Run `python build.py` to regenerate the Changes page, navigation and search index. The page uses these local notes and requires no GitHub connection.
+Edit `changes/next.md` for unreleased plugin changes. Use `changes/1.2.0.md` as an example for a published version. Run `python build.py` to regenerate the Changes page, navigation and search index. The page uses these local notes and requires no GitHub connection.
 
 Start each entry with `### Added | Event | WorldLifecycleEvent` or the corresponding change type, kind and Java signature. Use Added, Changed, Removed or Existing and Event or Method. Describe the event timing, cancellation or return value, failure conditions and any migration steps. Mark unchanged hooks as Existing. Include Java snippets that compile with the indicated API version.
