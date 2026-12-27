@@ -14,12 +14,13 @@ out=Path("public")
 parser=argparse.ArgumentParser()
 parser.add_argument('--refresh',action='store_true',help='Refresh the API index and downloads from a built SteorraBE checkout')
 parser.add_argument('--server',type=Path,default=Path('../SteorraBE'))
+parser.add_argument('--refresh-api',action='store_true',help='Update API references, events and downloads without rebuilding converter assets')
 args=parser.parse_args()
 dist=Path('dist')
 dist.mkdir(exist_ok=True)
-kit="Steorra-API-1.1-Plugin-Kit.zip"
-jar="steorra-api-1.1.jar"
-if args.refresh:
+kit="Steorra-API-1.2-Plugin-Kit.zip"
+jar="steorra-api-1.2.jar"
+if args.refresh or args.refresh_api:
     root=args.server.resolve()
     server=root/'steorra'
     version=ElementTree.parse(server/'pom.xml').findtext('{*}version')
@@ -27,13 +28,15 @@ if args.refresh:
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['javac','-d',tmp,'ApiIndex.java'],check=True)
         subprocess.run(['javadoc','-quiet','-doclet','ApiIndex','-docletpath',tmp,'-classpath',f'{artifact}.jar','-sourcepath',server/'src/main/java','-subpackages','com.jaiden.steorra.api','-encoding','UTF-8'],check=True)
-    subprocess.run(['java','-cp',f'{artifact}.jar','ExportPalette.java'],check=True)
-    subprocess.run([sys.executable,'island.py'],check=True)
+    if args.refresh:
+        subprocess.run(['java','-cp',f'{artifact}.jar','ExportPalette.java'],check=True)
+        subprocess.run([sys.executable,'island.py'],check=True)
     subprocess.run([sys.executable,server/'tools/package-plugin-kit.py'],check=True)
     shutil.copyfile(root/'dist'/kit,out/'downloads'/kit)
     shutil.copyfile(f'{artifact}-plugin-api.jar',out/'downloads'/jar)
     shutil.copyfile(root/'LICENSE',out/'downloads/LICENSE.txt')
     shutil.copyfile(root/'docs/events.md','events.md')
+    shutil.copyfile(root/'docs/phase-2-world-api.md','worlds.md')
 
 from guides import groups, guides
 icons=json.loads(Path('icons.json').read_text())
@@ -91,13 +94,13 @@ def page(key,content,desc,name=''):
 <button id="theme" type="button" aria-label="Toggle light theme"><span class="sun">{ic("sun")}</span><span class="moon">{ic("moon")}</span></button></div>
 </div></header>
 <div class="shell"><aside><nav class="mobile">{tabs}</nav><nav aria-label="Documentation">{menu}</nav></aside>
-<main>{content}<footer><a href="/">Steorra Docs · API 1.1</a><a href="/downloads/{jar}" download>Download API JAR {ic("download")}</a></footer></main></div>
+<main>{content}<footer><a href="/">Steorra Docs · API 1.2 preview</a><a href="/downloads/{jar}" download>Download API JAR {ic("download")}</a></footer></main></div>
 <dialog aria-label="Search documentation"><div class="dialogtop">{ic("search")}<input autocomplete="off" id="query" aria-label="Search guides, classes, and methods" placeholder="Search guides, classes, and methods"><button id="dismiss"><kbd>Esc</kbd></button></div>
 <div id="results"></div><div class="hint">↑ ↓ &nbsp; Navigate &nbsp; &nbsp; ↵ &nbsp; Open result &nbsp; &nbsp; Esc &nbsp; Close</div></dialog>
 <template id="resulticon">{ic("hash")}</template></body></html>'''
     (folder/'index.html').write_text(html,encoding='utf8')
 desc='Build Java plugins for Minecraft Bedrock servers. Create commands, handle events, and customize your world.'
-home=f'''<section class="hero"><div class="intro"><div class="version"><div class="badge">API v1.1</div><span></span>Java 21</div>
+home=f'''<section class="hero"><div class="intro"><div class="version"><div class="badge">API v1.2 preview</div><span></span>Java 21</div>
 <h1>Steorra Plugin <span>API</span></h1><p>{desc}</p>
 <div class="actions"><a class="btn primary" href="/quickstart/">Get started {ic("arrow-right")}</a><a href="/downloads/{kit}" class="btn" download>{ic("download")}Download kit</a></div></div>
 <div class="art"><img src="/assets/island.svg" alt="" fetchpriority="high"></div></section>
@@ -154,7 +157,7 @@ def change_page():
             if anchor in seen or action not in ('Added','Changed','Existing','Removed') or kind not in ('Event','Method'):
                 raise ValueError(heading)
             seen.add(anchor)
-            link=mini('/reference/'+owner+'/',owner+' reference') if (out/'reference'/owner/'index.html').exists() and key!='next' else ''
+            link=mini('/reference/'+owner+'/',owner+' reference') if (out/'reference'/owner/'index.html').exists() else ''
             content += f'<section class="api-change" id="{anchor}" data-kind="{kind}" data-status="{action}"><div class="change-label"><span>{action}</span>{kind}</div><h3><a href="#{anchor}">{esc(symbol)}</a></h3>{md(body)}{link}</section>'
             search.append([action+' '+symbol,'API changes','/changes/#'+anchor,re.sub(r'\s+', ' ',body)])
         content += '</section>'
@@ -199,6 +202,11 @@ notes={
 'PluginContext':'Owns registrations, background work, metadata and screens for a single plugin.',
 'PluginServer':'Server operations available to a plugin through getContext().server().',
 'PluginData':'String metadata persisted under the owning plugin’s data folder.',
+'WorldService':'Manage persistent worlds through PluginContext.worlds(). Use the returned futures for completion and failure.',
+'WorldLifecycleEvent.Action':'LOAD follows registration, SAVE follows an explicit save, and UNLOAD follows final closure.',
+'WorldService.Definition':'Saved identity, terrain generator and spawn for a plugin world.',
+'WorldService.Preset':'Built-in terrain choices. Build a safe platform before travelling to a VOID world.',
+'WorldService.State':'The latest known lifecycle state for a world name.',
 'PluginApi':'API version constants and supported descriptor versions.',
 'PluginRegistration':'A handle for removing a plugin registration early.',
 'PluginEntity':'A plugin-controlled actor with a supported Bedrock appearance.',
@@ -217,7 +225,7 @@ notes={
 for line in Path('events.md').read_text(encoding='utf8').splitlines():
     match=re.match(r'\| .(\w+Event). \| (.*?) \|',line)
     if match:notes.setdefault(match[1],match[2].replace(chr(96),'').replace(';',' · ').rstrip('.')+'.')
-methodnotes={'show':'Open a form or a nearby chest view. The result contains a zero-based selection or is empty on dismissal.',
+methodnotes={'worlds':'Manage persistent worlds for this plugin. See the <a href="/worlds/">world lifecycle guide</a>.','show':'Open a form or a nearby chest view. The result contains a zero-based selection or is empty on dismissal.',
 'registerItem':'Register a native item before player connections begin. Supply a namespaced ID and a stack size from 1 to 64.',
 'registerBlock':'Associate a custom ID with a placeable base material. Register once during enable.',
 'later':'Queue a task on the server thread after at least one tick.',
@@ -247,6 +255,7 @@ for name,(pkg,decl) in types.items():
     target='reference/'+name
     search.append([name,section,url(target),pkg+' '+notes.get(name,'')])
     guide={'event':'events','item':'items','world':'players','block':'items','command':'commands','scheduler':'tasks','nbt':'data','plugin':'lifecycle'}.get(section.split('.')[0],'structure')
+    if name.startswith(('WorldService','WorldLifecycleEvent')): guide='worlds'
     guide={'PluginScreen':'screens','PluginData':'data','PluginEntity':'entities','CustomBlock':'items','CustomInventory':'screens'}.get(name.split('.')[0],guide)
     content=f'<div class="ref sign">{linktypes(decl,name)}</div>'+snippet('java','import '+pkg+'.'+name+';','Import')+mini(url(guide),'Guide · '+titles[guide])
     counts=Counter()
@@ -261,6 +270,12 @@ for name,(pkg,decl) in types.items():
             if group!='Constructors' and counts[key]==1:search.append([title,group[:-1],url(target)+'#'+anchor,sig])
             text=linktypes(sig,name)
             note=methodnotes.get(key) if name=='PluginContext' else None
+            if name=='WorldService':
+                note='See <a href="/worlds/">persistent worlds</a> for ownership, thread rules and examples.'
+            if (name,key)==('WorldManager','tickMaintenance'):
+                note='Server-owned tick scheduling. Plugins should use WorldService for saves and unloads.'
+            if (name,key)==('PluginServer','transferPlayer'):
+                note='Wait for true before charging a player. Cross-dimension transfers complete after acknowledgement.'
             if (name,key)==('WorldManager','isRegistered'):
                 note='Returns true only for the exact World instance registered under its UUID. A null argument, an unloaded world, or an older instance with the same UUID returns false. The check does not keep the world loaded.'
             content+=f'<div class="ref" id="{anchor}"><a class="anchor" aria-label="Link to {key}" href="#{anchor}">{ic("link")}</a>{text}'+(f'<p>{note}</p>' if note else '')+'</div>'
@@ -269,7 +284,7 @@ for name,(pkg,decl) in types.items():
 (out/'assets/search.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 print(len(types),'types,',len(search),'search records')
 
-with zipfile.ZipFile(dist/'Steorra-API-1.1-Vercel.zip','w',zipfile.ZIP_DEFLATED) as bundle:
+with zipfile.ZipFile(dist/'Steorra-API-1.2-Vercel.zip','w',zipfile.ZIP_DEFLATED) as bundle:
     for file in [Path('vercel.json'),Path('README.md'),Path('api/plugins.js'),*sorted(out.rglob('*'))]:
         if file.is_file():
             bundle.write(file,file.as_posix())

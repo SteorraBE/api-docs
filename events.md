@@ -25,7 +25,8 @@ The API classes below are available in `com.jaiden.steorra.api.event`. **Reserve
 | `PlayerItemDropEvent` | Active, cancellable, for validated inventory transaction drops |
 | `PlayerItemPickupEvent` | Active, cancellable, before a nearby world drop enters player inventory |
 | `PlayerArmorChangeEvent` | Active, cancellable, for validated inventory transactions changing armor slots |
-| `PlayerWorldChangeEvent` | Active, cancellable before a plugin requested cross-dimension transfer is sent to the client |
+| `PlayerWorldChangeEvent` | Cancellable before travel preparation for world commands, plugins and portals. A request does not guarantee arrival. |
+| `WorldLifecycleEvent` | Reports a completed plugin world operation. Read `world()` and `action()` for LOAD, SAVE or UNLOAD. Cancellation cannot undo it. |
 
 Movement cancellation corrects the player's position; other actions in the same Bedrock input packet may already have been processed. `PlayerDamageEvent.cause()` is currently a text cause. `PlayerTeleportEvent` does not cover the respawn relocation, which has its own notification.
 

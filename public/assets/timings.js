@@ -106,6 +106,13 @@ Compression 6000 2160.00 0.360 0.010 4.100 60.0%`
       detail('Non-heap / direct buffers',memory[2]+' / '+memory[3])
     }
     if (gc) detail('Garbage collection',gc[1]+' ('+gc[2]+')')
+    const postGc = text.match(/^Post-GC heap .*? (\d+ MiB)$/m)
+    if (postGc) detail('Post-GC heap',postGc[1])
+    const queue = text.match(/^Chunk tasks (.+)$/m)
+    if (queue) detail('Chunk and world queues',queue[1])
+    for (const [,world,loaded,retained,pending,failed] of text.matchAll(/^World (.+?) loaded=(\d+) retained=(\d+) pendingSaves=(\d+) failedTransfers=(\d+)$/gm)) {
+      detail(world,loaded+' loaded chunks, '+retained+' retained, '+pending+' pending saves, '+failed+' failed transfers')
+    }
     el('sections').value=''
     renderRows()
     error('')

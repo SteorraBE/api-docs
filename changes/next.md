@@ -1,4 +1,4 @@
-**API 1.2 preview** adds persistent plugin worlds. Compile against the 1.2 kit and set `api-version: '1.2'` when using these additions. The stable downloads still target API 1.1. Descriptors for 1.0 and 1.1 continue to load.
+**API 1.2 preview** adds persistent plugin worlds. Compile against the 1.2 kit and set `api-version: '1.2'` when using these additions. Use the [1.2 preview kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) for 0.2.0 builds or the [1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) for 0.1.19. Descriptors for 1.0 and 1.1 continue to load.
 
 ### Added | Event | WorldLifecycleEvent
 
@@ -121,3 +121,11 @@ Direct unload now rejects the default world and worlds with outstanding chunk ti
 ### Changed | Method | WorldManager.register(World world)
 
 Registration rejects closed instances and case-insensitive name collisions. Resolve the existing instance before registering a replacement.
+
+### Added | Method | World.retainedChunkCount()
+
+Returns `int`. Count distinct chunk positions with at least one ticket. Multiple players sharing the same position count once. Spawn tickets can remain after the last player leaves.
+
+### Changed | Method | PluginContext.worlds() queue limits
+
+The server admits up to 34 world operations across all plugins. Two workers handle preparation and 32 more jobs can queue. Watch for `RejectedExecutionException` on the future and retry later with a limit. This also applies to creating, opening and unloading worlds.

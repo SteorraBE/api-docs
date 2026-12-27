@@ -1,4 +1,4 @@
-# Steorra Plugin API 1.1
+# Steorra Plugin API 1.2 preview
 
 [Live documentation](https://api-docs-xi.vercel.app/) · [Plugins](https://api-docs-xi.vercel.app/plugins/) · [Timings viewer](https://api-docs-xi.vercel.app/timings/)
 

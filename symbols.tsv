@@ -117,6 +117,16 @@ com.jaiden.steorra.api.command.defaults	HelpCommand	type	HelpCommand	class HelpC
 com.jaiden.steorra.api.command.defaults	HelpCommand	Constructors	HelpCommand	HelpCommand(CommandManager commandManager)
 com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	getUsage	String getUsage()
 com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.event	WorldLifecycleEvent	type	WorldLifecycleEvent	class WorldLifecycleEvent extends Event
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Constructors	WorldLifecycleEvent	WorldLifecycleEvent(World world, WorldLifecycleEvent.Action action)
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	action	WorldLifecycleEvent.Action action()
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	type	WorldLifecycleEvent.Action	enum WorldLifecycleEvent.Action
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	values	static WorldLifecycleEvent.Action[] values()
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	valueOf	static WorldLifecycleEvent.Action valueOf(String name)
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	LOAD	static final WorldLifecycleEvent.Action LOAD
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	SAVE	static final WorldLifecycleEvent.Action SAVE
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	UNLOAD	static final WorldLifecycleEvent.Action UNLOAD
 com.jaiden.steorra.api.event	TickEvent	type	TickEvent	class TickEvent extends Event
 com.jaiden.steorra.api.event	TickEvent	Constructors	TickEvent	TickEvent()
 com.jaiden.steorra.api.event	SpawnerSpawnEvent	type	SpawnerSpawnEvent	class SpawnerSpawnEvent extends Event
@@ -741,6 +751,7 @@ com.jaiden.steorra.api.plugin	PluginServer	Methods	hasPermission	boolean hasPerm
 com.jaiden.steorra.api.plugin	PluginServer	Methods	logout	CompletableFuture<Boolean> logout(SteorraPlayer player, BooleanSupplier guard)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	applyEffect	void applyEffect(SteorraPlayer player, SplashPotion effect, int ticks)
 com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServer(PlayerManager players, WorldManager worlds, Consumer<String> broadcast, Runnable refreshCommands, PluginServer.SpawnerConfigurer spawners, BiFunction<SteorraPlayer,World,CompletableFuture<Boolean>> worldTransfer, ItemDropTables dropTables, BiFunction<SteorraPlayer,BuildingInventory.Stack,CompletableFuture<BuildingInventory.Stack>> itemGranter, BiConsumer<UUID,String> messenger, PluginServer.Teleporter teleporter, BiConsumer<UUID,Sidebar> sidebars, Consumer<NameTagProvider> nameTags, PluginServer.PlayerActions actions)
+com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServer(PlayerManager players, WorldManager worlds, Consumer<String> broadcast, Runnable refreshCommands, PluginServer.SpawnerConfigurer spawners, BiFunction<SteorraPlayer,World,CompletableFuture<Boolean>> worldTransfer, ItemDropTables dropTables, BiFunction<SteorraPlayer,BuildingInventory.Stack,CompletableFuture<BuildingInventory.Stack>> itemGranter, BiConsumer<UUID,String> messenger, PluginServer.Teleporter teleporter, BiConsumer<UUID,Sidebar> sidebars, Consumer<NameTagProvider> nameTags, PluginServer.PlayerActions actions, Function<PluginContext,WorldService> services)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	onlinePlayers	Collection<SteorraPlayer> onlinePlayers()
 com.jaiden.steorra.api.plugin	PluginServer	Methods	player	Optional<SteorraPlayer> player(UUID id)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	world	Optional<World> world(String name)
@@ -833,6 +844,7 @@ com.jaiden.steorra.api.plugin	PluginContext	type	PluginContext	class PluginConte
 com.jaiden.steorra.api.plugin	PluginContext	Methods	spawn	Optional<PluginEntity> spawn(PluginEntity.Type type, World world, float x, float y, float z)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	dependency	Optional<Plugin> dependency(String name)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	show	CompletableFuture<OptionalInt> show(SteorraPlayer player, PluginScreen screen)
+com.jaiden.steorra.api.plugin	PluginContext	Methods	worlds	WorldService worlds()
 com.jaiden.steorra.api.plugin	PluginContext	Methods	apiVersion	String apiVersion()
 com.jaiden.steorra.api.plugin	PluginContext	Methods	isOpen	boolean isOpen()
 com.jaiden.steorra.api.plugin	PluginContext	Methods	data	PluginData data()
@@ -855,7 +867,7 @@ com.jaiden.steorra.api.plugin	PluginContext	Methods	async	Future<?> async(Runnab
 com.jaiden.steorra.api.plugin	PluginContext	Methods	repeatAsync	Future<?> repeatAsync(Runnable task, long ticks)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	close	void close()
 com.jaiden.steorra.api.plugin	PluginApi	type	PluginApi	class PluginApi
-com.jaiden.steorra.api.plugin	PluginApi	Fields	VERSION	static final String VERSION = "1.1"
+com.jaiden.steorra.api.plugin	PluginApi	Fields	VERSION	static final String VERSION = "1.2"
 com.jaiden.steorra.api.plugin	PluginApi	Fields	SUPPORTED	static final Set<String> SUPPORTED
 com.jaiden.steorra.api.plugin	Plugin	type	Plugin	class Plugin
 com.jaiden.steorra.api.plugin	Plugin	Constructors	Plugin	Plugin(String name)
@@ -924,6 +936,41 @@ com.jaiden.steorra.api.world	WorldSettings	Methods	minY	int minY()
 com.jaiden.steorra.api.world	WorldSettings	Methods	height	int height()
 com.jaiden.steorra.api.world	WorldSettings	Methods	defaultBiomeId	int defaultBiomeId()
 com.jaiden.steorra.api.world	WorldSettings	Methods	spawn	BlockPosition spawn()
+com.jaiden.steorra.api.world	WorldService	type	WorldService	interface WorldService
+com.jaiden.steorra.api.world	WorldService	Methods	loaded	List<World> loaded()
+com.jaiden.steorra.api.world	WorldService	Methods	stored	List<WorldService.Definition> stored()
+com.jaiden.steorra.api.world	WorldService	Methods	state	WorldService.State state(String name)
+com.jaiden.steorra.api.world	WorldService	Methods	create	CompletableFuture<World> create(String name, long seed, WorldService.Preset preset)
+com.jaiden.steorra.api.world	WorldService	Methods	createCustom	CompletableFuture<World> createCustom(String name, long seed, String generatorId, BlockPosition spawn, WorldGenerator generator)
+com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name, WorldGenerator generator)
+com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name)
+com.jaiden.steorra.api.world	WorldService	Methods	adoptLegacy	CompletableFuture<World> adoptLegacy(String name, long seed, WorldService.Preset preset)
+com.jaiden.steorra.api.world	WorldService	Methods	save	CompletableFuture<Void> save(World world)
+com.jaiden.steorra.api.world	WorldService	Methods	unload	CompletableFuture<Void> unload(World world)
+com.jaiden.steorra.api.world	WorldService.Definition	type	WorldService.Definition	record WorldService.Definition
+com.jaiden.steorra.api.world	WorldService.Definition	Constructors	Definition	Definition(UUID id, String name, long seed, String generator, BlockPosition spawn)
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	id	UUID id()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	name	String name()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	seed	long seed()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	generator	String generator()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	spawn	BlockPosition spawn()
+com.jaiden.steorra.api.world	WorldService.State	type	WorldService.State	enum WorldService.State
+com.jaiden.steorra.api.world	WorldService.State	Methods	values	static WorldService.State[] values()
+com.jaiden.steorra.api.world	WorldService.State	Methods	valueOf	static WorldService.State valueOf(String name)
+com.jaiden.steorra.api.world	WorldService.State	Fields	ABSENT	static final WorldService.State ABSENT
+com.jaiden.steorra.api.world	WorldService.State	Fields	LOADING	static final WorldService.State LOADING
+com.jaiden.steorra.api.world	WorldService.State	Fields	READY	static final WorldService.State READY
+com.jaiden.steorra.api.world	WorldService.State	Fields	SAVING	static final WorldService.State SAVING
+com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSING	static final WorldService.State CLOSING
+com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSED	static final WorldService.State CLOSED
+com.jaiden.steorra.api.world	WorldService.State	Fields	FAILED	static final WorldService.State FAILED
+com.jaiden.steorra.api.world	WorldService.Preset	type	WorldService.Preset	enum WorldService.Preset
+com.jaiden.steorra.api.world	WorldService.Preset	Methods	values	static WorldService.Preset[] values()
+com.jaiden.steorra.api.world	WorldService.Preset	Methods	valueOf	static WorldService.Preset valueOf(String name)
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	OVERWORLD	static final WorldService.Preset OVERWORLD
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	FLAT	static final WorldService.Preset FLAT
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	SURVIVAL_FLAT	static final WorldService.Preset SURVIVAL_FLAT
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	VOID	static final WorldService.Preset VOID
 com.jaiden.steorra.api.world	WorldRules	type	WorldRules	record WorldRules
 com.jaiden.steorra.api.world	WorldRules	Constructors	WorldRules	WorldRules(int borderRadius, boolean daylightCycle, boolean weatherCycle, boolean fireTick, boolean fallDamage, boolean naturalRegeneration)
 com.jaiden.steorra.api.world	WorldRules	Fields	DEFAULT	static final WorldRules DEFAULT
@@ -937,6 +984,7 @@ com.jaiden.steorra.api.world	WorldRules	Methods	fallDamage	boolean fallDamage()
 com.jaiden.steorra.api.world	WorldRules	Methods	naturalRegeneration	boolean naturalRegeneration()
 com.jaiden.steorra.api.world	WorldManager	type	WorldManager	class WorldManager implements AutoCloseable
 com.jaiden.steorra.api.world	WorldManager	Constructors	WorldManager	WorldManager()
+com.jaiden.steorra.api.world	WorldManager	Methods	tickMaintenance	void tickMaintenance(long idleNanos, boolean scan, boolean autosave)
 com.jaiden.steorra.api.world	WorldManager	Methods	register	void register(World world)
 com.jaiden.steorra.api.world	WorldManager	Methods	find	Optional<World> find(String name)
 com.jaiden.steorra.api.world	WorldManager	Methods	find	Optional<World> find(UUID id)
@@ -958,6 +1006,7 @@ com.jaiden.steorra.api.world	World	Methods	name	String name()
 com.jaiden.steorra.api.world	World	Methods	id	UUID id()
 com.jaiden.steorra.api.world	World	Methods	seed	long seed()
 com.jaiden.steorra.api.world	World	Methods	spawn	BlockPosition spawn()
+com.jaiden.steorra.api.world	World	Methods	safeLanding	boolean safeLanding(BlockPosition feet)
 com.jaiden.steorra.api.world	World	Methods	blockStates	BlockStateRegistry blockStates()
 com.jaiden.steorra.api.world	World	Methods	provider	WorldProvider provider()
 com.jaiden.steorra.api.world	World	Methods	generator	WorldGenerator generator()
@@ -990,6 +1039,8 @@ com.jaiden.steorra.api.world	World	Methods	removeBlockBreakProgressListener	void
 com.jaiden.steorra.api.world	World	Methods	publishBlockBreakProgress	void publishBlockBreakProgress(BlockPosition position, BlockBreakProgress.Phase phase, int ticksToBreak)
 com.jaiden.steorra.api.world	World	Methods	saveChunk	void saveChunk(int chunkX, int chunkZ)
 com.jaiden.steorra.api.world	World	Methods	unloadChunk	boolean unloadChunk(int chunkX, int chunkZ, boolean save)
+com.jaiden.steorra.api.world	World	Methods	retainedChunkCount	int retainedChunkCount()
+com.jaiden.steorra.api.world	World	Methods	hasChunkUsers	boolean hasChunkUsers()
 com.jaiden.steorra.api.world	World	Methods	retainChunk	void retainChunk(int chunkX, int chunkZ)
 com.jaiden.steorra.api.world	World	Methods	releaseChunk	void releaseChunk(int chunkX, int chunkZ)
 com.jaiden.steorra.api.world	World	Methods	chunkTicketCount	int chunkTicketCount(int chunkX, int chunkZ)

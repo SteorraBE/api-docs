@@ -1,18 +1,21 @@
 from pathlib import Path
 from zipfile import ZipFile
 
-with ZipFile(Path(__file__).parent/'public/downloads/Steorra-API-1.1-Plugin-Kit.zip') as kit:
-    starter='Steorra-API-1.1-Plugin-Kit/src/main/'
+with ZipFile(Path(__file__).parent/'public/downloads/Steorra-API-1.2-Plugin-Kit.zip') as kit:
+    starter='Steorra-API-1.2-Plugin-Kit/src/main/'
     example=kit.read(starter+'java/com/example/myplugin/MyPlugin.java').decode('utf8').replace('\r\n','\n')
     descriptor=kit.read(starter+'resources/plugin.yml').decode('utf8').replace('\r\n','\n')
 groups=[
  ('Getting started',[('','Overview','compass'),('quickstart','Quickstart','rocket'),('structure','Project structure','folder-tree'),('lifecycle','Plugin lifecycle','refresh-cw')]),
  ('Core concepts',[('commands','Commands','square-terminal'),('events','Events','zap'),('permissions','Permissions','shield-check'),('tasks','Scheduling','clock-3'),('dependencies','Dependencies','puzzle')]),
- ('Game features',[('players','Players & worlds','earth'),('items','Items & blocks','box'),('entities','Entities','rabbit'),('screens','Inventories & forms','panels-top-left'),('data','Persistent data','database')]),
- ('Resources',[('reference','API reference','book-open'),('examples','Examples','code-xml'),('migration','Migration to 1.1','layers')])]
+ ('Game features',[('players','Players & worlds','earth'),('worlds','Persistent worlds','layers'),('items','Items & blocks','box'),('entities','Entities','rabbit'),('screens','Inventories & forms','panels-top-left'),('data','Persistent data','database')]),
+ ('Resources',[('reference','API reference','book-open'),('examples','Examples','code-xml'),('migration','Migration to 1.2','layers')])]
 guides={
-'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''## 1. Open the starter
-[Download the plugin kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) and extract it. Open the folder containing `pom.xml` in IntelliJ IDEA. Set the project SDK and Maven runner to JDK 21, then reload the Maven project.
+'worlds':('Create, reopen and unload worlds with API 1.2.',Path('worlds.md').read_text(encoding='utf8').split('\n',1)[1]),
+'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''The 1.2 preview requires a matching Steorra 0.2.0 build. For v0.1.19 use the [API 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) or [1.1 JAR](/downloads/steorra-api-1.1.jar).
+
+## 1. Open the starter
+[Download the plugin kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) and extract it. Open the folder containing `pom.xml` in IntelliJ IDEA. Set the project SDK and Maven runner to JDK 21, then reload the Maven project.
 
 The kit includes a local Maven repository with the API and its sources. Leave the dependency scope set to `provided` so the server supplies the classes at runtime. Maven may download its standard build plugins on the first build.
 
@@ -54,13 +57,13 @@ Maven compiles your Java classes and puts resources at the root of the JAR. Keep
 Change the package declaration, class name, constructor and `super("MyPlugin")` together. Update `name` and `main` in the descriptor. Choose a simple name containing letters, numbers, underscores or hyphens. The plugin name also determines its data folder.
 
 ## Use an existing project
-For an IntelliJ project without Maven, [download the compile JAR](/downloads/steorra-api-1.1.jar) and add it as a provided library. In a Maven project, use the kit's `repo/` and copy its repository declaration into your POM.
+For an IntelliJ project without Maven, [download the compile JAR](/downloads/steorra-api-1.2.jar) and add it as a provided library. In a Maven project, use the kit's `repo/` and copy its repository declaration into your POM.
 
 ```xml
 <dependency>
     <groupId>com.jaiden.steorra</groupId>
     <artifactId>steorra-api</artifactId>
-    <version>1.1</version>
+    <version>1.2</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -135,6 +138,9 @@ api.listen(PlayerChatEvent.class, event -> {
 
 Cancellation has no effect on completion notifications. [Browse all event classes](/reference/#event).
 
+## World lifecycle in 1.2
+[WorldLifecycleEvent](/reference/WorldLifecycleEvent/) reports successful service operations. Read `action()` for `LOAD`, `SAVE` or `UNLOAD`. Use [PlayerWorldChangeEvent](/reference/PlayerWorldChangeEvent/) to cancel a travel request before preparation. [See the listener example](/changes/#next-worldlifecycleevent).
+
 ## New in 1.1
 Use [PlayerGameModeChangeEvent](/reference/PlayerGameModeChangeEvent/) and [PlayerHotbarChangeEvent](/reference/PlayerHotbarChangeEvent/) to intercept changes. Cancelling [PlayerScreenSelectEvent](/reference/PlayerScreenSelectEvent/) suppresses a selection result. [CustomBlockEvent](/reference/CustomBlockEvent/) reports placement and removal.'''),
 'permissions':('Set a default for a plugin action and let administrators override it per account.', '''## Declare a node
@@ -195,7 +201,7 @@ Use exact descriptor names. These names are examples and require corresponding p
 name: Rewards
 main: example.Rewards
 version: 1.0.0
-api-version: '1.1'
+api-version: '1.2'
 dependencies: [Economy]
 optional-dependencies: [Chat]
 ```
@@ -325,20 +331,28 @@ api.server().sendMessage(player.uniqueId(), message);
 
 ## Durability
 Metadata flushes on autosave, backup and disable. Call `flush()` when you must persist a change sooner. It performs file I/O. For larger datasets use `api.dataFolder()` with a storage format suited to the data. The file is `plugins/<name>/metadata.properties`.'''),
-'migration':('Keep existing API 1.0 plugins working while adopting 1.1 features.', '''## Check compatibility
-Steorra Phase 8 accepts `1.0` and `1.1`. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
+'migration':('Move a plugin from API 1.0 or 1.1 to the API 1.2 preview.', '''## Check compatibility
+Steorra 0.2.0 preview accepts `1.0`, `1.1` and `1.2`. Steorra 0.1.19 rejects a 1.2 descriptor. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
 
 ## Upgrade a project
-1. Compile against [the 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) with Java 21.
-2. Set `api-version: '1.1'` in the plugin descriptor.
+1. Compile against [the 1.2 kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) with Java 21.
+2. Set `api-version: '1.2'` in the plugin descriptor.
 3. Declare providers that share classes with your plugin. Mark nonessential integrations as optional.
 4. Move task and registration ownership into [PluginContext](/reference/PluginContext/).
 5. Test startup, disable and a clean restart with the plugins you depend on.
 
-## New entry points
+## World lifecycle and travel
+Use [WorldService](/reference/WorldService/) instead of opening provider files in your plugin. Keep the same plugin name. For a legacy MultiWorld save use its exact original name, seed and preset with `adoptLegacy`. Reopen definitions on enable and release references after `UNLOAD`. See the [complete example](/worlds/).
+
+Wait for `transferPlayer` to return true before charging players. A cancelled move, failed preparation, timeout or unsafe destination returns false. A full world queue fails the operation exceptionally. Retry later with a limit.
+
+## Server data
+Stop the old server and archive the whole installation first. Format 13 player records preserve potion durations. Earlier builds cannot open them. To roll back, stop the preview and restore the full old snapshot into an empty directory.
+
+## Earlier entry points
 Explore [forms and inventories](/screens/), [custom actors](/entities/), [block identities](/items/), [metadata](/data/) and [permission defaults](/permissions/). Native item definitions are fixed at startup. Restart after changing them.'''),
 'examples':('Build a welcome menu that remembers each player’s last selection.', '''## Complete plugin
-The example is included in the [downloadable kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip). Run `/hello` in game to choose a greeting, or `hello` in the console to check the API version.
+The example is included in the [downloadable kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip). Run `/hello` in game to choose a greeting, or `hello` in the console to check the API version.
 
 ```java
 '''+example+'''```
