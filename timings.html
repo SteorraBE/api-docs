@@ -1,29 +1,54 @@
 <link rel="stylesheet" href="/assets/timings.css">
 <script defer src="/assets/timings.js"></script>
 <div id="viewer">
-<div id="loading" role="status" hidden>Loading report from mclo.gs…</div>
+<div id="loading" role="status" hidden>Opening your report from mclo.gs…</div>
 <section id="importer">
-<div id="drop">
-<div class="tools"><label for="report">@activity@ Report text</label><button id="demo">Try sample report @arrow-right@</button></div>
-<textarea id="report" spellcheck="false" autocomplete="off" maxlength="2097152" placeholder="Paste the report here or drop a .txt file…"></textarea>
-<div class="tools">
+<div class="eyebrow">@activity@ Server performance</div>
+<h1>Timings viewer</h1>
+<p class="lede">Check if your server is keeping up, spot slow ticks and see where time goes.</p>
+<div class="split">
+<div class="panel" id="drop">
+<div class="tools"><label for="report">Open a report</label><button id="demo">Explore a sample @arrow-right@</button></div>
+<textarea id="report" spellcheck="false" autocomplete="off" maxlength="2097152" placeholder="Paste a Steorra report or link here, or drop a text file…"></textarea>
 <div class="actions"><button class="btn primary" id="analyze">View report @arrow-right@</button><button class="btn" id="openfile">@file-text@ Open file</button></div>
 <input type="file" id="picker" accept=".txt,.log,text/plain" hidden>
-<small>@shield-check@ Processed in this browser</small>
+<div id="problem" role="alert"></div>
+<small class="privacy">@shield-check@ Text and files stay in your browser. Links load from mclo.gs.</small>
 </div>
-<div role="alert" id="problem"></div>
-</div>
-<h2>Capture a report</h2>
-<ol><li>Run <code>/timings on</code> to start a fresh recording.</li>
-<li>Reproduce the slowdown, then run <code>/timings off</code> to pause sampling.</li>
-<li>Run <code>/timings paste</code> to upload the report to mclo.gs and open the viewer link it returns. To keep the report local, use <code>/timings report</code> and paste the output here.</li></ol>
+<div id="guide">
+<h2>First time using timings?</h2>
+<ol>
+<li><b>Start a fresh recording</b><p>Run <code>/timings on</code> in the server console. This clears earlier results.</p></li>
+<li><b>Play for a minute</b><p>Repeat what felt slow, like exploring new chunks. Run <code>/timings off</code> to pause.</p></li>
+<li><b>Open the results</b><p>Run <code>/timings paste</code> to upload to mclo.gs and get a viewer link. For a private report, copy <code>/timings full</code> here.</p></li>
+</ol>
+</div></div>
 </section>
 <section id="dashboard" hidden>
-<div class="tools"><strong id="window"></strong><button id="reset">@refresh-cw@ Change report</button></div>
+<div class="tools"><div class="eyebrow">@activity@ <span id="window"></span></div><button id="reset">@refresh-cw@ Open another report</button></div>
+<h1 id="verdict" tabindex="-1"></h1>
+<p class="lede" id="explain"></p>
 <div id="metrics"></div>
-<div id="details"></div>
-<div class="tools"><h2>Section breakdown</h2><input id="sections" type="search" placeholder="Filter sections…" aria-label="Filter sections"></div>
-<small>Times are in milliseconds. Each bar shows the share of its own group. Parent sections include their children.</small>
-<div id="groups"></div>
-</section>
+<div class="split">
+<section class="panel"><h2>Tick time</h2><p id="period"></p><div id="chart"></div><small id="chartNote"></small></section>
+<section class="panel"><h2>Where time went</h2><p>Share of main tick time across the recording</p><div id="ranking"></div><small id="rankNote"></small></section>
 </div>
+<div id="next"><div>@arrow-right@</div><div><b>What to try next</b><p id="advice"></p></div></div>
+<details id="resources"><summary>Tick statistics, CPU &amp; memory</summary>
+<p>CPU is averaged across logical processors. One busy thread can slow ticks even when overall CPU is low. The heap is Java’s working memory. A single high reading doesn’t prove a memory leak.</p>
+<div id="details" class="pairs"></div></details>
+<details id="worlds"><summary>Worlds &amp; chunks</summary>
+<p>Loaded chunks are in memory. Retained chunks stay loaded. Check for a growing save queue by comparing recordings.</p>
+<div id="worldData" class="pairs"></div></details>
+<details id="technical"><summary>Detailed timings</summary>
+<p>Calls count how often a task ran. Times are in milliseconds per call, except for the total. Each percentage is relative to its own group. Parent rows include their children.</p>
+<input id="sections" type="search" placeholder="Find a task or plugin…" aria-label="Filter tasks or plugins">
+<div id="groups"></div></details>
+<details><summary>How to read these numbers</summary>
+<p><b>Tick</b> — One game update. To run 20 updates per second the server has 50 milliseconds per tick.</p>
+<p><b>TPS</b> — An estimate of ticks per second based on average processing time. A good average can hide short pauses.</p>
+<p><b>MSPT</b> — Milliseconds spent processing each tick. Lower is faster.</p>
+<p><b>95th percentile</b> — 95% of the recent ticks finished in this time or less. The 99th percentile helps spot rarer delays.</p>
+<p><b>Background work</b> — Network traffic and other tasks measured separately. Their times can overlap with game updates.</p>
+</details>
+</section></div>

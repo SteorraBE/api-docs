@@ -73,7 +73,7 @@ def page(key,content,desc,name=''):
         for k,t,i in items:
             menu+=f'<a class="{"current" if section==k else ""}" href="{url(k)}">{ic(i)}{t}</a>'
         menu+='</div>'
-    if key and section!='plugins':
+    if key and section not in ('plugins', 'timings'):
         top='API reference' if section=='reference' and name else 'Documentation'
         up='/reference/' if top=='API reference' else '/'
         crumbs=f'<div class="crumb"><a href="{up}">{top}</a>{ic("chevron-right")}{title}</div>'
@@ -176,7 +176,7 @@ search.append(['World converter','Tool','/converter/','Java Bedrock Minecraft wo
 viewer=Path('timings.html').read_text(encoding='utf8')
 for icon in ['activity','file-text','arrow-right','shield-check','refresh-cw']:
     viewer=viewer.replace('@'+icon+'@',ic(icon))
-page('timings', viewer, 'Inspect tick times, CPU, memory and plugin activity from a Steorra timings report.', 'Timings viewer')
+page('timings', viewer, 'Check server speed, spot slow ticks and understand what to try next.', 'Timings viewer')
 search.append(['Timings viewer','Tool','/timings/','Profiler report TPS MSPT heap CPU GC performance'])
 order=[k for k in titles if k not in ('reference','examples')]
 for k,(lead,body) in guides.items():
