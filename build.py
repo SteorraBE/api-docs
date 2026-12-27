@@ -27,6 +27,7 @@ if args.refresh:
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['javac','-d',tmp,'ApiIndex.java'],check=True)
         subprocess.run(['javadoc','-quiet','-doclet','ApiIndex','-docletpath',tmp,'-classpath',f'{artifact}.jar','-sourcepath',server/'src/main/java','-subpackages','com.jaiden.steorra.api','-encoding','UTF-8'],check=True)
+    subprocess.run(['java','-cp',f'{artifact}.jar','ExportPalette.java'],check=True)
     subprocess.run([sys.executable,'island.py'],check=True)
     subprocess.run([sys.executable,server/'tools/package-plugin-kit.py'],check=True)
     shutil.copyfile(root/'dist'/kit,out/'downloads'/kit)
@@ -61,8 +62,8 @@ def page(key,content,desc,name=''):
     folder.mkdir(exist_ok=True,parents=True)
     section=key.split('/')[0]
     title=name or titles[section]
-    tab=section if section in ['reference','examples','timings'] else ''
-    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('timings','Timings')])
+    tab=section if section in ['reference','examples','timings','converter'] else ''
+    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('timings','Timings'),('converter','Converter')])
     menu=''
     for group,items in groups:
         menu+=f'<div class="navgroup"><h3>{group}</h3>'
@@ -127,6 +128,11 @@ public final class Welcome extends Plugin {
 }''','Welcome.java')+'</section>'
 page('',home,desc)
 search=[]
+converter=Path('converter.html').read_text(encoding='utf8')
+for icon in ['earth','arrow-up','arrow-right','download','shield-check','file-box','refresh-cw']:
+    converter=converter.replace('@'+icon+'@',ic(icon))
+page('converter',converter,'Convert Java or Bedrock Overworld terrain into a SteorraBE world on your device.', 'World converter')
+search.append(['World converter','Tool','/converter/','Java Bedrock Minecraft worlds ZIP mcworld MCA region LevelDB Steorra terrain import'])
 viewer=Path('timings.html').read_text(encoding='utf8')
 for icon in ['activity','file-text','arrow-right','shield-check','refresh-cw']:
     viewer=viewer.replace('@'+icon+'@',ic(icon))

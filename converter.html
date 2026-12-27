@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="/assets/converter/view.css">
+<script defer src="/assets/converter/view.js"></script>
+<section id="converter">
+<div class="convertbox">
+<div id="choose">
+<button type="button" id="zone">
+<span class="mapicon">@earth@</span>
+<strong id="filename">Drop a world here or choose files</strong>
+<span id="filehint">Java .zip or .mca regions · Bedrock .mcworld or .zip · 512 MiB max</span>
+</button>
+<input hidden type="file" multiple id="maps" accept=".mca,.zip,.mcworld">
+<div class="mapactions">
+<label>World folder name<input id="worldname" value="ConvertedWorld" maxlength="48" spellcheck="false" autocomplete="off"></label>
+<button class="btn primary" id="convert" disabled>Convert world @arrow-right@</button>
+</div>
+</div>
+<div id="working" hidden><strong id="stage"></strong><progress max="100" value="0"></progress><button class="btn" id="cancel">Cancel</button></div>
+<div id="ready" hidden>
+<strong id="summary"></strong><p id="stats"></p>
+<details><summary>View conversion report</summary><div id="reporttext"></div></details>
+<div class="mapactions"><a class="btn primary" download id="downloadmap">@download@ Download world ZIP</a><button class="btn" id="resetmap">@refresh-cw@ Convert another</button></div>
+</div>
+<div id="maperror" role="alert"></div>
+</div>
+<div class="privacy">@shield-check@ Your files stay in this browser. Nothing is uploaded.</div>
+</section>
+<h2>What gets converted</h2>
+<p>Overworld blocks from Y −64 to 319. Unknown blocks become air. Some properties use defaults and all biomes become plains. Check the report for substitutions. The converter skips Nether and End terrain, players, mobs, inventories, block entity data and scheduled ticks.</p>
+<p><strong>Java Edition</strong> · Zip your world with its <code>region/</code> folder or choose one or more <code>r.x.z.mca</code> files. Supports legacy block IDs and modern palettes with zlib, gzip or uncompressed chunks.</p>
+<p><strong>Bedrock Edition</strong> · Export a <code>.mcworld</code> or zip a closed world with its complete <code>db/</code> folder. Supports LevelDB subchunk versions 8 and 9 with persistent block palettes.</p>
+<details><summary>Large worlds and format limits</summary><p>Use a desktop browser for large maps. The converter accepts up to 512 MiB of input, 128 MiB per map file inside an archive, 2 GiB of expanded map files and 320 MiB of Bedrock subchunk records. Output is limited to 200,000 chunks and 256 MiB of region data. ZIP64, encrypted archives, external Java chunks, LZ4 and WorldPainter project files are unsupported.</p></details>
+<h2>Install on SteorraBE</h2>
+<ol><li>Stop the server and back up your worlds and <code>steorra.yml</code>.</li>
+<li>Extract the ZIP. Copy the new folder inside <code>worlds/</code> to your server’s <code>worlds/</code> directory. Use a fresh name to avoid overwriting existing terrain.</li>
+<li>Merge <code>world-settings.yml</code> into the existing <code>world</code> section of <code>steorra.yml</code>. The void generator leaves unconverted areas empty.</li>
+<li>Start the server privately and check the suggested spawn, region edges and <code>conversion-report.txt</code> before opening to players.</li></ol>

@@ -32,3 +32,11 @@ This uses the checked-in API index, event notes and plugin kit. Commit the gener
 ## Refresh from SteorraBE
 
 Clone [SteorraBE](https://github.com/SteorraBE/SteorraBE) with its Network submodule and build it with JDK 21. Run `python build.py --refresh --server ../SteorraBE` from the docs checkout, replacing the path if needed. This updates the symbols, event notes, plugin downloads and site. Review removed types for obsolete reference pages before publishing.
+
+## World converter
+
+The [converter](public/converter/index.html) runs in a dedicated browser worker. Serve `public/` over HTTP and visit `/converter/`. World data stays on the user's device. The converter exports Overworld terrain and a suggested spawn. Review the output report for substitutions and skipped data before installing a world.
+
+The Java reader supports raw and compressed Anvil regions, including legacy block IDs and both packed and padded palettes. The Bedrock reader follows the active LevelDB manifest, reads table files and journals and resolves each subchunk by sequence number. It supports [Bedrock subchunk formats 8 and 9](https://team-lodestone.github.io/Documentation/Bedrock/LevelDB_Output_Array_Formats/Subchunk_Format). See the [LevelDB table format](https://github.com/google/leveldb/blob/main/doc/table_format.md) for the underlying storage layout.
+
+The server refresh also runs `ExportPalette.java` to export Steorra's registered block states. Browser assets include [fflate 0.8.2](https://github.com/101arrowz/fflate) and legacy Java block mappings from [PrismarineJS minecraft-data](https://github.com/PrismarineJS/minecraft-data). The corresponding licenses are bundled under `public/assets/converter/`.
