@@ -158,7 +158,9 @@
     if(!preview)line.append(el('small','','Asset #'+p.assetId+' · '+p.url.split('/').pop()))
     const previous=projects.find(v=>keyOf(v[0])===keyOf(p))?.[0]
     if(p.status==='pending'){
+      line.append(el('strong','',previous?'Version update · '+p.tag:'New submission · '+p.tag))
       if(previous){
+        line.append(el('small','','Only '+p.tag+' is under review here. Previously approved versions remain available.'))
         line.append(link('Current release · '+previous.tag,projectUrl(previous),'pauthor'))
         if(!preview)line.append(link('Compare source on GitHub','https://github.com/'+p.repo+'/compare/'+encodeURIComponent(previous.tag)+'...'+encodeURIComponent(p.tag),'pauthor'))
       }
@@ -314,14 +316,14 @@
     const action=(key,label)=>{
       const b=document.createElement('button')
       b.type='button'
-      b.textContent=label
+      b.textContent=label+' '+p.tag
       b.className='btn '+(key==='approve'?'primary':'preject')
       b.onclick=()=>{
         notes.setCustomValidity(key!=='approve' && notes.value.trim().length<3?'Enter a reason of at least three characters.':'')
         if (!notes.reportValidity())return
-        if(!confirm(label+' '+p.name+' '+p.tag+'?'))return
+        if(!confirm(label+' '+p.name+' '+p.tag+'? This decision applies only to this release.'))return
         save({action:key,id:p.id,revision:p.revision,reason:notes.value.trim()},
-          p.name+({approve:' is now public.',reject:' was rejected.',unpublish:' was unpublished.'})[key])
+          p.name+' '+p.tag+({approve:' is now public.',reject:' was rejected.',unpublish:' was unpublished.'})[key])
       }
       row.append(b)
     }
@@ -341,6 +343,10 @@
     const details=[]
     if (view!=='browse')details.push(p.status.toUpperCase()+' · submitted '+date(p.created))
     if (view==='browse')details.push('Approved '+date(p.reviewed))
+    if(view==='mine' && p.status==='pending'){
+      const live=projects.find(v=>keyOf(v[0])===keyOf(p))?.[0]
+      details.push(p.tag+' is awaiting staff approval.'+(live?' '+live.tag+' remains available.':''))
+    }
     if (view==='staff')details.length=0
     else if (staff() && view!=='browse'){
       details.push(p.repo)
@@ -607,7 +613,7 @@
       get('pformstatus').textContent='Choose a new JAR from '+form.dataset.repo+'.'
       return
     }
-    if(user)save({...Object.fromEntries(new FormData(form)),action:'submit'},'Submitted for staff review.')
+    if(user)save({...Object.fromEntries(new FormData(form)),action:'submit'},'Version submitted for staff review. It will appear in the directory only after approval.')
   }
   search.oninput=version.onchange=sort.onchange=renderDirectory
   const failed=new URLSearchParams(location.search).has('signin')
