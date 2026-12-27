@@ -2,18 +2,19 @@
 <script defer src="/assets/plugins.js"></script>
 <section id="plugins">
 <div class="phero">
-<div><h1>Explore plugins</h1><p>Discover community projects for SteorraBE.</p></div>
-<div class="prow"><a class="btn" href="/quickstart/">@code-xml@ Developer guide</a>
-<button id="submitPlugin" class="btn primary">@package@ Submit plugin</button></div>
+<div class="pheadline"><div class="pkicker">@blocks@ STEORRABE COMMUNITY</div>
+<h1>Explore plugins</h1>
+<p>Find tools, worlds and gameplay upgrades for your server.</p>
+<label class="pquery">@search@<input type="search" id="psearch" maxlength="120" placeholder="Search plugins or creators" aria-label="Search plugins or creators"><kbd>/</kbd></label></div>
 </div>
 <div id="pdemo" hidden>Local preview · Sample projects and profiles · Downloads disabled</div>
 <div id="pnotice" role="status"></div>
 <div class="prow pbar">
 <nav aria-label="Plugin views" class="prow" id="pviews">
-<button data-view="browse" aria-pressed="true">@compass@ Discover</button><button data-view="saved">@book-marked@ Saved</button>
+<button data-view="browse" aria-pressed="true">@compass@ Discover</button><button data-view="creators">@users@ Creators</button><button data-view="saved">@book-marked@ Saved</button>
 <button data-view="mine" hidden>My submissions</button>
 <button data-view="staff" hidden>@shield-check@ Staff <span id="pcount"></span></button></nav>
-<div class="prow" id="paccount"><a id="puser" hidden></a><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button></div>
+<div class="prow" id="paccount"><a id="puser" hidden></a><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button><button id="submitPlugin" class="btn primary">@package@ Submit plugin</button></div>
 </div>
 <section id="pformpanel" hidden>
 <div class="prow pspread"><h2>Submit a plugin</h2><button id="cancelPlugin">Close</button></div>
@@ -26,6 +27,7 @@
 <label>Steorra API version<input required name="api" maxlength="16" value="1.1"></label>
 <label>GitHub release JAR<input name="url" type="url" required maxlength="420" placeholder="https://github.com/…/releases/download/v1.0/Plugin.jar"></label>
 <small class="pwide">Copy the .jar asset link from GitHub Releases. The source link and version come from the same repository and tag.</small>
+<div id="pformpreview" class="pwide"><small>Listing preview</small><div></div></div>
 <div class="prow pwide"><button class="btn primary" id="psend" disabled>Submit for review @arrow-right@</button><span id="pformstatus"></span></div>
 </form></section>
 <section id="pstaff" hidden aria-label="Staff dashboard">
@@ -49,17 +51,15 @@
 <label for="pversion">API version</label><select id="pversion"><option value="">All versions</option></select>
 </div>
 <div class="presults">
-<div class="ptools">
-<label class="pquery">@search@<input type="search" id="psearch" placeholder="Search plugins or creators" aria-label="Search plugins or authors"></label>
-<button id="preload" aria-label="Refresh directory" title="Refresh directory">@refresh-cw@</button></div>
+<div id="pactive" class="prow"></div>
 <div class="prow pspread psummary"><div id="pmeta" aria-live="polite"></div>
-<div class="prow"><select id="psort" aria-label="Sort plugins"><option value="recent">Last updated</option><option value="name">Name A–Z</option><option value="versions">Most versions</option></select>
+<div class="prow"><button id="preload" aria-label="Refresh directory" title="Refresh directory">@refresh-cw@</button><select id="psort" aria-label="Sort plugins"><option value="recent">Last updated</option><option value="name">Name A–Z</option><option value="versions">Most versions</option></select>
 <div id="pmode"><button aria-label="List view" aria-pressed="true">@align-left@</button><button aria-label="Grid view" aria-pressed="false">@layout-grid@</button></div></div></div>
-<div id="plist"></div>
+<div id="plist"></div><nav id="ppages" aria-label="Results pages" class="prow"></nav>
 <div id="pempty" hidden><span class="picon">@package-open@</span><h2></h2><p></p><button id="pclear" class="btn" hidden>Clear filters</button></div>
 </div></div>
-<section class="pdev prow"><span class="picon">@code-xml@</span><div><strong>Building your first plugin?</strong><p>Start with a working command, a form and player preferences.</p></div><a href="https://github.com/SteorraBE/example-plugin" class="btn">@github@ Example plugin @arrow-up-right@</a></section>
-<template id="ptiles">@layers@@settings@@text-cursor-input@@database@@pickaxe@@shield@@zap@@earth@@box@@book-marked@@arrow-left@@github@@download@@calendar-clock@@package@@user-round@@arrow-right@</template>
+<section class="pdev prow"><span class="picon">@code-xml@</span><div><strong>Building your first plugin?</strong><p>Start with a working command, a form and player preferences.</p></div><a class="btn" href="/quickstart/">Developer guide @arrow-right@</a><a href="https://github.com/SteorraBE/example-plugin" class="btn">@github@ Example plugin @arrow-up-right@</a></section>
+<template id="ptiles">@layers@@settings@@text-cursor-input@@database@@pickaxe@@shield@@zap@@earth@@box@@book-marked@@arrow-left@@github@@download@@calendar-clock@@package@@user-round@@arrow-right@@link@@check@@copy@@shield-check@@users@@package-open@</template>
 <template id="ptemplate"><article class="pentry">
 <div class="prow"><span class="picon">@package@</span><div class="phead"><h2></h2><small></small></div><span class="pbadge"></span></div>
 <p class="pdesc"></p><div class="pdetails"></div>

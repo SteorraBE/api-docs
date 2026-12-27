@@ -90,8 +90,8 @@ body:has(#plugins) main{margin:auto;max-width:1220px}
 .pproject{transition:border-color .15s}
 .pproject:hover{border-color:color-mix(in srgb,var(--green),var(--line) 58%)}
 .pbody{flex:1}
-#plugins .ptile{justify-content:center;flex:none;width:68px;height:68px;background:linear-gradient(145deg,var(--tone,#70eac3),color-mix(in srgb,var(--tone,#70eac3) 62%,#18335c));color:#101a2b;border-radius:16px;box-shadow:inset 0 1px 1px #ffffff50}
-#plugins .ptile .ico{width:52%;height:52%;stroke-width:1.7}
+#plugins .ptile{justify-content:center;flex:none;width:68px;height:68px;}
+
 .tone1{--tone:#abbaff}.tone2{--tone:#fd9b80}.tone3{--tone:#ffcc69}.tone4{--tone:#9fdf76}.tone5{--tone:#c59aff}.tone6{--tone:#ff9aca}.tone7{--tone:#6ceac4}.tone8{--tone:#94ccff}
 #plugins .ptitle{gap:9px}
 #plugins .pproject h2{font-size:19px}
@@ -209,3 +209,108 @@ html.light #sinspect .pentry .btn.preject{color:#a12c25}
 #plugins #pstaff h1{font-size:26px}
 }
 @media(max-width:400px){#stabs .ico{display:none}}
+
+#plugins .phero{padding:28px 36px;color:#f6fbff;isolation:isolate;border-radius:18px;background:#101927 url(realm.svg) right center/auto 100% no-repeat;box-shadow:inset 0 0 0 1px #bbeaff1c}
+#plugins .phero h1{font-weight:740;letter-spacing:-.05em;font-size:clamp(34px,4vw,46px)}
+#plugins .phero p{color:#cedaea;margin:7px 0 18px;font-size:14px}
+.pheadline{width:min(470px,51%)}
+#plugins .pkicker{display:flex;align-items:center;gap:7px;color:#72f4c9;font-size:10px;font-weight:730;letter-spacing:.14em;margin-bottom:10px}
+#plugins .phero .pquery{color:#c7d3e3;background:#0c1526ed;border:1px solid #849bb766;box-shadow:0 3px 14px #03080e26;min-height:48px;border-radius:10px}
+#plugins .phero .pquery:focus-within{border-color:#65edbf}
+#plugins .phero input{color:white;color-scheme:dark}
+#plugins .phero input::placeholder{color:#a8b9cf}
+#plugins kbd{border:1px solid #93a6c645;border-radius:5px;padding:1px 7px;font:13px/1.5 var(--mono)}
+#plugins #pdemo{margin:12px 0 0;color:var(--muted)}
+#plugins #pviews{gap:24px}
+#plugins #pviews button{padding:20px 0}
+#plugins #submitPlugin{padding:9px 14px}
+#plugins .pbar{margin:4px 0 22px}
+#plugins #pmeta{font-size:17px;font-weight:650;letter-spacing:-.025em;color:var(--text)}
+#plugins .psummary{margin:0 0 14px}
+#plugins #preload{min-height:34px;width:34px;background:none;border:0;color:var(--muted)}
+#plugins #preload:hover{color:var(--green)}
+#plugins #pactive:not(:empty){margin-bottom:14px}
+#plugins #pactive button{font-size:13px;overflow-wrap:anywhere}
+.ptext{color:var(--green)}
+#pbrowser{scroll-margin-top:calc(var(--top) + 16px)}
+#plugins #ppages{justify-content:center;gap:15px;margin-top:20px}
+#plugins #ppages:empty{display:none}
+#plugins #ppages button:disabled{opacity:.45;cursor:default}
+#plugins .ptile{box-shadow:inset 0 0 0 1px #ffffff14,inset 0 1px 0 #ffffff12;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--tone) 35%,#112436),#10182a);border-radius:14px}
+#plugins .ptile:before{content:'';width:76%;height:76%;background:url(loot.svg) var(--sprite) center/800% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0b122866)}
+#plugins .pstats .ico{width:14px;height:14px}
+#plugins .pstats .pbadge{font-weight:550}
+#plugins .pproject .pbody p{line-height:1.5}
+#plugins .pcreator{display:flex;flex-direction:column;gap:13px;padding:21px;border:var(--border);background:var(--panel);border-radius:14px;overflow-wrap:anywhere}
+#plugins .pcreator .pavatar{width:48px;height:48px}
+#plugins .pcreator h2{font-size:18px}
+#plugins .pcreator p{margin:0;flex:1}
+#plugins .pcreator:hover{border-color:var(--green)}
+#plugins .pcreator .pchip{padding:5px 10px 5px 5px;font-size:12px;display:flex;align-items:center;gap:6px}
+#plugins .pcreator .ptile{width:23px;height:23px;border-radius:5px}
+#plugins .pintro{background:linear-gradient(105deg,var(--panel) 35%,color-mix(in srgb,var(--tint) 55%,var(--panel)))}
+#plugins .psections{gap:24px;border-bottom:var(--border);margin:12px 0 20px}
+#plugins .psections button{padding:15px 0;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+#plugins .psections button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+#plugins .psectionbody .poverview{font-size:15px;line-height:1.8}
+#plugins .psectionbody .pcommands{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.9 var(--mono);background:var(--panel);border:var(--border);border-radius:12px;color:var(--green);padding:17px}
+#plugins .pcommands .btn{display:flex;margin-top:10px;padding:7px 12px;font-family:Inter,sans-serif}
+#plugins .pcurrent{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;background:var(--panel);border:var(--border);border-radius:12px;margin-top:22px;overflow-wrap:anywhere}
+#plugins .pcurrent button{margin-left:auto}
+#plugins .previewed{color:var(--green);font-weight:600;background:var(--tint);padding:7px 10px;border-radius:7px;text-align:center}
+#plugins .psteps{padding:0;list-style:none;counter-reset:step}
+#plugins .psteps li{counter-increment:step;display:flex;gap:14px;line-height:1.7;padding:14px 0;color:var(--body);border-bottom:var(--border);overflow-wrap:anywhere}
+#plugins .psteps li:before{content:counter(step);background:var(--tint);color:var(--green);width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:650}
+#plugins .pdev a+a{margin-left:0}
+#plugins button,#plugins .btn,#plugins .psection{overflow-wrap:anywhere}
+@media(min-width:961px){#plugins .pfilters{position:sticky;top:calc(var(--top) + 12px)}}
+@media(max-width:1110px){#plugins .phero{background-size:100% 100%,auto 100%;background-image:linear-gradient(90deg,#101927 0%,#101927db 34%,transparent 70%),url(realm.svg);background-position:center,75% center}}
+@media(max-width:940px){#plugins .phero{padding:22px;background-position:center,85% center}.pheadline{width:54%}#plugins #pviews{gap:16px}#plugins #pviews button{font-size:13px}}
+@media(max-width:760px){
+#plugins .phero{padding:20px;background-position:center,86% center;background-size:100% 100%,auto 90%;background-image:linear-gradient(90deg,#101927 0%,#101927bb 44%,transparent 89%),url(realm.svg)}
+#plugins .phero p{max-width:60%;font-size:13px}
+.pheadline{width:100%}
+#plugins .phero h1{font-size:32px;max-width:65%}
+#plugins .pbar{gap:6px;flex-direction:column;align-items:stretch!important;margin:8px 0 14px}
+#plugins #pviews{flex-wrap:nowrap;overflow-x:auto;gap:19px}
+#plugins #pviews button{flex:none;padding:12px 0}
+#plugins #paccount{padding:4px 0 10px;gap:12px}
+#plugins #submitPlugin{margin-left:auto}
+#plugins .psections{gap:14px;font-size:13px}
+#plugins .psections button{padding:11px 0}
+#plugins .psummary .prow{gap:5px}
+#plugins #pmeta{font-size:15px}
+#plugins .pside{margin-top:0}
+}
+@media(max-width:520px){
+#plugins .phero{padding:18px 14px 14px;background-size:100% 100%,auto 160px;background-position:center,86% top;background-image:linear-gradient(0deg,#101927 18%,transparent 45%),url(realm.svg)}
+#plugins .phero:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#101927 0%,#101927c4 40%,transparent 85%);z-index:-1}
+#plugins .phero h1{font-size:28px;line-height:1.03}
+#plugins .phero p{font-size:12px;line-height:1.5;margin-bottom:12px}
+#plugins .pkicker{font-size:8px;margin-bottom:8px}
+#plugins .phero .pquery{min-height:41px}
+#plugins #pviews{gap:14px}
+#plugins #pviews button{font-size:12px;gap:5px}
+#plugins #pviews .ico,#plugins kbd{display:none}
+#plugins #psort{max-width:115px}
+#plugins .pstats .pupdated{font-size:11px}
+#plugins .pcurrent button{margin:0}
+#plugins .psections{gap:10px;font-size:12px}
+#plugins #paccount:has(#plogin[hidden]):has(#puser[hidden]){display:none}
+#plugins .pdev a+a{margin-left:0}
+}
+
+#pformpreview>div{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--bg);border:var(--border);border-radius:12px;margin-top:7px}
+#plugins .previewed{display:flex;align-items:center;justify-content:center;gap:8px}
+#plugins .psectionbody{overflow-wrap:anywhere}
+#plugins .pintro .btn,#plugins .pside .btn{white-space:normal;max-width:100%}
+#plugins .psectionbody pre{max-width:100%;overflow:auto}
+@media(max-width:520px){
+#plugins .phero:before{background:linear-gradient(90deg,#101927 0%,#101927df 42%,#10192785 57%,transparent 80%)}
+#plugins #paccount:has(#plogin[hidden]):has(#puser[hidden]){display:flex}
+#plugins #paccount:has(#plogin[hidden]):has(#puser[hidden]) #submitPlugin{margin-left:0}
+#plugins #submitPlugin{padding:7px 10px;font-size:12px}
+#plugins #pviews{gap:13px}
+#plugins #pviews button{font-size:12px}
+#plugins #pviews button:last-child{margin-right:4px}
+}

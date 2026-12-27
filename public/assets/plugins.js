@@ -48,6 +48,99 @@
     latest.clear()
     for(const v of projects)latest.add(v[0])
   }
+  let page=1,returnTo='#browse'
+  const pageSize=12
+  const browseViews=['browse','saved','creators','mine']
+  function restoreFilters(){
+    const params=new URLSearchParams(location.hash.split('?')[1])
+    category=categories.includes(params.get('category'))?params.get('category'):''
+    search.value=(params.get('q')||'').slice(0,120)
+    sort.value=['name','versions'].includes(params.get('sort'))?params.get('sort'):'recent'
+    grid=params.get('layout')==='grid'
+    page=Math.max(1,parseInt(params.get('page'),10)||1)
+    const api=params.get('api')
+    if(api && /^\d+\.\d+(\.\d+)?$/.test(api))version.add(new Option(api,api,true,true))
+    else version.value=''
+  }
+  function rememberFilters(){
+    const params=new URLSearchParams()
+    if(search.value.trim())params.set('q',search.value.trim())
+    if(category)params.set('category',category)
+    if(version.value)params.set('api',version.value)
+    if(sort.value!=='recent')params.set('sort',sort.value)
+    if(grid)params.set('layout','grid')
+    if(page>1)params.set('page',page)
+    returnTo='#'+view+(params.size?'?'+params:'')
+    if(location.hash!==returnTo && (location.hash||params.size))history.replaceState(null,'',returnTo)
+  }
+  function filterResults(){
+    page=1
+    renderDirectory()
+  }
+  function pagination(count){
+    const total=Math.max(1,Math.ceil(count/pageSize))
+    page=Math.min(page,total)
+    const nav=get('ppages')
+    nav.replaceChildren()
+    if(total===1)return
+    function jump(n){
+      page=n
+      renderDirectory()
+      get('pbrowser').scrollIntoView({block:'start'})
+    }
+    const prev=button('Previous','btn',()=>jump(page-1),10)
+    const next=button('Next','btn',()=>jump(page+1))
+    next.append(icon(16))
+    prev.disabled=page<=1
+    next.disabled=page>=total
+    nav.append(prev,el('small','','Page '+page+' of '+total),next)
+  }
+  function copyButton(label,value,i=17){
+    const b=button(label,'btn pcopy',async()=>{
+      try{
+        await navigator.clipboard.writeText(value)
+        b.replaceChildren(icon(18),'Copied')
+        setTimeout(()=>b.replaceChildren(icon(i),label),1800)
+      }catch{window.prompt('Copy this text',value)}
+    },i)
+    return b
+  }
+  function creatorCard(groups){
+    const p=groups[0][0],id=idOf(p),profile=profiles[id]||{}
+    const card=link('',authorUrl(p),'pcreator')
+    const name=el('div','pbody')
+    name.append(el('h2','',profile.display||p.author),el('small','','@'+p.author))
+    const intro=el('div','prow')
+    intro.append(avatar(id),name,icon(16))
+    const tags=el('div','prow')
+    for(const g of groups.slice(0,3)){
+      const item=el('span','pchip',g[0].name)
+      item.prepend(tile(g[0]))
+      tags.append(item)
+    }
+    card.append(intro,el('p','',profile.bio||'Publishes '+[...new Set(groups.map(g=>g[0].category.toLowerCase()))].join(' and ')+' plugins.'),tags)
+    return card
+  }
+  function activeFilters(){
+    const row=get('pactive')
+    row.replaceChildren()
+    function chip(text,clear){
+      const b=button(text,'pchip',()=>{clear();filterResults()})
+      b.append(' ×')
+      b.setAttribute('aria-label','Remove '+text)
+      row.append(b)
+    }
+    if(category)chip(category,()=>category='')
+    if(version.value)chip('API '+version.value,()=>version.value='')
+    if(search.value.trim())chip('“'+search.value.trim()+'”',()=>search.value='')
+    if(row.children.length)row.append(button('Clear all','ptext',clearFilters))
+  }
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey||event.target.closest('input,select,textarea,[contenteditable]')||!search.offsetWidth)return
+    event.preventDefault()
+    event.stopPropagation()
+    search.focus()
+  },true)
   function select(next){
     get('pformpanel').hidden=true
     category=search.value=version.value=''
@@ -55,11 +148,12 @@
     else location.hash=next
   }
   function navigate(){
-    const [page,value]=location.hash.slice(1).split('/')
+    const [page,value]=location.hash.slice(1).split('?')[0].split('/')
     route=page||'browse'
     try{active=decodeURIComponent(value||'')}catch{active=''}
     if(route==='review'||route==='history'){active=route==='history'?'history':'pending';route='staff'}
-    view=['browse','saved','mine','staff'].includes(route)?route:'browse'
+    view=[...browseViews,'staff'].includes(route)?route:'browse'
+    if(browseViews.includes(route))restoreFilters()
     get('pformpanel').hidden=true
     showAccount()
     renderDirectory()
@@ -77,7 +171,7 @@
     for(const b of views.children){
       const key=b.dataset.view
       b.hidden=key==='mine'?!user||preview:key==='staff'&&!staff()
-      if(b.hidden && key===view)view='browse'
+      if(b.hidden && key===view){view='browse';route='browse'}
     }
     get('psend').disabled=!user||preview
     get('pformstatus').textContent=preview?'Preview only. Submissions are disabled.':user?'':configured?'Sign in above to submit a release.':'Submissions are not open yet.'
@@ -388,7 +482,8 @@
   function tile(p){
     const i=categories.indexOf(p.category)+1
     const box=el('span','ptile tone'+i)
-    box.append(icon(i))
+    box.setAttribute('aria-hidden','true')
+    box.style.setProperty('--sprite',((i-1)*100/7)+'%')
     return box
   }
   function bookmark(p){
@@ -416,8 +511,13 @@
     heading.append(link(p.name,projectUrl(p,!latest.has(p))))
     title.append(heading,link('@'+p.author,authorUrl(p),'pauthor'))
     const meta=el('div','prow pstats')
-    meta.append(el('span','pbadge',p.category),el('span','pchip','API '+p.api),
-      el('span','',versions.length+(versions.length===1?' version':' versions')),el('span','','Updated '+date(p.reviewed)))
+    const label=el('span','pbadge',p.category)
+    label.prepend(icon(categories.indexOf(p.category)+1))
+    const updated=el('span','pupdated',date(p.reviewed))
+    updated.prepend(icon(13))
+    const tag=el('span','ptag',p.tag)
+    tag.prepend(icon(0))
+    meta.append(label,el('span','pchip','API '+p.api),tag,updated)
     body.append(title,el('p','',p.description),meta)
     node.append(tile(p),body,bookmark(p))
     return node
@@ -432,7 +532,7 @@
     info.append(el('h2','',data.display||login),el('small','','@'+login+' · GitHub'))
     if(flags[id]?.hidden || self && profileHidden)info.append(el('small','',' · Profile text hidden from visitors'))
     if(data.bio)info.append(el('p','',data.bio))
-    header.append(avatar(id),info)
+    header.append(avatar(id),info,copyButton('Share',location.href))
     if(!preview)header.append(link('GitHub','https://github.com/'+encodeURIComponent(login),'btn',11))
     detail.append(header)
     if(self && !preview){
@@ -474,19 +574,55 @@
     header.append(tile(p),body,bookmark(p))
     body.append(el('small','',p.tag+' · API '+p.api+' · Approved '+date(p.reviewed)))
     if(!preview)header.append(link('Download '+p.tag,p.url,'btn primary',12))
+    else header.append(el('small','','Preview only'))
     if(user && user.id===idOf(p))header.append(button('Submit new version','btn',()=>{
       form.reset()
       for(const name of ['name','category','description','overview','api'])form.elements[name].value=p[name]||''
       form.elements.name.readOnly=true
       form.dataset.repo=p.repo
       get('pformpanel').querySelector('h2').textContent='New version of '+p.name
+      previewListing()
       get('pformpanel').hidden=false
       form.elements.url.focus()
       get('pformpanel').scrollIntoView({block:'center'})
     }))
     const layout=el('div','ppage'),main=el('div'),sidebar=el('div','pentry pside')
-    if(p.overview)main.append(el('h2','psection','Overview'),el('p','poverview',p.overview))
-    main.append(el('h2','psection','Versions ('+versions.length+')'))
+    const nav=el('nav','prow psections')
+    nav.setAttribute('aria-label','Project sections')
+    const sections=['Overview','Versions ('+versions.length+')','Installation']
+    const panels=sections.map(()=>el('section','psectionbody'))
+    function openPanel(i){
+      for(const [j,panel] of panels.entries()){
+        panel.hidden=i!==j
+        nav.children[j].setAttribute('aria-pressed',String(i===j))
+      }
+    }
+    sections.forEach((title,i)=>nav.append(button(title,'',()=>openPanel(i))))
+    const [overview,releases,guide]=panels
+    const description=p.overview||p.description
+    for(const block of description.split(/\n\s*\n/)){
+      const commands=block.trim().startsWith('/')
+      const piece=el(commands?'pre':'p',commands?'pcommands':'poverview',block)
+      if(commands)piece.append(copyButton('Copy',block,19))
+      overview.append(piece)
+    }
+    const steps=el('ol','psteps')
+    for(const text of [
+      'Check that your SteorraBE server supports API '+p.api+'. Back up your server before updating.',
+      'Review the tagged source and download the '+p.tag+' JAR. Compare the checksum when one is provided.',
+      'Stop the server. Place the JAR in the plugins folder and remove any older copy of this plugin.',
+      'Start SteorraBE and check the console for '+p.name+' loading successfully.'
+    ])steps.append(el('li','',text))
+    guide.append(el('h2','psection','Install '+p.name),steps)
+    if(preview)guide.append(el('small','','Example only. Downloads are disabled in this preview.'))
+    if(p.digest)guide.append(el('p','poverview',p.digest),copyButton('Copy checksum',p.digest,19))
+    main.append(nav,...panels)
+    const current=el('div','pcurrent')
+    current.append(el('strong','',p.tag+' · API '+p.api),el('small','','Approved '+date(p.reviewed)),button('All versions','btn',()=>openPanel(1),0))
+    overview.append(current)
+    if(versions.length>1 && !latest.has(p))overview.prepend(link('View latest approved release · '+versions[0].tag,projectUrl(versions[0]),'prow pauthor',16))
+    openPanel(selected?1:0)
+
     for(const release of versions){
       const row=card(release)
       row.querySelector('h2').replaceChildren(link(release.tag+' · API '+release.api,projectUrl(release)))
@@ -494,13 +630,15 @@
       row.querySelector('small').remove()
       row.querySelector('.pbadge').remove()
       if(preview)row.querySelector('.plinks').remove()
-      main.append(row)
+      releases.append(row)
     }
     const creator=link('@'+p.author,authorUrl(p),'prow pauthor')
     creator.prepend(avatar(idOf(p)))
-    sidebar.append(el('strong','','Submitted by'),creator,el('strong','','Category'),el('span','',p.category),
+    sidebar.append(el('span','previewed','Staff approved'),el('strong','','Submitted by'),creator,el('strong','','Category'),el('span','',p.category),
       el('strong','','Supported API versions'),el('span','',[...new Set(versions.map(v=>v.api))].join(', ')))
-    if(!preview)sidebar.append(link('Repository','https://github.com/'+p.repo,'btn',11))
+    sidebar.append(copyButton('Share version',new URL(projectUrl(p),location.href).href))
+    if(!preview)sidebar.append(link('Source at '+p.tag,'https://github.com/'+p.repo+'/tree/'+encodeURIComponent(p.tag),'btn',11))
+    sidebar.querySelector('.previewed').prepend(icon(20))
     layout.append(main,sidebar)
     detail.append(header,layout)
     document.title=p.name+' · SteorraBE Plugins'
@@ -508,7 +646,7 @@
   }
   function clearFilters(){
     category=search.value=version.value=''
-    renderDirectory()
+    filterResults()
   }
   function renderDirectory(){
     document.title='Plugins · SteorraBE'
@@ -528,12 +666,13 @@
     detail.replaceChildren()
     if(dashboard){document.title='Staff · SteorraBE Plugins';renderStaff();return}
     if(subpage){
-      detail.append(link('All plugins','#browse','prow pback',10))
+      detail.append(link('Back to results',returnTo,'prow pback',10))
       if(!(route==='user'?profile(active):project(active)))
         detail.append(el('h2','psection',offline?'Directory unavailable':'This page isn’t available.'))
       return
     }
-    const grouped=view==='browse'||view==='saved'
+    const creators=view==='creators'
+    const grouped=view!=='mine'
     const records=grouped?projects.filter(v=>view!=='saved'||saved.has((preview?'sample:':'')+keyOf(v[0]))):
       entries.filter(p=>user && p.authorId===user.id).map(p=>[p])
     const selected=version.value
@@ -541,28 +680,51 @@
     for(const api of [...new Set(records.flat().map(p=>p.api))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true})))
       version.add(new Option(api,api))
     version.value=selected
+    if(version.selectedIndex===-1)version.selectedIndex=0
     const q=search.value.trim().toLowerCase()
     const matches=records.map(group=>group.filter(p=>(!version.value||p.api===version.value)&&
-      [p.name,p.author,p.repo,p.description,p.tag,p.category,profiles[idOf(p)]?.display].join(' ').toLowerCase().includes(q))).filter(v=>v.length)
+      [p.name,p.author,p.repo,p.description,p.tag,p.category,profiles[idOf(p)]?.display,profiles[idOf(p)]?.bio].join(' ').toLowerCase().includes(q))).filter(v=>v.length)
     get('pcategories').replaceChildren(...['',...categories].map((name,i)=>{
-      const b=button(name||'All categories','prow',()=>{category=name;renderDirectory()},i)
+      const b=button(name||'All categories','prow',()=>{category=category===name?'':name;filterResults()},i)
       b.setAttribute('aria-pressed',String(category===name))
-      b.append(el('small','',String(matches.filter(v=>!name||v[0].category===name).length)))
+      const pool=matches.filter(v=>!name||v[0].category===name)
+      b.append(el('small','',String(creators?new Set(pool.map(g=>idOf(g[0]))).size:pool.length)))
       return b
     }))
     const list=matches.filter(v=>!category || v[0].category===category)
     list.sort((a,b)=>sort.value==='name'?a[0].name.localeCompare(b[0].name):
       sort.value==='versions'?b.length-a.length||newest(a[0],b[0]):newest(a[0],b[0]))
+    let results=list
+    if(creators){
+      const people=new Map()
+      for(const g of list){
+        const id=idOf(g[0])
+        if(!people.has(id))people.set(id,[])
+        people.get(id).push(g)
+      }
+      results=[...people.values()]
+      if(sort.value==='name')results.sort((a,b)=>a[0][0].author.localeCompare(b[0][0].author))
+      if(sort.value==='versions')results.sort((a,b)=>b.length-a.length)
+    }
+    sort.options[2].textContent=creators?'Most projects':'Most versions'
+    search.placeholder=creators?'Search creators or projects':'Search plugins or creators'
+    get('plugins').querySelector('.phero h1').textContent=({creators:'Meet the creators',saved:'Saved plugins',mine:'My submissions'})[view]||'Explore plugins'
+    get('plugins').querySelector('.phero p').textContent=({creators:'Explore the people behind SteorraBE plugins.',saved:'Your bookmarks are stored in this browser.',mine:'Track each version from submission to publication.'})[view]||'Find tools, worlds and gameplay upgrades for your server.'
+    pagination(results.length)
+    activeFilters()
+    rememberFilters()
+    for(const [i,b] of [...get('pmode').children].entries())b.setAttribute('aria-pressed',String(Number(grid)===i))
     get('plist').classList.toggle('grid',grid)
-    get('plist').replaceChildren(...list.map(v=>grouped?summary(v):card(v[0])))
-    get('pmeta').textContent=list.length+(grouped?' project':' release')+(list.length===1?'':'s')+(view==='saved'?' saved on this device':'')
+    get('plist').replaceChildren(...results.slice((page-1)*pageSize,page*pageSize).map(v=>creators?creatorCard(v):grouped?summary(v):card(v[0])))
+    const noun=creators?'creator':grouped?'plugin':'release'
+    get('pmeta').textContent=results.length+' '+noun+(results.length===1?'':'s')
     const empty=get('pempty')
     empty.hidden=list.length>0
     const filters=!!(category||q||version.value)
     get('pclear').hidden=!filters
     const [title,copy]=offline?['Directory unavailable','Use the refresh button to try again.']:
       filters?['No matching plugins','Try another name, creator or category.']:
-      ({browse:['No published plugins yet',configured?'Submit a release to get the directory started.':'The directory is waiting for setup.'],
+      ({creators:['No published creators yet','Creators appear here after their first project is approved.'],browse:['No published plugins yet',configured?'Submit a release to get the directory started.':'The directory is waiting for setup.'],
         saved:['No saved projects','Use the bookmark on a project to save it on this device.'],
         mine:['No submissions yet','Submit a plugin to track its review here.'],
         review:['All caught up','New submissions will appear here for staff review.'],
@@ -591,12 +753,25 @@
     navigate()
     window.scrollTo(0,0)
   })
+  function previewListing(){
+    const data=Object.fromEntries(new FormData(form))
+    const match=data.url.match(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/([^/]+)\/[^/]+\.jar$/)
+    const body=el('div','pbody')
+    const title=el('div','prow')
+    title.append(el('h2','',data.name.trim()||'Plugin name'),el('small','','@'+(user&&!preview?user.login:'your-handle')))
+    const stats=el('div','prow pstats')
+    stats.append(el('span','pbadge',data.category||'Category'),el('span','pchip','API '+(data.api||'—')),el('span','',match?.[1]||'Release tag'))
+    body.append(title,el('p','',data.description.trim()||'Your short description will appear here.'),stats)
+    get('pformpreview').lastElementChild.replaceChildren(tile({category:data.category||'Other'}),body)
+  }
+  form.oninput=previewListing
   get('submitPlugin').onclick=()=>{
     if(form.dataset.repo)form.reset()
     get('pformstatus').textContent=user?'':get('pformstatus').textContent
     delete form.dataset.repo
     form.elements.name.readOnly=false
     get('pformpanel').querySelector('h2').textContent='Submit a plugin'
+    previewListing()
     get('pformpanel').hidden=false
     if(configured && !user){
       get('plogin').focus()
@@ -613,9 +788,9 @@
       get('pformstatus').textContent='Choose a new JAR from '+form.dataset.repo+'.'
       return
     }
-    if(user)save({...Object.fromEntries(new FormData(form)),action:'submit'},'Version submitted for staff review. It will appear in the directory only after approval.')
+    if(user && !preview)save({...Object.fromEntries(new FormData(form)),action:'submit'},'Version submitted for staff review. It will appear in the directory only after approval.')
   }
-  search.oninput=version.onchange=sort.onchange=renderDirectory
+  search.oninput=version.onchange=sort.onchange=filterResults
   const failed=new URLSearchParams(location.search).has('signin')
   if(failed)history.replaceState(null,'','/plugins/')
   showAccount()

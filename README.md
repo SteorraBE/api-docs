@@ -33,9 +33,9 @@ Find the numeric `id` at `https://api.github.com/users/USERNAME`. Update the sta
 
 ### Browsing projects and profiles
 
-Browse by category, search by creator or repository, or choose an API version to see compatible releases. A filtered card opens the matching version. The **Saved** tab uses local browser storage on this device. Bookmarks survive sign-out and do not sync across devices.
+Use **Discover** for plugins and **Creators** for profiles. Press `/` to search or `Ctrl+K` to search the docs. The address bar keeps the active search, category, API, sort, layout and results page so you can share a filtered view. Search terms are included in copied links. A filtered card opens the matching version. The **Saved** tab uses local browser storage on this device. Bookmarks survive sign-out and do not sync across devices.
 
-Open a project to view its overview, supported API versions, tagged source, JAR and approval dates. Select a version to share its link. To update your own project, choose **Submit new version** and provide another GitHub Releases JAR from the same repository. Staff review the new submission separately.
+Open a project to view its overview, supported API versions, tagged source, JAR and approval dates. The Installation tab includes setup steps and a copyable checksum when available. The submission form previews a listing as you type. Select a version to share its link. To update your own project, choose **Submit new version** and provide another GitHub Releases JAR from the same repository. Staff review the new submission separately.
 
 Sign in and select your handle to edit your display name and short bio. The site stores these fields in Redis under your GitHub user ID. It displays unreviewed profile text alongside your GitHub handle and avatar. A profile is public only while it has at least one approved release. Your private submissions and review notes stay out of the public profile.
 
