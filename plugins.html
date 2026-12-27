@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="/assets/plugins.css">
+<script defer src="/assets/markdown-it.min.js"></script>
 <script defer src="/assets/plugins.js"></script>
 <section id="plugins">
 <div class="phero">
@@ -23,7 +24,7 @@
 <label>Plugin name<input name="name" required minlength="2" maxlength="48" placeholder="Plugin name"></label>
 <label>Category<select name="category" required><option value="">Choose a category</option></select></label>
 <label class="pwide">Short description<textarea rows="3" required minlength="20" maxlength="320" name="description" placeholder="What does your plugin do?"></textarea></label>
-<label class="pwide">Project overview (optional)<textarea name="overview" maxlength="1200" rows="5" placeholder="Features, setup instructions and commands. Use plain text."></textarea></label>
+<label class="pwide">Project overview (optional, Markdown supported)<textarea name="overview" maxlength="1200" rows="5" placeholder="## Features&#10;- **Fast setup**&#10;- Run `/help` to get started."></textarea></label>
 <label>Steorra API version<input required name="api" maxlength="16" value="1.1"></label>
 <label>GitHub release JAR<input name="url" type="url" required maxlength="420" placeholder="https://github.com/…/releases/download/v1.0/Plugin.jar"></label>
 <small class="pwide">Copy the .jar asset link from GitHub Releases. The source link and version come from the same repository and tag.</small>

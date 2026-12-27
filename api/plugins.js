@@ -97,7 +97,7 @@ async function create(body,user) {
   const name=field(body.name,'Plugin name',2,48)
   const description=field(body.description,'Description',20,320)
   const overview=typeof body.overview==='string'?body.overview.trim().replaceAll('\r\n','\n'):''
-  check(overview.length<=1200 && !/[\x00-\x09\x0b-\x1f\x7f]/.test(overview),400,'Use up to 1200 characters of plain text for the overview.')
+  check(overview.length<=1200 && !/[\x00-\x09\x0b-\x1f\x7f]/.test(overview),400,'Use up to 1200 characters of Markdown for the overview.')
   const api=field(body.api,'API version',3,16)
   check(/^\d+\.\d+(?:\.\d+)?$/.test(api),400,'Enter a numeric API version such as 1.1.')
   check(categories.includes(body.category),400,'Choose a category.')

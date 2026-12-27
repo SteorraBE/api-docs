@@ -105,6 +105,30 @@
     },i)
     return b
   }
+  const markdown=window.markdownit({html:false,breaks:true}).disable(['image','table'])
+  markdown.validateLink=url=>/^https?:\/\//i.test(url)
+  // Keep existing slash-command paragraphs literal, including Markdown punctuation.
+  markdown.core.ruler.before('inline','commands',state=>{
+    const tokens=state.tokens
+    for(let i=0;i<tokens.length;i++){
+      const t=tokens[i]
+      if(t.type==='paragraph_open' && t.level===0 && tokens[i+1].content.startsWith('/')){
+        const code=new state.Token('code_block','code',0)
+        code.content=tokens[i+1].content
+        tokens.splice(i,3,code)
+      }
+    }
+  })
+  function renderOverview(source){
+    const body=el('div','pmarkdown')
+    body.innerHTML=markdown.render(source)
+    for(const a of body.querySelectorAll('a'))a.rel='ugc nofollow noreferrer'
+    for(const pre of body.querySelectorAll('pre')){
+      pre.className='pcommands'
+      pre.append(copyButton('Copy',pre.textContent.replace(/\n$/,''),19))
+    }
+    return body
+  }
   function creatorCard(groups){
     const p=groups[0][0],id=idOf(p),profile=profiles[id]||{}
     const card=link('',authorUrl(p),'pcreator')
@@ -459,7 +483,7 @@
     find('.prelease').href=base+'/releases/tag/'+encodeURIComponent(p.tag)
     find('.pdownload').href=p.url
     if(p.digest)find('.pdownload').title=p.digest
-    if(p.overview && view!=='browse')find('.pdesc').after(el('p','poverview',p.overview))
+    if(p.overview && view!=='browse')find('.pdesc').after(renderOverview(p.overview))
     if(preview && view==='staff')find('.plinks').remove()
     if(staff() && view==='browse')find('.padmin').append(button('Manage release','btn',()=>{
       staffTab=''
@@ -599,13 +623,7 @@
     }
     sections.forEach((title,i)=>nav.append(button(title,'',()=>openPanel(i))))
     const [overview,releases,guide]=panels
-    const description=p.overview||p.description
-    for(const block of description.split(/\n\s*\n/)){
-      const commands=block.trim().startsWith('/')
-      const piece=el(commands?'pre':'p',commands?'pcommands':'poverview',block)
-      if(commands)piece.append(copyButton('Copy',block,19))
-      overview.append(piece)
-    }
+    overview.append(p.overview?renderOverview(p.overview):el('p','poverview',p.description))
     const steps=el('ol','psteps')
     for(const text of [
       'Check that your SteorraBE server supports API '+p.api+'. Back up your server before updating.',
@@ -762,6 +780,7 @@
     const stats=el('div','prow pstats')
     stats.append(el('span','pbadge',data.category||'Category'),el('span','pchip','API '+(data.api||'—')),el('span','',match?.[1]||'Release tag'))
     body.append(title,el('p','',data.description.trim()||'Your short description will appear here.'),stats)
+    if(data.overview.trim())body.append(renderOverview(data.overview.trim()))
     get('pformpreview').lastElementChild.replaceChildren(tile({category:data.category||'Other'}),body)
   }
   form.oninput=previewListing
