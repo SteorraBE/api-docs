@@ -17,7 +17,7 @@ The [plugin directory](https://api-docs-xi.vercel.app/plugins/) uses the Node.js
 1. [Register a GitHub OAuth app](https://github.com/settings/applications/new) with homepage `https://api-docs-xi.vercel.app` and callback `https://api-docs-xi.vercel.app/api/plugins/`. Keep the trailing slash on the callback. Use the same production domain throughout.
 2. Create a dedicated [Upstash Redis database](https://console.upstash.com/). Use its REST URL and read/write REST token. Keep eviction disabled to retain reviews.
 3. In Vercel, open the project settings and add the following production environment variables. Keep credentials out of source control, frontend assets and chat.
-4. Redeploy and sign in from Plugins. Check that the owner sees **Review queue** and **History**. Test a submission with a separate account. Check visibility while signed out before and after approval.
+4. Redeploy and sign in from Plugins. Check that the owner sees the **Staff** tab. Test a submission with a separate account. Check visibility while signed out before and after approval.
 
 | Variable | Value |
 | --- | --- |
@@ -40,6 +40,19 @@ Open a project to view its overview, supported API versions, tagged source, JAR 
 Sign in and select your handle to edit your display name and short bio. The site stores these fields in Redis under your GitHub user ID. It displays unreviewed profile text alongside your GitHub handle and avatar. A profile is public only while it has at least one approved release. Your private submissions and review notes stay out of the public profile.
 
 For a local design preview, serve the public folder on localhost and open `/plugins/?preview=1`. This shows labeled sample listings when the API is unconfigured. Downloads and sign-in are disabled in the preview.
+
+### Staff dashboard
+
+Open [Staff](https://api-docs-xi.vercel.app/plugins/#staff) after signing in with an allowlisted account. The owner and staff have the same moderation controls. Manage membership through the Vercel allowlist.
+
+- **Review queue** shows pending releases oldest first. Inspect the source, release asset, version history and any comparison with the currently approved tag.
+- **Published** lets you unpublish one version at a time. Other approved versions remain available.
+- **Profiles** lists submitters with published projects. Hide or restore custom names and bios with a private reason. The latest decision remains visible to staff. The GitHub identity, avatar and projects stay visible. Editing hidden text does not restore it.
+- **History** shows reviewed releases with their decision timeline. Search by project, handle, repository, tag or reviewer and filter by status.
+
+Decision messages are visible to the submitter. Private notes are visible to staff only. Each release allows up to 20 private notes of up to 240 characters. If another reviewer changes a release, refresh and read the latest decision before acting.
+
+For an isolated demo on a local static server, open `/plugins/?preview=1#staff`. Changes in this preview live only in the current page and reset on reload. The demo requires an unconfigured API and a loopback hostname.
 
 ### Reviewing releases
 

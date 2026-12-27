@@ -4,6 +4,7 @@ const env = process.env
 const categories = ['Administration','Chat','Economy','Gameplay','Protection','Utilities','Worlds','Other']
 const catalog = 'steorra:plugins:v1'
 const profilesKey = 'steorra:profiles:v1'
+const moderationKey = 'steorra:profile-moderation:v1'
 const token = () => randomBytes(32).toString('base64url')
 const key = value => createHash('sha256').update(value).digest('base64url')
 const fail = (status, message) => { throw Object.assign(new Error(message), {status}) }
@@ -117,12 +118,43 @@ async function create(body,user) {
   check(saved===1,409,'That JAR is already listed or awaiting review.')
 }
 
+async function moderateProfile(body,user) {
+  check(role(user.id)!=='member',403,'Staff access required.')
+  const id=field(body.profileId,'Profile ID',1,20)
+  check(/^[1-9]\d*$/.test(id),400,'Invalid profile ID.')
+  const reason=field(body.reason,'Internal reason',3,240)
+  const raw=await redis('HGET',moderationKey,id)
+  const current=raw?JSON.parse(raw):{revision:0,hidden:false}
+  const hidden=body.action==='hideProfile'
+  check(current.revision===body.revision && current.hidden!==hidden,409,'Profile changed. Refresh before continuing.')
+  const updated={hidden,reason,reviewer:user.login,reviewerId:user.id,reviewed:Date.now(),revision:current.revision+1}
+  const saved=await redis('EVAL',`
+    if not redis.call('HGET',KEYS[2],ARGV[1]) and ARGV[4]=='hideProfile' then return 0 end
+    if (redis.call('HGET',KEYS[1],ARGV[1]) or '') ~= ARGV[2] then return 0 end
+    redis.call('HSET',KEYS[1],ARGV[1],ARGV[3])
+    return 1`,2,moderationKey,profilesKey,id,raw||'',JSON.stringify(updated),body.action)
+  check(saved===1,409,'Profile changed. Refresh before continuing.')
+}
+
 async function review(body,user) {
   check(role(user.id)!=='member',403,'Staff access required.')
   const id=field(body.id,'Submission ID',36,36)
   const raw=await redis('HGET',catalog,id)
   check(raw,404,'Submission not found.')
   const entry=JSON.parse(raw)
+  if(body.action==='note'){
+    check(entry.revision===body.revision,409,'This release changed. Refresh before adding your note.')
+    const notes=entry.notes||[]
+    check(notes.length<20,409,'This release already has 20 staff notes.')
+    const note={text:field(body.reason,'Staff note',3,240),reviewer:user.login,reviewerId:user.id,created:Date.now()}
+    const updated={...entry,revision:entry.revision+1,notes:[...notes,note]}
+    const saved=await redis('EVAL',`
+      if redis.call('HGET',KEYS[1],ARGV[1]) ~= ARGV[2] then return 0 end
+      redis.call('HSET',KEYS[1],ARGV[1],ARGV[3])
+      return 1`,1,catalog,id,raw,JSON.stringify(updated))
+    check(saved===1,409,'This release changed. Refresh before adding your note.')
+    return
+  }
   const next={approve:'approved',reject:'rejected',unpublish:'removed'}[body.action]
   check(entry.revision===body.revision && entry.status===(next==='removed'?'approved':'pending'),409,
     'This listing has changed. Refresh before reviewing it.')
@@ -172,12 +204,18 @@ module.exports = async function handler(req,res) {
       }
       const ids=new Set(entries.filter(p=>p.status==='approved').map(p=>p.profileId || p.authorId))
       if(user) ids.add(user.id)
-      const profiles={}
+      const profiles={},moderation={}
+      let flagsForSelf=false
       if(ids.size){
-        const rows=await redis('HMGET',profilesKey,...ids)
-        Array.from(ids).forEach((id,i)=>{ if(rows[i]) profiles[id]=JSON.parse(rows[i]) })
+        const [rows,flags]=await Promise.all([redis('HMGET',profilesKey,...ids),redis('HMGET',moderationKey,...ids)])
+        Array.from(ids).forEach((id,i)=>{
+          const flag=flags[i] && JSON.parse(flags[i])
+          if(id===user?.id)flagsForSelf=!!flag?.hidden
+          if(staff && flag)moderation[id]=flag
+          if(rows[i] && (!flag?.hidden || staff || user?.id===id))profiles[id]=JSON.parse(rows[i])
+        })
       }
-      return res.json({configured:true,profiles,user:user?{...user,role:role(user.id)}:null,entries})
+      return res.json({configured:true,profiles,moderation:staff?moderation:undefined,profileHidden:!!(user && flagsForSelf),user:user?{...user,role:role(user.id)}:null,entries})
     }
     check(req.method==='POST',405,'Method not allowed.')
     check(req.headers.origin===origin && req.headers['content-type']?.split(';')[0]==='application/json',403,'Invalid request origin.')
@@ -193,7 +231,8 @@ module.exports = async function handler(req,res) {
       if(display || bio) await redis('HSET',profilesKey,user.id,JSON.stringify({display,bio}))
       else await redis('HDEL',profilesKey,user.id)
     } else if (body.action==='submit') await create(body,user)
-    else if (['approve','reject','unpublish'].includes(body.action)) await review(body,user)
+    else if (['hideProfile','restoreProfile'].includes(body.action)) await moderateProfile(body,user)
+    else if (['approve','reject','unpublish','note'].includes(body.action)) await review(body,user)
     else fail(400,'Unknown action.')
     res.json({ok:true})
   } catch(error) {

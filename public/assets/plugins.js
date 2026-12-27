@@ -58,16 +58,17 @@
     const [page,value]=location.hash.slice(1).split('/')
     route=page||'browse'
     try{active=decodeURIComponent(value||'')}catch{active=''}
-    view=['browse','saved','mine','history','review'].includes(route)?route:'browse'
+    if(route==='review'||route==='history'){active=route==='history'?'history':'pending';route='staff'}
+    view=['browse','saved','mine','staff'].includes(route)?route:'browse'
     get('pformpanel').hidden=true
     showAccount()
     renderDirectory()
   }
   function showAccount(){
     get('plogin').hidden=!!user || !configured
-    get('plogout').hidden=!user
+    get('plogout').hidden=!user||preview
     const account=get('puser')
-    account.hidden=!user
+    account.hidden=!user||preview
     if(user){
       account.href='#user/'+user.id
       account.replaceChildren(avatar(user.id),'@'+user.login+(staff()?' · '+user.role:''))
@@ -75,12 +76,158 @@
     get('pcount').textContent=entries.filter(p=>p.status==='pending').length
     for(const b of views.children){
       const key=b.dataset.view
-      b.hidden=key==='mine'?!user:['review','history'].includes(key)&&!staff()
+      b.hidden=key==='mine'?!user||preview:key==='staff'&&!staff()
       if(b.hidden && key===view)view='browse'
     }
-    get('psend').disabled=!user
-    get('pformstatus').textContent=user?'':configured?'Sign in above to submit a release.':'Submissions are not open yet.'
+    get('psend').disabled=!user||preview
+    get('pformstatus').textContent=preview?'Preview only. Submissions are disabled.':user?'':configured?'Sign in above to submit a release.':'Submissions are not open yet.'
   }
+  let flags={},profileHidden=false,selectedId='',staffTab=''
+  const stamp=n=>new Date(n).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})
+  function staffDemo(){
+    const base=samples().map((p,i)=>({...p,id:'sample'+i,authorId:p.profileId,created:p.reviewed-3600000,
+      revision:2,history:[{reviewer:'PreviewStaff',status:'approved',reviewed:p.reviewed}]}))
+    const pending=[1,4,5].map((i,j)=>({...base[i],id:'update'+i,tag:'v1.3.0',revision:1,status:'pending',
+      history:[],reviewed:null,created:Date.now()-(3-j)*3600000}))
+    return [...pending,...base]
+  }
+  function demoDecision(body){
+    if(!staff() || !preview)throw Error('Preview is unavailable.')
+    const reviewer='PreviewStaff', reviewed=Date.now()
+    if(['hideProfile','restoreProfile'].includes(body.action)){
+      flags[body.profileId]={hidden:body.action==='hideProfile',revision:body.revision+1,reason:body.reason,reviewer,reviewed}
+    }else{
+      const p=entries.find(p=>p.id===body.id)
+      if(!p || p.revision!==body.revision)throw Error('Refresh the preview.')
+      if(body.action==='note'){
+        p.notes=[...(p.notes||[]),{text:body.reason,reviewer,created:reviewed}]
+      }else{
+        const status={approve:'approved',reject:'rejected',unpublish:'removed'}[body.action]
+        if(!status)throw Error('This action is disabled in preview.')
+        p.status=status
+        p.reviewed=reviewed
+        p.history.push({status,reviewer,reviewed,reason:body.reason})
+      }
+      p.revision++
+    }
+    group()
+    navigate()
+  }
+  function staffInput(label,hint,action,submit,destructive=false){
+    const box=el('form','sinput')
+    const input=el('input')
+    input.placeholder=hint
+    input.required=true
+    input.minLength=3
+    input.maxLength=240
+    input.setAttribute('aria-label',label)
+    const send=el('button','btn'+(destructive?' preject':''),action)
+    box.append(el('strong','',label),input,send)
+    box.onsubmit=e=>{
+      e.preventDefault()
+      if(input.value.trim().length<3){input.setCustomValidity('Enter at least three characters.');input.reportValidity();return}
+      submit(input.value.trim())
+    }
+    input.oninput=()=>input.setCustomValidity('')
+    return box
+  }
+  function inspectCreator(p){
+    const id=idOf(p), data=profiles[id]||{}, state=flags[id]||{}
+    const node=el('article','pentry')
+    const title=el('div','prow')
+    title.append(avatar(id),link('@'+p.author,authorUrl(p),'pauthor'),el('span','pbadge',state.hidden?'Hidden':'Visible'))
+    node.append(title,el('h2','',data.display||p.author),el('p','',data.bio||'No custom bio.'))
+    if(state.reviewed)node.append(el('small','', (state.hidden?'Hidden':'Restored')+' by @'+state.reviewer+' · '+stamp(state.reviewed)+' — '+state.reason))
+    node.append(el('small','','Only the custom name and bio are affected. The GitHub handle, avatar and projects stay visible.'))
+    if(data.display||data.bio||state.hidden){
+      const label=state.hidden?'Restore profile text':'Hide profile text'
+      node.append(staffInput('Internal reason','Visible only to staff',label,reason=>{
+        if(confirm(label+' for @'+p.author+'?'))save({action:state.hidden?'restoreProfile':'hideProfile',profileId:id,revision:state.revision||0,reason},label+' · @'+p.author)
+      },!state.hidden))
+    }
+    node.append(el('strong','','Published projects'))
+    for(const v of projects.filter(v=>idOf(v[0])===id))node.append(link(v[0].name,projectUrl(v[0]),'pauthor'))
+    return node
+  }
+  function inspectRelease(p){
+    const node=card(p)
+    const admin=node.querySelector('.padmin')
+    node.querySelector('.picon').replaceWith(tile(p))
+    const line=el('div','saudit')
+    line.append(el('small','','Submitted '+stamp(p.created)+' · '+p.repo))
+    if(!preview)line.append(el('small','','Asset #'+p.assetId+' · '+p.url.split('/').pop()))
+    const previous=projects.find(v=>keyOf(v[0])===keyOf(p))?.[0]
+    if(p.status==='pending'){
+      if(previous){
+        line.append(link('Current release · '+previous.tag,projectUrl(previous),'pauthor'))
+        if(!preview)line.append(link('Compare source on GitHub','https://github.com/'+p.repo+'/compare/'+encodeURIComponent(previous.tag)+'...'+encodeURIComponent(p.tag),'pauthor'))
+      }
+      line.append(el('p','','Check the submitter, tagged source, JAR and API compatibility before approving.'))
+    }
+    for(const d of p.history||[])line.append(el('small','',d.status+' by @'+d.reviewer+' · '+stamp(d.reviewed)+(d.reason?' — '+d.reason:'')))
+    admin.before(line)
+    if(['pending','approved'].includes(p.status)){
+      admin.append(el('strong','','Decision message · visible to submitter'))
+      moderation(admin,p)
+    }
+    const notes=el('div','saudit')
+    for(const n of p.notes||[])notes.append(el('small','','@'+n.reviewer+' · '+stamp(n.created)),el('p','',n.text))
+    node.append(notes,staffInput('Private staff note','Visible only to staff','Add note',reason=>
+      save({action:'note',id:p.id,revision:p.revision,reason},'Staff note added.')))
+    return node
+  }
+  function renderStaff(){
+    if(!staff())return
+    const tab=['pending','approved','history','profiles'].includes(active)?active:'pending'
+    const filter=get('sfilter'), query=get('squery')
+    const records={
+      pending:entries.filter(p=>p.status==='pending').sort((a,b)=>a.created-b.created),
+      approved:entries.filter(p=>p.status==='approved').sort(newest),
+      history:entries.filter(p=>p.status!=='pending').sort(newest)
+    }
+    records.profiles=[...new Map(records.approved.slice().reverse().map(p=>[idOf(p),p])).values()].sort((a,b)=>a.author.localeCompare(b.author))
+    get('srole').textContent=preview?'Practice with sample data. Reload the page to reset.':'Signed in as @'+user.login+' · '+user.role
+    for(const b of get('stabs').children){
+      b.setAttribute('aria-pressed',String(tab===b.dataset.tab))
+      b.querySelector('strong').textContent=records[b.dataset.tab].length
+      b.onclick=()=>select('staff/'+b.dataset.tab)
+    }
+    const creators=tab==='profiles'
+    if(tab!==staffTab){
+      staffTab=tab
+      query.value=''
+      selectedId=location.hash.split('/')[2]||''
+      const names=creators?['All profiles','Hidden','Visible']:tab==='history'?['All decisions','Approved','Rejected','Removed']:['All categories',...categories]
+      filter.replaceChildren(...names.map((name,i)=>new Option(name,i?name:'')))
+    }
+    const q=query.value.trim().toLowerCase()
+    const list=records[tab].filter(p=>{
+      const status=creators?(flags[idOf(p)]?.hidden?'Hidden':'Visible'):tab==='history'?p.status:p.category
+      return (!filter.value||filter.value.toLowerCase()===status.toLowerCase()) &&
+        [p.name,p.author,p.repo,p.tag,idOf(p),profiles[idOf(p)]?.display,...(p.history||[]).map(d=>d.reviewer)].join(' ').toLowerCase().includes(q)
+    })
+    const chosen=list.find(p=>p.id===selectedId)||list[0]
+    selectedId=chosen?.id||''
+    get('smeta').textContent=list.length+(creators?' profile':' release')+(list.length===1?'':'s')+(tab==='pending'?' · Oldest first':'')
+    const inspect=get('sinspect')
+    get('slist').replaceChildren(...list.map(p=>{
+      const b=button('','sitem',()=>{
+        selectedId=p.id
+        renderStaff()
+        if(matchMedia('(max-width:760px)').matches)inspect.scrollIntoView({block:'start'})
+      })
+      b.setAttribute('aria-pressed',String(p===chosen))
+      const info=el('span','')
+      info.append(el('strong','',creators?'@'+p.author:p.name+' · '+p.tag),
+        el('small','',creators?(flags[idOf(p)]?.hidden?'Hidden':'Visible'): '@'+p.author+' · '+(tab==='history'?p.status:'API '+p.api)))
+      b.append(creators?avatar(idOf(p)):tile(p),info)
+      return b
+    }))
+    inspect.replaceChildren(chosen?(creators?inspectCreator(chosen):inspectRelease(chosen)):
+      el('div','pentry',q||filter.value?'No matching records.':tab==='pending'?'All caught up. No releases are waiting for review.':'No records yet.'))
+  }
+  get('squery').oninput=get('sfilter').onchange=renderStaff
+  get('srefresh').onclick=()=>preview?renderStaff():get('preload').click()
   function samples(){
     const rows=[
       ['MultiWorld','Worlds','Create persistent worlds, manage their visibility and travel between them with a Bedrock world picker.','KanadeBlue','124839201'],
@@ -102,9 +249,11 @@
       const data=await request()
       configured=data.configured
       preview=!configured && ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('preview')
-      entries=preview?samples():data.entries
-      profiles=data.profiles||{}
-      user=data.user
+      entries=preview?staffDemo():data.entries
+      profiles=preview?{demo1:{display:'Rainforge',bio:'Building protection and chat tools for Bedrock.'},demo2:{display:'VoxelSmith',bio:'Developer of Copper Ledger and Trail Guide.'}}:data.profiles||{}
+      flags=data.moderation||{}
+      profileHidden=data.profileHidden
+      user=preview?{id:'preview',login:'PreviewStaff',role:'staff'}:data.user
       offline=false
       notice(message)
     }catch(err){
@@ -139,6 +288,7 @@
     const buttons=[...document.querySelectorAll('#plugins button')].filter(b=>!b.disabled)
     buttons.forEach(b=>b.disabled=true)
     try{
+      if(preview){demoDecision(body);notice('Preview · '+message);return}
       await request(body)
       if(body.action==='submit'){form.reset();select('mine')}
       if(body.action==='logout'){form.reset();select('browse')}
@@ -149,7 +299,7 @@
     }finally{
       busy=false
       buttons.forEach(b=>b.disabled=false)
-      get('psend').disabled=!user
+      get('psend').disabled=!user||preview
     }
   }
   function moderation(container,p){
@@ -191,7 +341,8 @@
     const details=[]
     if (view!=='browse')details.push(p.status.toUpperCase()+' · submitted '+date(p.created))
     if (view==='browse')details.push('Approved '+date(p.reviewed))
-    if (staff() && view!=='browse'){
+    if (view==='staff')details.length=0
+    else if (staff() && view!=='browse'){
       details.push(p.repo)
       for(const d of p.history||[])details.push(d.status+' by @'+d.reviewer+' · '+date(d.reviewed)+(d.reason?' — '+d.reason:''))
     }else if(view==='mine' && p.reason) details.push('Staff note — '+p.reason)
@@ -209,7 +360,11 @@
     find('.pdownload').href=p.url
     if(p.digest)find('.pdownload').title=p.digest
     if(p.overview && view!=='browse')find('.pdesc').after(el('p','poverview',p.overview))
-    if(staff() && (view==='review'||view==='browse'||view==='history'&&p.status==='approved'))moderation(find('.padmin'),p)
+    if(preview && view==='staff')find('.plinks').remove()
+    if(staff() && view==='browse')find('.padmin').append(button('Manage release','btn',()=>{
+      staffTab=''
+      select('staff/approved/'+p.id)
+    }))
     return node
   }
   function avatar(id){
@@ -269,11 +424,12 @@
     const header=el('section','pintro')
     const info=el('div','pbody')
     info.append(el('h2','',data.display||login),el('small','','@'+login+' · GitHub'))
+    if(flags[id]?.hidden || self && profileHidden)info.append(el('small','',' · Profile text hidden from visitors'))
     if(data.bio)info.append(el('p','',data.bio))
     header.append(avatar(id),info)
     if(!preview)header.append(link('GitHub','https://github.com/'+encodeURIComponent(login),'btn',11))
     detail.append(header)
-    if(self){
+    if(self && !preview){
       const edit=el('form','pedit pentry')
       const fields=[['display','Display name',40],['bio','Short bio',200]]
       for(const [key,label,max] of fields){
@@ -351,11 +507,20 @@
   function renderDirectory(){
     document.title='Plugins · SteorraBE'
     for(const b of views.children)b.setAttribute('aria-pressed',String(b.dataset.view===view))
-    const subpage=route==='user'||route==='project'
+    const dashboard=view==='staff' && !!staff()
+    get('pstaff').hidden=!dashboard
+    if(!dashboard){
+      staffTab=''
+      get('slist').replaceChildren()
+      get('sinspect').replaceChildren()
+      if(!staff()){staffTab=selectedId=get('squery').value='';get('srole').textContent=''}
+    }
+    const subpage=route==='user'||route==='project'||dashboard
     detail.hidden=!subpage
     get('pbrowser').hidden=subpage
     get('plugins').classList.toggle('subpage',subpage)
     detail.replaceChildren()
+    if(dashboard){document.title='Staff · SteorraBE Plugins';renderStaff();return}
     if(subpage){
       detail.append(link('All plugins','#browse','prow pback',10))
       if(!(route==='user'?profile(active):project(active)))
@@ -364,7 +529,7 @@
     }
     const grouped=view==='browse'||view==='saved'
     const records=grouped?projects.filter(v=>view!=='saved'||saved.has((preview?'sample:':'')+keyOf(v[0]))):
-      entries.filter(p=>view==='mine'?p.authorId===user?.id:view==='review'?p.status==='pending':p.status!=='pending').map(p=>[p])
+      entries.filter(p=>user && p.authorId===user.id).map(p=>[p])
     const selected=version.value
     version.replaceChildren(new Option('All versions',''))
     for(const api of [...new Set(records.flat().map(p=>p.api))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true})))
@@ -407,7 +572,7 @@
     if(busy)return
     busy=true
     get('preload').disabled=true
-    try{await reload()}finally{busy=false;get('preload').disabled=false}
+    try{if(preview)navigate();else await reload()}finally{busy=false;get('preload').disabled=false}
   }
   get('pclear').onclick=get('preset').onclick=clearFilters
   const modes=[...get('pmode').children]

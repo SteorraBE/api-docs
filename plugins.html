@@ -12,8 +12,7 @@
 <nav aria-label="Plugin views" class="prow" id="pviews">
 <button data-view="browse" aria-pressed="true">@compass@ Discover</button><button data-view="saved">@book-marked@ Saved</button>
 <button data-view="mine" hidden>My submissions</button>
-<button data-view="review" hidden>Review queue <span id="pcount"></span></button>
-<button data-view="history" hidden>History</button></nav>
+<button data-view="staff" hidden>@shield-check@ Staff <span id="pcount"></span></button></nav>
 <div class="prow" id="paccount"><a id="puser" hidden></a><a href="/api/plugins/?action=login" id="plogin" hidden>@github@ Sign in with GitHub</a><button hidden id="plogout">Sign out</button></div>
 </div>
 <section id="pformpanel" hidden>
@@ -29,6 +28,19 @@
 <small class="pwide">Copy the .jar asset link from GitHub Releases. The source link and version come from the same repository and tag.</small>
 <div class="prow pwide"><button class="btn primary" id="psend" disabled>Submit for review @arrow-right@</button><span id="pformstatus"></span></div>
 </form></section>
+<section id="pstaff" hidden aria-label="Staff dashboard">
+<div class="prow pspread"><div><h1>Staff dashboard</h1><p id="srole"></p></div>
+<button class="btn" id="srefresh">@refresh-cw@ Refresh</button></div>
+<nav id="stabs" aria-label="Staff tools">
+<button data-tab="pending">@calendar-clock@ Review queue <strong></strong></button>
+<button data-tab="approved">@package@ Published <strong></strong></button>
+<button data-tab="profiles">@users@ Profiles <strong></strong></button>
+<button data-tab="history">@scroll-text@ History <strong></strong></button>
+</nav>
+<div class="ptools"><label class="pquery">@search@<input id="squery" type="search" aria-label="Search staff records" placeholder="Search plugins, accounts or tags"></label>
+<select id="sfilter" aria-label="Filter staff records"></select></div>
+<div class="sboard"><div><div id="smeta" aria-live="polite"></div><div id="slist"></div></div><div id="sinspect"></div></div>
+</section>
 <div id="pdetail" hidden></div>
 <div id="pbrowser">
 <div class="pfilters">

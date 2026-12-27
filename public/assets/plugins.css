@@ -171,3 +171,41 @@ body:has(#plugins) main{margin:auto;max-width:1220px}
 #plugins #psort{font-size:12px;max-width:150px}
 #plugins #psearch::placeholder{font-size:12px}
 }
+#pstaff h1{font-size:32px;margin:0}
+#plugins #pstaff #srole{margin:6px 0 0;font-size:13px}
+#plugins:has(#pstaff:not([hidden])) .pdev{display:none}
+#stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 18px}
+#stabs button,.sitem{display:flex;align-items:center;gap:10px;background:var(--panel);padding:16px 14px;border:var(--border);border-radius:12px;text-align:left;color:var(--body);font-weight:550}
+#stabs strong{margin-left:auto;font-size:17px}
+#stabs button[aria-pressed=true],.sitem[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.sboard{display:grid;grid-template-columns:minmax(265px,32%) minmax(0,1fr);gap:20px;margin-top:20px}
+#smeta{font-size:13px;color:var(--muted);margin:0 0 9px}
+#slist{display:grid;gap:8px;max-height:65vh;overflow:auto;padding:3px}
+.sitem{padding:13px 12px;width:100%;overflow-wrap:anywhere;gap:12px}
+.sitem small,.sitem strong{display:block}
+#plugins .sitem .ptile,#plugins .sitem .pavatar{width:38px;height:38px;border-radius:10px}
+#sinspect{scroll-margin-top:calc(var(--top) + 10px)}
+#sinspect .padmin,#sinspect .sinput,.saudit{display:grid;gap:9px}
+#sinspect .padmin:empty,.saudit:empty{display:none}
+#sinspect .padmin,#sinspect .sinput{padding-top:16px;border-top:var(--border)}
+#sinspect .sinput{grid-template-columns:1fr auto;align-items:start}
+#sinspect .sinput strong{grid-column:1/-1}
+#sinspect .sinput input{background:var(--bg)}
+#sinspect .saudit p{font-size:14px}
+#sinspect .pauthor{color:var(--green);width:fit-content}
+#sinspect .pentry{gap:16px}
+#sinspect .pentry .btn{width:fit-content}
+#sinspect .pentry .btn.preject{border-color:#d5747150;color:#e57970}
+html.light #sinspect .pentry .btn.preject{color:#a12c25}
+@media(max-width:970px){#stabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.sboard{grid-template-columns:1fr;gap:14px}
+#slist{max-height:220px}
+#stabs{gap:7px;margin:15px 0}
+#stabs button{gap:6px;font-size:13px;padding:12px 9px}
+#plugins #pstaff .ptools{display:grid;grid-template-columns:1fr}
+#sinspect .sinput{grid-template-columns:1fr}
+#plugins #pstaff .ptools select{width:100%}
+#plugins #pstaff h1{font-size:26px}
+}
+@media(max-width:400px){#stabs .ico{display:none}}
