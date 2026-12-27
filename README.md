@@ -90,3 +90,9 @@ The [converter](public/converter/index.html) runs in a dedicated browser worker.
 The Java reader supports raw and compressed Anvil regions, including legacy block IDs and both packed and padded palettes. The Bedrock reader follows the active LevelDB manifest, reads table files and journals and resolves each subchunk by sequence number. It supports [Bedrock subchunk formats 8 and 9](https://team-lodestone.github.io/Documentation/Bedrock/LevelDB_Output_Array_Formats/Subchunk_Format). See the [LevelDB table format](https://github.com/google/leveldb/blob/main/doc/table_format.md) for the underlying storage layout.
 
 The server refresh also runs `ExportPalette.java` to export Steorra's registered block states. Browser assets include [fflate 0.8.2](https://github.com/101arrowz/fflate) and legacy Java block mappings from [PrismarineJS minecraft-data](https://github.com/PrismarineJS/minecraft-data). The corresponding licenses are bundled under `public/assets/converter/`.
+
+## API changes
+
+Edit `changes/next.md` for unreleased plugin changes. Use `changes/0.1.19.md` as an example for a published version. Run `python build.py` to regenerate the Changes page, navigation and search index. The page uses these local notes and requires no GitHub connection.
+
+Start each entry with `### Added | Event | WorldLifecycleEvent` or the corresponding change type, kind and Java signature. Use Added, Changed, Removed or Existing and Event or Method. Describe the event timing, cancellation or return value, failure conditions and any migration steps. Mark unchanged hooks as Existing. Include Java snippets that compile with the indicated API version.

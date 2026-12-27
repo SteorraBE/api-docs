@@ -62,8 +62,8 @@ def page(key,content,desc,name=''):
     folder.mkdir(exist_ok=True,parents=True)
     section=key.split('/')[0]
     title=name or titles[section]
-    tab=section if section in ['reference','examples','timings','converter','plugins'] else ''
-    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('plugins','Plugins'),('timings','Timings'),('converter','Converter')])
+    tab=section if section in ['reference','examples','timings','converter','plugins','changes'] else ''
+    tabs=''.join(f'<a class="{"sel" if tab==k else ""}" href="{url(k)}">{t}</a>' for k,t in [('','Guides'),('reference','API Reference'),('examples','Examples'),('plugins','Plugins'),('timings','Timings'),('converter','Converter'),('changes','Changes')])
     menu=''
     for group,items in groups:
         menu+=f'<div class="navgroup"><h3>{group}</h3>'
@@ -128,6 +128,39 @@ public final class Welcome extends Plugin {
 }''','Welcome.java')+'</section>'
 page('',home,desc)
 search=[]
+def change_page():
+    versions = sorted((p for p in Path('changes').glob('*.md') if re.fullmatch(r'\d+\.\d+\.\d+', p.stem)),
+                      key=lambda p: tuple(map(int, p.stem.split('.'))), reverse=True)
+    releases = []
+    preview = Path('changes/next.md')
+    if preview.exists():
+        releases.append(('next', 'API 1.2', 'Unreleased', preview))
+    for i, path in enumerate(versions):
+        releases.append(('v'+path.stem, 'v'+path.stem, 'Latest release' if i == 0 else 'Released', path))
+    content = '<nav class="release-jump" aria-label="API versions">'
+    for key,title,_,_file in releases:
+        content += f'<a href="#{key}">{title}</a>'
+    content += '</nav><div class="change-tools"><input type="search" id="change-query" aria-label="Filter API changes" placeholder="Find a class, method or action..."><select id="change-kind" aria-label="API type"><option value="">All types</option><option value="Event">Events</option><option value="Method">Methods</option></select><select id="change-status" aria-label="Change type"><option value="">All changes</option><option>Added</option><option>Changed</option><option>Removed</option><option>Existing</option></select></div><p id="change-count" role="status"></p>'
+    for key,title,status,path in releases:
+        intro,*entries = re.split(r'(?m)^### ',path.read_text(encoding='utf8'))
+        seen=set()
+        content += f'<section class="release-entry" id="{key}"><div class="release-meta"><h2>{title}</h2><span class="badge">{status}</span></div>{md(intro)}'
+        search.append(['Changes '+title,'API changes','/changes/#'+key,intro])
+        for entry in entries:
+            heading,body=entry.strip().split('\n',1)
+            action,kind,symbol=heading.split(' | ')
+            owner=symbol.split('.')[0]
+            anchor=key+'-'+re.sub('[^a-z0-9]+','-',symbol.lower()).strip('-')
+            if anchor in seen or action not in ('Added','Changed','Existing','Removed') or kind not in ('Event','Method'):
+                raise ValueError(heading)
+            seen.add(anchor)
+            link=mini('/reference/'+owner+'/',owner+' reference') if (out/'reference'/owner/'index.html').exists() and key!='next' else ''
+            content += f'<section class="api-change" id="{anchor}" data-kind="{kind}" data-status="{action}"><div class="change-label"><span>{action}</span>{kind}</div><h3><a href="#{anchor}">{esc(symbol)}</a></h3>{md(body)}{link}</section>'
+            search.append([action+' '+symbol,'API changes','/changes/#'+anchor,re.sub(r'\s+', ' ',body)])
+        content += '</section>'
+    page('changes',content,'Explore new signatures, event actions and migration examples by server version.', 'Changes')
+
+change_page()
 plugins=Path('plugins.html').read_text(encoding='utf8')
 plugins=re.sub(r'@([a-z-]+)@',lambda m:ic(m.group(1)),plugins)
 page('plugins',plugins,'Browse approved SteorraBE plugins, submit a GitHub release and track staff reviews.', 'Plugins')

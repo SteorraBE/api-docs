@@ -106,3 +106,41 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Enter'&&e.target===field&&rows[index]){e.preventDefault();rows[index].click()}
 })
+
+const changeQuery = $('#change-query')
+if (changeQuery) {
+  const kind = $('#change-kind'), status = $('#change-status')
+  const sections = [...document.querySelectorAll('.release-entry')]
+  function filterChanges() {
+    const terms = changeQuery.value.toLowerCase().trim().split(/\s+/)
+    let count = 0
+    for (const section of sections) {
+      let visible = 0
+      for (const item of section.querySelectorAll('.api-change')) {
+        const text = item.textContent.toLowerCase()
+        item.hidden = (kind.value && item.dataset.kind !== kind.value)
+          || (status.value && item.dataset.status !== status.value)
+          || !terms.every(term => text.includes(term))
+        if (!item.hidden) visible++
+      }
+      section.hidden = !visible
+      count += visible
+    }
+    $('#change-count').textContent = count ? count + (count === 1 ? ' entry' : ' entries') : 'No matches. Try a different name or clear the filters.'
+  }
+  function revealChange() {
+    const target = document.getElementById(location.hash.slice(1))
+    if (target && target.closest('[hidden]')) {
+      changeQuery.value = kind.value = status.value = ''
+      filterChanges()
+      target.scrollIntoView()
+    }
+  }
+  for (const control of [changeQuery,kind,status]) control.addEventListener('input',filterChanges)
+  window.addEventListener('hashchange',revealChange)
+  document.querySelector('.release-jump').addEventListener('click',event => {
+    if (event.target.hash === location.hash) revealChange()
+  })
+  filterChanges()
+  revealChange()
+}

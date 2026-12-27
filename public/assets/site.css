@@ -61,3 +61,33 @@ dialog::backdrop{background:#030609a8;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:366px){.actions .btn{font-size:12px;padding:11px 9px}.section-title{flex-wrap:wrap}.icons{gap:9px}}
 @media(max-width:640px){.art:before,.art:after{inset:0}}
 @media(min-width:881px) and (max-width:1400px){.tabs{gap:18px;margin-left:5px}.top{gap:14px}.icons .searchbtn{width:auto;border:none;background:none;padding:6px}.searchbtn kbd,.searchbtn span{display:none}}
+
+.release-jump,.release-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.release-jump{margin:24px 0}
+.release-jump a{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
+.release-jump a:hover,.release-jump a:focus-visible{background:var(--tint);border-color:var(--green)}
+.release-entry{border-top:1px solid var(--line);padding:30px 0}
+.release-entry .release-meta h2{margin:0}
+.release-meta a{margin-left:auto}
+.release-entry h3{font-size:17px}
+
+.release-entry li{overflow-wrap:anywhere}
+@media(min-width:881px) and (max-width:1080px){.top .tabs{gap:12px;margin-left:0;font-size:13px}.top .logo{width:auto;padding-left:14px}.logo span{display:none}.top .icons{gap:9px}}
+
+.change-tools{display:flex;flex-wrap:wrap;gap:10px}
+.change-tools input,.change-tools select{font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+.change-tools input{min-width:160px;flex:2 1 260px}
+.change-tools select{flex:1 1 116px}
+.article #change-count{font-size:13px;color:var(--muted)}
+.api-change{margin-top:24px;padding:20px 0 0 20px;border-left:2px solid var(--line)}
+.api-change:target{border-color:var(--green);background:linear-gradient(90deg,var(--tint),transparent 65%)}
+.change-label{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:12px}
+.change-label span{color:var(--green);background:var(--tint);padding:4px 8px;border-radius:6px}
+[data-status="Changed"] .change-label span{color:#8ebeff;background:#142945}
+[data-status="Existing"] .change-label span{color:var(--body);background:var(--panel2)}
+.api-change h3{margin:12px 0;font:600 16px/1.55 var(--mono);overflow-wrap:anywhere}
+.article .api-change h3 a{color:var(--text);text-decoration:none}
+.article .api-change h3 a:hover{color:var(--green)}
+.api-change p,.api-change code{overflow-wrap:anywhere}
+.api-change pre code{overflow-wrap:normal}
+@media(max-width:640px){.api-change{padding-left:12px}.api-change h3{font-size:15px}.change-tools input{flex-basis:100%}}
