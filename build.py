@@ -23,7 +23,12 @@ jar="steorra-api-1.2.jar"
 if args.refresh or args.refresh_api:
     root=args.server.resolve()
     server=root/'steorra'
-    version=ElementTree.parse(server/'pom.xml').findtext('{*}version')
+    if (server/'tools/build_version.py').is_file():
+        sys.path.insert(0,str(server/'tools'))
+        from build_version import packaged_version
+        version=packaged_version(server)
+    else:
+        version=ElementTree.parse(server/'pom.xml').findtext('{*}version')
     artifact=server/'target'/f'steorra-{version}'
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['javac','-d',tmp,'ApiIndex.java'],check=True)
