@@ -1,0 +1,118 @@
+BlockType.Builder	Methods	buildIndexed	BlockType buildIndexed(int[][] stateIndices)
+CommandContext	Methods	argument	String argument(String name)
+CommandContext	Methods	arguments	Map<String,String> arguments()
+CommandContext	Methods	decimal	float decimal(String name, float fallback)
+CommandContext	Methods	integer	int integer(String name, int fallback)
+CommandContext	Methods	label	String label()
+CommandContext	Methods	position	CommandPosition position(String name, CommandPosition origin, float yaw, float pitch)
+CommandNode	Methods	getOverloads	List<CommandOverload> getOverloads()
+CommandNode	Methods	of	static CommandNode of(String name, String description, String permission, List<CommandOverload> signatures, Consumer<CommandContext> action, String... aliases)
+CommandNode	Methods	parse	Optional<CommandContext> parse(CommandSender sender, String label, String... args)
+CommandOverload	Constructors	CommandOverload	CommandOverload(CommandParameter... parameters)
+CommandOverload	Constructors	CommandOverload	CommandOverload(List<CommandParameter> parameters)
+CommandOverload	Methods	parameters	List<CommandParameter> parameters()
+CommandOverload	Methods	usage	String usage()
+CommandOverload	type	CommandOverload	record CommandOverload
+CommandParameter	Constructors	CommandParameter	CommandParameter(String name, CommandParameter.Type type, boolean optional)
+CommandParameter	Methods	name	String name()
+CommandParameter	Methods	optional	boolean optional()
+CommandParameter	Methods	optional	static CommandParameter optional(String name, CommandParameter.Type type)
+CommandParameter	Methods	required	static CommandParameter required(String name, CommandParameter.Type type)
+CommandParameter	Methods	type	CommandParameter.Type type()
+CommandParameter	Methods	usage	String usage()
+CommandParameter	type	CommandParameter	record CommandParameter
+CommandParameter.Type	Fields	FLOAT	static final CommandParameter.Type FLOAT
+CommandParameter.Type	Fields	INTEGER	static final CommandParameter.Type INTEGER
+CommandParameter.Type	Fields	PLAYER	static final CommandParameter.Type PLAYER
+CommandParameter.Type	Fields	POSITION	static final CommandParameter.Type POSITION
+CommandParameter.Type	Fields	STRING	static final CommandParameter.Type STRING
+CommandParameter.Type	Fields	TEXT	static final CommandParameter.Type TEXT
+CommandParameter.Type	Methods	valueOf	static CommandParameter.Type valueOf(String name)
+CommandParameter.Type	Methods	values	static CommandParameter.Type[] values()
+CommandParameter.Type	type	CommandParameter.Type	enum CommandParameter.Type
+CommandPosition	Constructors	CommandPosition	CommandPosition(float x, float y, float z)
+CommandPosition	Methods	resolve	CommandPosition resolve(String position, float yaw, float pitch)
+CommandPosition	Methods	value	static float value(String token, float base)
+CommandPosition	Methods	x	float x()
+CommandPosition	Methods	y	float y()
+CommandPosition	Methods	z	float z()
+CommandPosition	type	CommandPosition	record CommandPosition
+CommandTargets	Constructors	CommandTargets	CommandTargets(CommandSender sender, List<SteorraPlayer> online)
+CommandTargets	Constructors	CommandTargets	CommandTargets(CommandSender sender, List<SteorraPlayer> online, World defaultWorld)
+CommandTargets	Methods	joinNames	String[] joinNames(String[] args)
+CommandTargets	Methods	online	static CommandTargets online(CommandSender sender)
+CommandTargets	Methods	select	List<SteorraPlayer> select(String selector)
+CommandTargets	Methods	senderPlayer	SteorraPlayer senderPlayer()
+CommandTargets	Methods	single	SteorraPlayer single(String selector)
+CommandTargets	type	CommandTargets	class CommandTargets
+EntityDamageEvent	Constructors	EntityDamageEvent	EntityDamageEvent(World world, long runtimeId, String entityType, int damage, UUID attacker)
+EntityDamageEvent	Methods	attackerId	UUID attackerId()
+ItemConsumedEvent	Constructors	ItemConsumedEvent	ItemConsumedEvent(SteorraPlayer player, BuildingInventory.Stack item)
+ItemConsumedEvent	Methods	item	BuildingInventory.Stack item()
+ItemConsumedEvent	Methods	player	SteorraPlayer player()
+ItemConsumedEvent	type	ItemConsumedEvent	class ItemConsumedEvent extends Event
+PlayerLocation	Methods	isInWorld	boolean isInWorld(World candidate)
+PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile, SplashPotion potion, boolean reflected)
+PlayerPvPDamageEvent	Methods	reflected	boolean reflected()
+PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim, boolean projectile, boolean arrow)
+PlayerPvPHitEvent	Methods	arrow	boolean arrow()
+PlayerWorldChangeEvent	Constructors	PlayerWorldChangeEvent	PlayerWorldChangeEvent(SteorraPlayer player, World from, World to, boolean netherPortal)
+PlayerWorldChangeEvent	Methods	netherPortal	boolean netherPortal()
+TemporaryEffects	Constructors	TemporaryEffects	TemporaryEffects()
+TemporaryEffects	Methods	clear	void clear()
+TemporaryEffects	Methods	level	int level(TemporaryEffects.Type type)
+TemporaryEffects	Methods	levels	Map<TemporaryEffects.Type,Integer> levels()
+TemporaryEffects	Methods	replace	void replace(String source, Map<TemporaryEffects.Type,Integer> values)
+TemporaryEffects	type	TemporaryEffects	class TemporaryEffects
+TemporaryEffects.Type	Fields	FIRE_RESISTANCE	static final TemporaryEffects.Type FIRE_RESISTANCE
+TemporaryEffects.Type	Fields	HASTE	static final TemporaryEffects.Type HASTE
+TemporaryEffects.Type	Fields	JUMP	static final TemporaryEffects.Type JUMP
+TemporaryEffects.Type	Fields	NIGHT_VISION	static final TemporaryEffects.Type NIGHT_VISION
+TemporaryEffects.Type	Fields	REGENERATION	static final TemporaryEffects.Type REGENERATION
+TemporaryEffects.Type	Fields	RESISTANCE	static final TemporaryEffects.Type RESISTANCE
+TemporaryEffects.Type	Fields	SPEED	static final TemporaryEffects.Type SPEED
+TemporaryEffects.Type	Fields	STRENGTH	static final TemporaryEffects.Type STRENGTH
+TemporaryEffects.Type	Fields	family	final SplashPotion family
+TemporaryEffects.Type	Fields	id	final int id
+TemporaryEffects.Type	Methods	of	static TemporaryEffects.Type of(SplashPotion family)
+TemporaryEffects.Type	Methods	valueOf	static TemporaryEffects.Type valueOf(String name)
+TemporaryEffects.Type	Methods	values	static TemporaryEffects.Type[] values()
+TemporaryEffects.Type	type	TemporaryEffects.Type	enum TemporaryEffects.Type
+PluginManager	Methods	init	void init(File folder, Consumer<String> diagnostics)
+PluginServer	Methods	resolveOfflineDeath	boolean resolveOfflineDeath(SteorraPlayer session, World world, float x, float feetY, float z)
+VanillaBiomeIds	Fields	BAMBOO_JUNGLE	static final int BAMBOO_JUNGLE = 48
+VanillaBiomeIds	Fields	BIRCH_FOREST	static final int BIRCH_FOREST = 27
+VanillaBiomeIds	Fields	CHERRY_GROVE	static final int CHERRY_GROVE = 192
+VanillaBiomeIds	Fields	COLD_BEACH	static final int COLD_BEACH = 26
+VanillaBiomeIds	Fields	COLD_OCEAN	static final int COLD_OCEAN = 44
+VanillaBiomeIds	Fields	COLD_TAIGA	static final int COLD_TAIGA = 30
+VanillaBiomeIds	Fields	DEEP_COLD_OCEAN	static final int DEEP_COLD_OCEAN = 45
+VanillaBiomeIds	Fields	DEEP_FROZEN_OCEAN	static final int DEEP_FROZEN_OCEAN = 47
+VanillaBiomeIds	Fields	DEEP_LUKEWARM_OCEAN	static final int DEEP_LUKEWARM_OCEAN = 43
+VanillaBiomeIds	Fields	DEEP_OCEAN	static final int DEEP_OCEAN = 24
+VanillaBiomeIds	Fields	DRIPSTONE_CAVES	static final int DRIPSTONE_CAVES = 188
+VanillaBiomeIds	Fields	EXTREME_HILLS_PLUS_TREES	static final int EXTREME_HILLS_PLUS_TREES = 34
+VanillaBiomeIds	Fields	FLOWER_FOREST	static final int FLOWER_FOREST = 132
+VanillaBiomeIds	Fields	FROZEN_OCEAN	static final int FROZEN_OCEAN = 46
+VanillaBiomeIds	Fields	FROZEN_PEAKS	static final int FROZEN_PEAKS = 183
+VanillaBiomeIds	Fields	FROZEN_RIVER	static final int FROZEN_RIVER = 11
+VanillaBiomeIds	Fields	GROVE	static final int GROVE = 185
+VanillaBiomeIds	Fields	JAGGED_PEAKS	static final int JAGGED_PEAKS = 182
+VanillaBiomeIds	Fields	JUNGLE	static final int JUNGLE = 21
+VanillaBiomeIds	Fields	JUNGLE_EDGE	static final int JUNGLE_EDGE = 23
+VanillaBiomeIds	Fields	LUKEWARM_OCEAN	static final int LUKEWARM_OCEAN = 42
+VanillaBiomeIds	Fields	LUSH_CAVES	static final int LUSH_CAVES = 187
+VanillaBiomeIds	Fields	MANGROVE_SWAMP	static final int MANGROVE_SWAMP = 191
+VanillaBiomeIds	Fields	MEADOW	static final int MEADOW = 186
+VanillaBiomeIds	Fields	MEGA_TAIGA	static final int MEGA_TAIGA = 32
+VanillaBiomeIds	Fields	MESA	static final int MESA = 37
+VanillaBiomeIds	Fields	MESA_PLATEAU_STONE	static final int MESA_PLATEAU_STONE = 38
+VanillaBiomeIds	Fields	MUSHROOM_ISLAND	static final int MUSHROOM_ISLAND = 14
+VanillaBiomeIds	Fields	ROOFED_FOREST	static final int ROOFED_FOREST = 29
+VanillaBiomeIds	Fields	SAVANNA	static final int SAVANNA = 35
+VanillaBiomeIds	Fields	SAVANNA_PLATEAU	static final int SAVANNA_PLATEAU = 36
+VanillaBiomeIds	Fields	SNOWY_SLOPES	static final int SNOWY_SLOPES = 184
+VanillaBiomeIds	Fields	STONE_BEACH	static final int STONE_BEACH = 25
+VanillaBiomeIds	Fields	STONY_PEAKS	static final int STONY_PEAKS = 189
+VanillaBiomeIds	Fields	SWAMPLAND	static final int SWAMPLAND = 6
+VanillaBiomeIds	Fields	WARM_OCEAN	static final int WARM_OCEAN = 40

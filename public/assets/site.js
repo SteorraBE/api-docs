@@ -109,38 +109,88 @@ document.addEventListener('keydown',e=>{
 
 const changeQuery = $('#change-query')
 if (changeQuery) {
-  const kind = $('#change-kind'), status = $('#change-status')
+  const kind = $('#change-kind'), status = $('#change-status'), topicFilter = $('#change-topic')
   const sections = [...document.querySelectorAll('.release-entry')]
+  const tabs = [...document.querySelectorAll('.release-jump a')]
+  const reset = $('#change-reset')
+  let release
   function filterChanges() {
-    const terms = changeQuery.value.toLowerCase().trim().split(/\s+/)
+    const terms = changeQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    const filtered = Boolean(terms.length || kind.value || status.value || topicFilter.value)
     let count = 0
     for (const section of sections) {
+      const selected = release === 'all' || release === section.id
       let visible = 0
-      for (const item of section.querySelectorAll('.api-change')) {
-        const text = item.textContent.toLowerCase()
-        item.hidden = (kind.value && item.dataset.kind !== kind.value)
-          || (status.value && item.dataset.status !== status.value)
-          || !terms.every(term => text.includes(term))
-        if (!item.hidden) visible++
+      for (const group of section.querySelectorAll('.change-topic')) {
+        const jump = section.querySelector('a[href="#'+group.id+'"]')
+        const topic = group.dataset.topic
+        let matches = 0
+        for (const item of group.querySelectorAll('.api-change')) {
+          const text = (section.id+' '+topic+' '+texts.get(item)).toLowerCase()
+          item.hidden = !selected || (topicFilter.value && topicFilter.value !== topic)
+            || (kind.value && item.dataset.kind !== kind.value)
+            || (status.value && item.dataset.status !== status.value)
+            || !terms.every(term => text.includes(term))
+          if (item.hidden) continue
+          matches++
+          const details = item.querySelector('details')
+          if (details && terms.length) {
+            let found = false
+            for (const code of details.querySelectorAll('code')) {
+              const hit = terms.some(term => code.textContent.toLowerCase().includes(term))
+              code.classList.toggle('matched',hit)
+              found ||= hit
+            }
+            details.open = found
+          } else if (details) {
+            details.querySelectorAll('.matched').forEach(code => code.classList.remove('matched'))
+          }
+        }
+        group.hidden = jump.hidden = !matches
+        group.querySelector('small').textContent = jump.querySelector('span').textContent = matches
+        visible += matches
       }
       section.hidden = !visible
       count += visible
     }
-    $('#change-count').textContent = count ? count + (count === 1 ? ' entry' : ' entries') : 'No matches. Try a different name or clear the filters.'
-  }
-  function revealChange() {
-    const target = document.getElementById(location.hash.slice(1))
-    if (target && target.closest('[hidden]')) {
-      changeQuery.value = kind.value = status.value = ''
-      filterChanges()
-      target.scrollIntoView()
+    $('#change-count').textContent = count + (count === 1 ? ' change' : ' changes') + ' in ' +
+      (release === 'all' ? 'all releases' : release === 'next' ? 'Upcoming' : release)
+    $('#change-empty').hidden = count > 0
+    reset.hidden = !filtered
+    for (const tab of tabs) {
+      if (tab.hash.slice(1) === release) tab.setAttribute('aria-current','true')
+      else tab.removeAttribute('aria-current')
     }
   }
-  for (const control of [changeQuery,kind,status]) control.addEventListener('input',filterChanges)
-  window.addEventListener('hashchange',revealChange)
-  document.querySelector('.release-jump').addEventListener('click',event => {
-    if (event.target.hash === location.hash) revealChange()
+  function clearFilters() {
+    changeQuery.value = kind.value = status.value = topicFilter.value = ''
+    document.querySelectorAll('.api-change details').forEach(d => d.open = false)
+  }
+  function showRelease() {
+    const id = location.hash.slice(1)
+    const target = document.getElementById(id)
+    const section = target?.closest('.release-entry')
+    const jump = target?.classList.contains('change-topic')
+    if (!jump || release !== 'all') release = id === 'all' ? 'all' : section?.id || sections[0].id
+    if (target?.classList.contains('api-change') || (jump && target.hidden)) clearFilters()
+    filterChanges()
+    if (target && target !== section) target.scrollIntoView()
+    else if (id) $('.release-jump').scrollIntoView()
+  }
+  const texts = new Map()
+  for (const item of document.querySelectorAll('.api-change')) {
+    const text = [...item.querySelectorAll('h4,p,li,code,.change-label')].map(el=>el.textContent).join(' ')
+    texts.set(item,text)
+  }
+  for (const control of [changeQuery,topicFilter,kind,status]) control.addEventListener('input',filterChanges)
+  reset.onclick = () => { clearFilters(); filterChanges(); changeQuery.focus() }
+  window.addEventListener('hashchange',showRelease)
+  document.addEventListener('click',event => {
+    const link = event.target.closest('a')
+    if (link && link.hash && link.href === location.href) {
+      event.preventDefault()
+      showRelease()
+    }
   })
-  filterChanges()
-  revealChange()
+  showRelease()
 }
