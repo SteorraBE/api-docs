@@ -6,7 +6,7 @@
 
 Import [SteorraBE/api-docs](https://github.com/SteorraBE/api-docs) into Vercel. Leave Root Directory at the repository root (`.`). For the standalone ZIP, extract it first and use the directory containing `vercel.json` as the project root.
 
-Choose the Other preset, leave the build command empty, and deploy. The configuration serves the prebuilt `public` directory at the domain root. Keep both files in `public/downloads` alongside their license. The static documentation works without credentials. Enable plugin submissions and staff reviews using the setup below.
+Choose the Other preset, leave the build command empty, and deploy. The configuration serves the prebuilt `public` directory at the domain root. Keep the API kits and JARs in `public/downloads` alongside their license. The static documentation works without credentials. Enable plugin submissions and staff reviews using the setup below.
 
 See [Vercel build settings](https://vercel.com/docs/builds/configure-a-build).
 
@@ -81,7 +81,7 @@ This uses the checked-in API index, event notes and plugin kit. Commit the gener
 
 ## Refresh from SteorraBE
 
-Clone [SteorraBE](https://github.com/SteorraBE/SteorraBE) with its Network submodule and build it with JDK 21. Run `python build.py --refresh --server ../SteorraBE` from the docs checkout, replacing the path if needed. This updates the symbols, event notes, plugin downloads and site. Review removed types for obsolete reference pages before publishing.
+Clone [SteorraBE](https://github.com/SteorraBE/SteorraBE) and [Network](https://github.com/SteorraBE/Network) as sibling directories. Check out the server tag and the Network commit listed in its `build.json`. Build the server with JDK 21. Run `python build.py --refresh --server ../SteorraBE` from the docs checkout, replacing the path if needed. This updates the symbols, converter palette, plugin downloads and site. Maintain `events.md` and `worlds.md` here. Use `--refresh-api` to skip the converter refresh. Review removed types for obsolete reference pages before publishing.
 
 ## World converter
 
@@ -93,6 +93,6 @@ The server refresh also runs `ExportPalette.java` to export Steorra's registered
 
 ## API changes
 
-Edit `changes/next.md` for unreleased plugin changes. Use `changes/1.2.0.md` as an example for a published version. Run `python build.py` to regenerate the Changes page, navigation and search index. The page uses these local notes and requires no GitHub connection.
+Create or edit `changes/next.md` for unreleased plugin changes. Use `changes/1.2.0.md` as an example for a published version. Run `python build.py` to regenerate the Changes page, navigation and search index. The page uses these local notes and requires no GitHub connection.
 
 Start each entry with `### Added | Event | WorldLifecycleEvent` or the corresponding change type, kind and Java signature. Use Added, Changed, Removed or Existing and Event or Method. Describe the event timing, cancellation or return value, failure conditions and any migration steps. Mark unchanged hooks as Existing. Include Java snippets that compile with the indicated API version.

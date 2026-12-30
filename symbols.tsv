@@ -1,13 +1,14 @@
-com.jaiden.steorra.api.block	VanillaBlocks	type	VanillaBlocks	class VanillaBlocks
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	PILLAR_AXIS	static final BlockProperty<String> PILLAR_AXIS
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	AIR	static final BlockType AIR
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	STONE	static final BlockType STONE
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	DIRT	static final BlockType DIRT
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	GRASS_BLOCK	static final BlockType GRASS_BLOCK
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	COBBLESTONE	static final BlockType COBBLESTONE
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	BEDROCK	static final BlockType BEDROCK
-com.jaiden.steorra.api.block	VanillaBlocks	Fields	OAK_LOG	static final BlockType OAK_LOG
-com.jaiden.steorra.api.block	VanillaBlocks	Methods	createBootstrapRegistry	static BlockStateRegistry createBootstrapRegistry()
+com.jaiden.steorra.api.block	BlockState	type	BlockState	class BlockState
+com.jaiden.steorra.api.block	BlockState	Methods	type	BlockType type()
+com.jaiden.steorra.api.block	BlockState	Methods	identifier	String identifier()
+com.jaiden.steorra.api.block	BlockState	Methods	localIndex	int localIndex()
+com.jaiden.steorra.api.block	BlockState	Methods	get	<T> T get(BlockProperty<T> property)
+com.jaiden.steorra.api.block	BlockState	Methods	get	Object get(String propertyName)
+com.jaiden.steorra.api.block	BlockState	Methods	with	<T> BlockState with(BlockProperty<T> property, T value)
+com.jaiden.steorra.api.block	BlockState	Methods	properties	Map<String,Object> properties()
+com.jaiden.steorra.api.block	BlockState	Methods	equals	boolean equals(Object other)
+com.jaiden.steorra.api.block	BlockState	Methods	hashCode	int hashCode()
+com.jaiden.steorra.api.block	BlockState	Methods	toString	String toString()
 com.jaiden.steorra.api.block	BlockType	type	BlockType	class BlockType
 com.jaiden.steorra.api.block	BlockType	Methods	builder	static BlockType.Builder builder(String identifier)
 com.jaiden.steorra.api.block	BlockType	Methods	identifier	String identifier()
@@ -20,6 +21,30 @@ com.jaiden.steorra.api.block	BlockType.Builder	Methods	property	BlockType.Builde
 com.jaiden.steorra.api.block	BlockType.Builder	Methods	validState	BlockType.Builder validState(Map<String,?> values)
 com.jaiden.steorra.api.block	BlockType.Builder	Methods	defaultState	BlockType.Builder defaultState(Map<String,?> values)
 com.jaiden.steorra.api.block	BlockType.Builder	Methods	build	BlockType build()
+com.jaiden.steorra.api.block	BlockType.Builder	Methods	buildIndexed	BlockType buildIndexed(int[][] stateIndices)
+com.jaiden.steorra.api.block	VanillaBlocks	type	VanillaBlocks	class VanillaBlocks
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	PILLAR_AXIS	static final BlockProperty<String> PILLAR_AXIS
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	AIR	static final BlockType AIR
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	STONE	static final BlockType STONE
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	DIRT	static final BlockType DIRT
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	GRASS_BLOCK	static final BlockType GRASS_BLOCK
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	COBBLESTONE	static final BlockType COBBLESTONE
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	BEDROCK	static final BlockType BEDROCK
+com.jaiden.steorra.api.block	VanillaBlocks	Fields	OAK_LOG	static final BlockType OAK_LOG
+com.jaiden.steorra.api.block	VanillaBlocks	Methods	createBootstrapRegistry	static BlockStateRegistry createBootstrapRegistry()
+com.jaiden.steorra.api.block	BlockProperty	type	BlockProperty	class BlockProperty<T>
+com.jaiden.steorra.api.block	BlockProperty	Methods	bool	static BlockProperty<Boolean> bool(String name, boolean defaultValue)
+com.jaiden.steorra.api.block	BlockProperty	Methods	integer	static BlockProperty<Integer> integer(String name, int defaultValue, int... allowedValues)
+com.jaiden.steorra.api.block	BlockProperty	Methods	integerRange	static BlockProperty<Integer> integerRange(String name, int defaultValue, int min, int max)
+com.jaiden.steorra.api.block	BlockProperty	Methods	string	static BlockProperty<String> string(String name, String defaultValue, String... allowedValues)
+com.jaiden.steorra.api.block	BlockProperty	Methods	name	String name()
+com.jaiden.steorra.api.block	BlockProperty	Methods	valueType	Class<T> valueType()
+com.jaiden.steorra.api.block	BlockProperty	Methods	defaultValue	T defaultValue()
+com.jaiden.steorra.api.block	BlockProperty	Methods	allowedValues	List<T> allowedValues()
+com.jaiden.steorra.api.block	BlockProperty	Methods	validate	void validate(Object value)
+com.jaiden.steorra.api.block	BlockProperty	Methods	toNbt	NbtTag toNbt(Object value)
+com.jaiden.steorra.api.block	BlockProperty	Methods	fromNbt	Object fromNbt(NbtTag tag)
+com.jaiden.steorra.api.block	BlockProperty	Methods	toString	String toString()
 com.jaiden.steorra.api.block	BlockStateRegistry	type	BlockStateRegistry	class BlockStateRegistry
 com.jaiden.steorra.api.block	BlockStateRegistry	Constructors	BlockStateRegistry	BlockStateRegistry()
 com.jaiden.steorra.api.block	BlockStateRegistry	Methods	register	void register(BlockType type)
@@ -35,43 +60,72 @@ com.jaiden.steorra.api.block	BlockStateRegistry	Methods	requireState	BlockState 
 com.jaiden.steorra.api.block	BlockStateRegistry	Methods	resolve	BlockState resolve(BlockState state)
 com.jaiden.steorra.api.block	BlockStateRegistry	Methods	stateId	int stateId(BlockState state)
 com.jaiden.steorra.api.block	BlockStateRegistry	Methods	state	BlockState state(int internalId)
-com.jaiden.steorra.api.block	BlockState	type	BlockState	class BlockState
-com.jaiden.steorra.api.block	BlockState	Methods	type	BlockType type()
-com.jaiden.steorra.api.block	BlockState	Methods	identifier	String identifier()
-com.jaiden.steorra.api.block	BlockState	Methods	localIndex	int localIndex()
-com.jaiden.steorra.api.block	BlockState	Methods	get	<T> T get(BlockProperty<T> property)
-com.jaiden.steorra.api.block	BlockState	Methods	get	Object get(String propertyName)
-com.jaiden.steorra.api.block	BlockState	Methods	with	<T> BlockState with(BlockProperty<T> property, T value)
-com.jaiden.steorra.api.block	BlockState	Methods	properties	Map<String,Object> properties()
-com.jaiden.steorra.api.block	BlockState	Methods	equals	boolean equals(Object other)
-com.jaiden.steorra.api.block	BlockState	Methods	hashCode	int hashCode()
-com.jaiden.steorra.api.block	BlockState	Methods	toString	String toString()
-com.jaiden.steorra.api.block	BlockProperty	type	BlockProperty	class BlockProperty<T>
-com.jaiden.steorra.api.block	BlockProperty	Methods	bool	static BlockProperty<Boolean> bool(String name, boolean defaultValue)
-com.jaiden.steorra.api.block	BlockProperty	Methods	integer	static BlockProperty<Integer> integer(String name, int defaultValue, int... allowedValues)
-com.jaiden.steorra.api.block	BlockProperty	Methods	integerRange	static BlockProperty<Integer> integerRange(String name, int defaultValue, int min, int max)
-com.jaiden.steorra.api.block	BlockProperty	Methods	string	static BlockProperty<String> string(String name, String defaultValue, String... allowedValues)
-com.jaiden.steorra.api.block	BlockProperty	Methods	name	String name()
-com.jaiden.steorra.api.block	BlockProperty	Methods	valueType	Class<T> valueType()
-com.jaiden.steorra.api.block	BlockProperty	Methods	defaultValue	T defaultValue()
-com.jaiden.steorra.api.block	BlockProperty	Methods	allowedValues	List<T> allowedValues()
-com.jaiden.steorra.api.block	BlockProperty	Methods	validate	void validate(Object value)
-com.jaiden.steorra.api.block	BlockProperty	Methods	toNbt	NbtTag toNbt(Object value)
-com.jaiden.steorra.api.block	BlockProperty	Methods	fromNbt	Object fromNbt(NbtTag tag)
-com.jaiden.steorra.api.block	BlockProperty	Methods	toString	String toString()
-com.jaiden.steorra.api.command	CommandSender	type	CommandSender	interface CommandSender
-com.jaiden.steorra.api.command	CommandSender	Methods	sendMessage	void sendMessage(String message)
-com.jaiden.steorra.api.command	CommandSender	Methods	hasPermission	boolean hasPermission(String permission)
-com.jaiden.steorra.api.command	CommandSender	Methods	playerId	UUID playerId()
+com.jaiden.steorra.api.command	CommandOverload	type	CommandOverload	record CommandOverload
+com.jaiden.steorra.api.command	CommandOverload	Constructors	CommandOverload	CommandOverload(CommandParameter... parameters)
+com.jaiden.steorra.api.command	CommandOverload	Constructors	CommandOverload	CommandOverload(List<CommandParameter> parameters)
+com.jaiden.steorra.api.command	CommandOverload	Methods	usage	String usage()
+com.jaiden.steorra.api.command	CommandOverload	Methods	parameters	List<CommandParameter> parameters()
+com.jaiden.steorra.api.command	CommandContext	type	CommandContext	class CommandContext
+com.jaiden.steorra.api.command	CommandContext	Methods	label	String label()
+com.jaiden.steorra.api.command	CommandContext	Methods	arguments	Map<String,String> arguments()
+com.jaiden.steorra.api.command	CommandContext	Methods	argument	String argument(String name)
+com.jaiden.steorra.api.command	CommandContext	Methods	integer	int integer(String name, int fallback)
+com.jaiden.steorra.api.command	CommandContext	Methods	decimal	float decimal(String name, float fallback)
+com.jaiden.steorra.api.command	CommandContext	Methods	position	CommandPosition position(String name, CommandPosition origin, float yaw, float pitch)
+com.jaiden.steorra.api.command	CommandContext	Constructors	CommandContext	CommandContext(CommandSender sender, String[] args)
+com.jaiden.steorra.api.command	CommandContext	Methods	getSender	CommandSender getSender()
+com.jaiden.steorra.api.command	CommandContext	Methods	getArgs	String[] getArgs()
+com.jaiden.steorra.api.command	CommandParameter	type	CommandParameter	record CommandParameter
+com.jaiden.steorra.api.command	CommandParameter	Constructors	CommandParameter	CommandParameter(String name, CommandParameter.Type type, boolean optional)
+com.jaiden.steorra.api.command	CommandParameter	Methods	required	static CommandParameter required(String name, CommandParameter.Type type)
+com.jaiden.steorra.api.command	CommandParameter	Methods	optional	static CommandParameter optional(String name, CommandParameter.Type type)
+com.jaiden.steorra.api.command	CommandParameter	Methods	usage	String usage()
+com.jaiden.steorra.api.command	CommandParameter	Methods	name	String name()
+com.jaiden.steorra.api.command	CommandParameter	Methods	type	CommandParameter.Type type()
+com.jaiden.steorra.api.command	CommandParameter	Methods	optional	boolean optional()
+com.jaiden.steorra.api.command	CommandParameter.Type	type	CommandParameter.Type	enum CommandParameter.Type
+com.jaiden.steorra.api.command	CommandParameter.Type	Methods	values	static CommandParameter.Type[] values()
+com.jaiden.steorra.api.command	CommandParameter.Type	Methods	valueOf	static CommandParameter.Type valueOf(String name)
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	INTEGER	static final CommandParameter.Type INTEGER
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	FLOAT	static final CommandParameter.Type FLOAT
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	PLAYER	static final CommandParameter.Type PLAYER
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	STRING	static final CommandParameter.Type STRING
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	POSITION	static final CommandParameter.Type POSITION
+com.jaiden.steorra.api.command	CommandParameter.Type	Fields	TEXT	static final CommandParameter.Type TEXT
 com.jaiden.steorra.api.command	CommandNode	type	CommandNode	class CommandNode implements Command
 com.jaiden.steorra.api.command	CommandNode	Constructors	CommandNode	CommandNode(String name, String description, String permission)
 com.jaiden.steorra.api.command	CommandNode	Constructors	CommandNode	CommandNode(String name, String description, String permission, String... aliases)
+com.jaiden.steorra.api.command	CommandNode	Methods	of	static CommandNode of(String name, String description, String permission, List<CommandOverload> signatures, Consumer<CommandContext> action, String... aliases)
 com.jaiden.steorra.api.command	CommandNode	Methods	getName	String getName()
 com.jaiden.steorra.api.command	CommandNode	Methods	getDescription	String getDescription()
 com.jaiden.steorra.api.command	CommandNode	Methods	getPermission	String getPermission()
 com.jaiden.steorra.api.command	CommandNode	Methods	getAliases	List<String> getAliases()
+com.jaiden.steorra.api.command	CommandNode	Methods	getOverloads	List<CommandOverload> getOverloads()
 com.jaiden.steorra.api.command	CommandNode	Methods	getUsage	String getUsage()
+com.jaiden.steorra.api.command	CommandNode	Methods	parse	Optional<CommandContext> parse(CommandSender sender, String label, String... args)
 com.jaiden.steorra.api.command	CommandNode	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command	CommandPosition	type	CommandPosition	record CommandPosition
+com.jaiden.steorra.api.command	CommandPosition	Constructors	CommandPosition	CommandPosition(float x, float y, float z)
+com.jaiden.steorra.api.command	CommandPosition	Methods	value	static float value(String token, float base)
+com.jaiden.steorra.api.command	CommandPosition	Methods	resolve	CommandPosition resolve(String position, float yaw, float pitch)
+com.jaiden.steorra.api.command	CommandPosition	Methods	x	float x()
+com.jaiden.steorra.api.command	CommandPosition	Methods	y	float y()
+com.jaiden.steorra.api.command	CommandPosition	Methods	z	float z()
+com.jaiden.steorra.api.command	CommandTargets	type	CommandTargets	class CommandTargets
+com.jaiden.steorra.api.command	CommandTargets	Constructors	CommandTargets	CommandTargets(CommandSender sender, List<SteorraPlayer> online)
+com.jaiden.steorra.api.command	CommandTargets	Constructors	CommandTargets	CommandTargets(CommandSender sender, List<SteorraPlayer> online, World defaultWorld)
+com.jaiden.steorra.api.command	CommandTargets	Methods	online	static CommandTargets online(CommandSender sender)
+com.jaiden.steorra.api.command	CommandTargets	Methods	senderPlayer	SteorraPlayer senderPlayer()
+com.jaiden.steorra.api.command	CommandTargets	Methods	select	List<SteorraPlayer> select(String selector)
+com.jaiden.steorra.api.command	CommandTargets	Methods	single	SteorraPlayer single(String selector)
+com.jaiden.steorra.api.command	CommandTargets	Methods	joinNames	String[] joinNames(String[] args)
+com.jaiden.steorra.api.command	Command	type	Command	interface Command
+com.jaiden.steorra.api.command	Command	Methods	getName	String getName()
+com.jaiden.steorra.api.command	Command	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command	CommandSender	type	CommandSender	interface CommandSender
+com.jaiden.steorra.api.command	CommandSender	Methods	sendMessage	void sendMessage(String message)
+com.jaiden.steorra.api.command	CommandSender	Methods	hasPermission	boolean hasPermission(String permission)
+com.jaiden.steorra.api.command	CommandSender	Methods	playerId	UUID playerId()
 com.jaiden.steorra.api.command	CommandManager	type	CommandManager	class CommandManager
 com.jaiden.steorra.api.command	CommandManager	Constructors	CommandManager	CommandManager()
 com.jaiden.steorra.api.command	CommandManager	Methods	init	void init()
@@ -81,19 +135,25 @@ com.jaiden.steorra.api.command	CommandManager	Methods	getCommands	List<CommandNo
 com.jaiden.steorra.api.command	CommandManager	Methods	getCommands	List<CommandNode> getCommands(CommandSender sender)
 com.jaiden.steorra.api.command	CommandManager	Methods	findCommand	CommandNode findCommand(CommandSender sender, String label)
 com.jaiden.steorra.api.command	CommandManager	Methods	executeCommand	void executeCommand(CommandSender sender, String input)
-com.jaiden.steorra.api.command	CommandContext	type	CommandContext	class CommandContext
-com.jaiden.steorra.api.command	CommandContext	Constructors	CommandContext	CommandContext(CommandSender sender, String[] args)
-com.jaiden.steorra.api.command	CommandContext	Methods	getSender	CommandSender getSender()
-com.jaiden.steorra.api.command	CommandContext	Methods	getArgs	String[] getArgs()
-com.jaiden.steorra.api.command	Command	type	Command	interface Command
-com.jaiden.steorra.api.command	Command	Methods	getName	String getName()
-com.jaiden.steorra.api.command	Command	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command.defaults	ListCommand	type	ListCommand	class ListCommand extends CommandNode
+com.jaiden.steorra.api.command.defaults	ListCommand	Constructors	ListCommand	ListCommand()
+com.jaiden.steorra.api.command.defaults	ListCommand	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command.defaults	PlayerCommands	type	PlayerCommands	class PlayerCommands
+com.jaiden.steorra.api.command.defaults	PlayerCommands	Methods	register	static void register(CommandManager commands)
+com.jaiden.steorra.api.command.defaults	PluginsCommand	type	PluginsCommand	class PluginsCommand extends CommandNode
+com.jaiden.steorra.api.command.defaults	PluginsCommand	Constructors	PluginsCommand	PluginsCommand()
+com.jaiden.steorra.api.command.defaults	PluginsCommand	Methods	getUsage	String getUsage()
+com.jaiden.steorra.api.command.defaults	PluginsCommand	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command.defaults	HelpCommand	type	HelpCommand	class HelpCommand extends CommandNode
+com.jaiden.steorra.api.command.defaults	HelpCommand	Constructors	HelpCommand	HelpCommand(CommandManager commandManager)
+com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	getUsage	String getUsage()
+com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	execute	void execute(CommandContext context)
+com.jaiden.steorra.api.command.defaults	StatusCommand	type	StatusCommand	class StatusCommand extends CommandNode
+com.jaiden.steorra.api.command.defaults	StatusCommand	Constructors	StatusCommand	StatusCommand()
+com.jaiden.steorra.api.command.defaults	StatusCommand	Methods	execute	void execute(CommandContext context)
 com.jaiden.steorra.api.command.defaults	VersionCommand	type	VersionCommand	class VersionCommand extends CommandNode
 com.jaiden.steorra.api.command.defaults	VersionCommand	Constructors	VersionCommand	VersionCommand()
 com.jaiden.steorra.api.command.defaults	VersionCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.command.defaults	UptimeCommand	type	UptimeCommand	class UptimeCommand extends CommandNode
-com.jaiden.steorra.api.command.defaults	UptimeCommand	Constructors	UptimeCommand	UptimeCommand()
-com.jaiden.steorra.api.command.defaults	UptimeCommand	Methods	execute	void execute(CommandContext context)
 com.jaiden.steorra.api.command.defaults	TpsCommand	type	TpsCommand	class TpsCommand extends CommandNode
 com.jaiden.steorra.api.command.defaults	TpsCommand	Constructors	TpsCommand	TpsCommand()
 com.jaiden.steorra.api.command.defaults	TpsCommand	Methods	execute	void execute(CommandContext context)
@@ -101,153 +161,9 @@ com.jaiden.steorra.api.command.defaults	TimingsCommand	type	TimingsCommand	class
 com.jaiden.steorra.api.command.defaults	TimingsCommand	Constructors	TimingsCommand	TimingsCommand()
 com.jaiden.steorra.api.command.defaults	TimingsCommand	Methods	getUsage	String getUsage()
 com.jaiden.steorra.api.command.defaults	TimingsCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.command.defaults	StatusCommand	type	StatusCommand	class StatusCommand extends CommandNode
-com.jaiden.steorra.api.command.defaults	StatusCommand	Constructors	StatusCommand	StatusCommand()
-com.jaiden.steorra.api.command.defaults	StatusCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.command.defaults	PluginsCommand	type	PluginsCommand	class PluginsCommand extends CommandNode
-com.jaiden.steorra.api.command.defaults	PluginsCommand	Constructors	PluginsCommand	PluginsCommand()
-com.jaiden.steorra.api.command.defaults	PluginsCommand	Methods	getUsage	String getUsage()
-com.jaiden.steorra.api.command.defaults	PluginsCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.command.defaults	PlayerCommands	type	PlayerCommands	class PlayerCommands
-com.jaiden.steorra.api.command.defaults	PlayerCommands	Methods	register	static void register(CommandManager commands)
-com.jaiden.steorra.api.command.defaults	ListCommand	type	ListCommand	class ListCommand extends CommandNode
-com.jaiden.steorra.api.command.defaults	ListCommand	Constructors	ListCommand	ListCommand()
-com.jaiden.steorra.api.command.defaults	ListCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.command.defaults	HelpCommand	type	HelpCommand	class HelpCommand extends CommandNode
-com.jaiden.steorra.api.command.defaults	HelpCommand	Constructors	HelpCommand	HelpCommand(CommandManager commandManager)
-com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	getUsage	String getUsage()
-com.jaiden.steorra.api.command.defaults	HelpCommand	Methods	execute	void execute(CommandContext context)
-com.jaiden.steorra.api.event	WorldLifecycleEvent	type	WorldLifecycleEvent	class WorldLifecycleEvent extends Event
-com.jaiden.steorra.api.event	WorldLifecycleEvent	Constructors	WorldLifecycleEvent	WorldLifecycleEvent(World world, WorldLifecycleEvent.Action action)
-com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	action	WorldLifecycleEvent.Action action()
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	type	WorldLifecycleEvent.Action	enum WorldLifecycleEvent.Action
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	values	static WorldLifecycleEvent.Action[] values()
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	valueOf	static WorldLifecycleEvent.Action valueOf(String name)
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	LOAD	static final WorldLifecycleEvent.Action LOAD
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	SAVE	static final WorldLifecycleEvent.Action SAVE
-com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	UNLOAD	static final WorldLifecycleEvent.Action UNLOAD
-com.jaiden.steorra.api.event	TickEvent	type	TickEvent	class TickEvent extends Event
-com.jaiden.steorra.api.event	TickEvent	Constructors	TickEvent	TickEvent()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	type	SpawnerSpawnEvent	class SpawnerSpawnEvent extends Event
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Constructors	SpawnerSpawnEvent	SpawnerSpawnEvent(World world, BlockPosition spawner, String entityType)
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Constructors	SpawnerSpawnEvent	SpawnerSpawnEvent(World world, BlockPosition spawner, String entityType, float x, float y, float z)
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	spawner	BlockPosition spawner()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	entityType	String entityType()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	x	float x()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	y	float y()
-com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	z	float z()
-com.jaiden.steorra.api.event	ProjectileHitEvent	type	ProjectileHitEvent	class ProjectileHitEvent extends Event
-com.jaiden.steorra.api.event	ProjectileHitEvent	Constructors	ProjectileHitEvent	ProjectileHitEvent(World world, long projectileRuntimeId, BlockPosition position, long targetRuntimeId)
-com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	projectileRuntimeId	long projectileRuntimeId()
-com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	targetRuntimeId	long targetRuntimeId()
-com.jaiden.steorra.api.event	PluginLifecycleEvent	type	PluginLifecycleEvent	class PluginLifecycleEvent extends Event
-com.jaiden.steorra.api.event	PluginLifecycleEvent	Constructors	PluginLifecycleEvent	PluginLifecycleEvent(String name, PluginLifecycleEvent.Stage stage)
-com.jaiden.steorra.api.event	PluginLifecycleEvent	Methods	name	String name()
-com.jaiden.steorra.api.event	PluginLifecycleEvent	Methods	stage	PluginLifecycleEvent.Stage stage()
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	type	PluginLifecycleEvent.Stage	enum PluginLifecycleEvent.Stage
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Methods	values	static PluginLifecycleEvent.Stage[] values()
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Methods	valueOf	static PluginLifecycleEvent.Stage valueOf(String name)
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	ENABLED	static final PluginLifecycleEvent.Stage ENABLED
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	DISABLING	static final PluginLifecycleEvent.Stage DISABLING
-com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	FAILED	static final PluginLifecycleEvent.Stage FAILED
-com.jaiden.steorra.api.event	PlayerWorldChangeEvent	type	PlayerWorldChangeEvent	class PlayerWorldChangeEvent extends Event
-com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Constructors	PlayerWorldChangeEvent	PlayerWorldChangeEvent(SteorraPlayer player, World from, World to)
-com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	from	World from()
-com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	to	World to()
-com.jaiden.steorra.api.event	PlayerThrowEvent	type	PlayerThrowEvent	class PlayerThrowEvent extends Event
-com.jaiden.steorra.api.event	PlayerThrowEvent	Constructors	PlayerThrowEvent	PlayerThrowEvent(SteorraPlayer player, int itemId, boolean launched)
-com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	itemId	int itemId()
-com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	launched	boolean launched()
-com.jaiden.steorra.api.event	PlayerTeleportEvent	type	PlayerTeleportEvent	class PlayerTeleportEvent extends Event
-com.jaiden.steorra.api.event	PlayerTeleportEvent	Constructors	PlayerTeleportEvent	PlayerTeleportEvent(SteorraPlayer player, PlayerLocation from, PlayerLocation to)
-com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	from	PlayerLocation from()
-com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	to	PlayerLocation to()
-com.jaiden.steorra.api.event	PlayerSignEditEvent	type	PlayerSignEditEvent	class PlayerSignEditEvent extends Event
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Constructors	PlayerSignEditEvent	PlayerSignEditEvent(SteorraPlayer player, World world, BlockPosition position, String before, String after)
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	before	String before()
-com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	after	String after()
-com.jaiden.steorra.api.event	PlayerScreenSelectEvent	type	PlayerScreenSelectEvent	class PlayerScreenSelectEvent extends Event
-com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Constructors	PlayerScreenSelectEvent	PlayerScreenSelectEvent(SteorraPlayer player, PluginScreen screen, int index)
-com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	screen	PluginScreen screen()
-com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	index	int index()
-com.jaiden.steorra.api.event	PlayerRespawnEvent	type	PlayerRespawnEvent	class PlayerRespawnEvent extends Event
-com.jaiden.steorra.api.event	PlayerRespawnEvent	Constructors	PlayerRespawnEvent	PlayerRespawnEvent(SteorraPlayer player, PlayerLocation location)
-com.jaiden.steorra.api.event	PlayerRespawnEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerRespawnEvent	Methods	location	PlayerLocation location()
-com.jaiden.steorra.api.event	PlayerQuitEvent	type	PlayerQuitEvent	class PlayerQuitEvent extends Event
-com.jaiden.steorra.api.event	PlayerQuitEvent	Constructors	PlayerQuitEvent	PlayerQuitEvent(SteorraPlayer player)
-com.jaiden.steorra.api.event	PlayerQuitEvent	Constructors	PlayerQuitEvent	PlayerQuitEvent(SteorraPlayer player, boolean serverStopping)
-com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	serverStopping	boolean serverStopping()
-com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	dropInventory	void dropInventory()
-com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	shouldDropInventory	boolean shouldDropInventory()
-com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	type	PlayerPvPHitEvent	class PlayerPvPHitEvent extends Event
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim)
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	projectile	boolean projectile()
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim, boolean projectile)
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	attacker	SteorraPlayer attacker()
-com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	victim	SteorraPlayer victim()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	type	PlayerPvPDamageEvent	class PlayerPvPDamageEvent extends Event
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage)
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	projectile	boolean projectile()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile)
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile, SplashPotion potion)
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	attacker	SteorraPlayer attacker()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	victim	SteorraPlayer victim()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	potion	SplashPotion potion()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	damage	int damage()
-com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	setDamage	void setDamage(int damage)
-com.jaiden.steorra.api.event	PlayerMoveEvent	type	PlayerMoveEvent	class PlayerMoveEvent extends Event
-com.jaiden.steorra.api.event	PlayerMoveEvent	Constructors	PlayerMoveEvent	PlayerMoveEvent(SteorraPlayer player, PlayerLocation from, PlayerLocation to)
-com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	from	PlayerLocation from()
-com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	to	PlayerLocation to()
-com.jaiden.steorra.api.event	PlayerLoginEvent	type	PlayerLoginEvent	class PlayerLoginEvent extends Event
-com.jaiden.steorra.api.event	PlayerLoginEvent	Constructors	PlayerLoginEvent	PlayerLoginEvent(UUID identity, String username, String xuid)
-com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	deny	void deny(String message)
-com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	denialMessage	String denialMessage()
-com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	identity	UUID identity()
-com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	username	String username()
-com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	xuid	String xuid()
-com.jaiden.steorra.api.event	PlayerLocation	type	PlayerLocation	record PlayerLocation
-com.jaiden.steorra.api.event	PlayerLocation	Constructors	PlayerLocation	PlayerLocation(World world, float x, float y, float z, float yaw, float pitch)
-com.jaiden.steorra.api.event	PlayerLocation	Methods	world	World world()
-com.jaiden.steorra.api.event	PlayerLocation	Methods	x	float x()
-com.jaiden.steorra.api.event	PlayerLocation	Methods	y	float y()
-com.jaiden.steorra.api.event	PlayerLocation	Methods	z	float z()
-com.jaiden.steorra.api.event	PlayerLocation	Methods	yaw	float yaw()
-com.jaiden.steorra.api.event	PlayerLocation	Methods	pitch	float pitch()
-com.jaiden.steorra.api.event	PlayerJoinEvent	type	PlayerJoinEvent	class PlayerJoinEvent extends Event
-com.jaiden.steorra.api.event	PlayerJoinEvent	Constructors	PlayerJoinEvent	PlayerJoinEvent(SteorraPlayer player)
-com.jaiden.steorra.api.event	PlayerJoinEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerItemUseEvent	type	PlayerItemUseEvent	class PlayerItemUseEvent extends Event
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Constructors	PlayerItemUseEvent	PlayerItemUseEvent(SteorraPlayer player, int itemId, int slot, String action, BlockPosition clickedPosition)
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	itemId	int itemId()
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	slot	int slot()
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	action	String action()
-com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	clickedPosition	BlockPosition clickedPosition()
-com.jaiden.steorra.api.event	PlayerItemPickupEvent	type	PlayerItemPickupEvent	class PlayerItemPickupEvent extends Event
-com.jaiden.steorra.api.event	PlayerItemPickupEvent	Constructors	PlayerItemPickupEvent	PlayerItemPickupEvent(SteorraPlayer player, long dropId, BuildingInventory.Stack item)
-com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	dropId	long dropId()
-com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	item	BuildingInventory.Stack item()
-com.jaiden.steorra.api.event	PlayerItemDropEvent	type	PlayerItemDropEvent	class PlayerItemDropEvent extends Event
-com.jaiden.steorra.api.event	PlayerItemDropEvent	Constructors	PlayerItemDropEvent	PlayerItemDropEvent(SteorraPlayer player, BuildingInventory.Stack item)
-com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.command.defaults	UptimeCommand	type	UptimeCommand	class UptimeCommand extends CommandNode
+com.jaiden.steorra.api.command.defaults	UptimeCommand	Constructors	UptimeCommand	UptimeCommand()
+com.jaiden.steorra.api.command.defaults	UptimeCommand	Methods	execute	void execute(CommandContext context)
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent	type	PlayerInteractEntityEvent	class PlayerInteractEntityEvent extends Event
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Constructors	PlayerInteractEntityEvent	PlayerInteractEntityEvent(SteorraPlayer player, long targetRuntimeId, String entityType, PlayerInteractEntityEvent.Action action, int slot, int itemId)
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent	Methods	player	SteorraPlayer player()
@@ -262,21 +178,242 @@ com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Methods	valueOf	st
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	INTERACT	static final PlayerInteractEntityEvent.Action INTERACT
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	ITEM_INTERACT	static final PlayerInteractEntityEvent.Action ITEM_INTERACT
 com.jaiden.steorra.api.event	PlayerInteractEntityEvent.Action	Fields	NPC_OPEN	static final PlayerInteractEntityEvent.Action NPC_OPEN
+com.jaiden.steorra.api.event	BlockGrowEvent	type	BlockGrowEvent	class BlockGrowEvent extends Event
+com.jaiden.steorra.api.event	BlockGrowEvent	Constructors	BlockGrowEvent	BlockGrowEvent(World world, BlockPosition position, BlockState before, BlockState after)
+com.jaiden.steorra.api.event	BlockGrowEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockGrowEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	BlockGrowEvent	Methods	before	BlockState before()
+com.jaiden.steorra.api.event	BlockGrowEvent	Methods	after	BlockState after()
+com.jaiden.steorra.api.event	PlayerMoveEvent	type	PlayerMoveEvent	class PlayerMoveEvent extends Event
+com.jaiden.steorra.api.event	PlayerMoveEvent	Constructors	PlayerMoveEvent	PlayerMoveEvent(SteorraPlayer player, PlayerLocation from, PlayerLocation to)
+com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	from	PlayerLocation from()
+com.jaiden.steorra.api.event	PlayerMoveEvent	Methods	to	PlayerLocation to()
+com.jaiden.steorra.api.event	PluginLifecycleEvent	type	PluginLifecycleEvent	class PluginLifecycleEvent extends Event
+com.jaiden.steorra.api.event	PluginLifecycleEvent	Constructors	PluginLifecycleEvent	PluginLifecycleEvent(String name, PluginLifecycleEvent.Stage stage)
+com.jaiden.steorra.api.event	PluginLifecycleEvent	Methods	name	String name()
+com.jaiden.steorra.api.event	PluginLifecycleEvent	Methods	stage	PluginLifecycleEvent.Stage stage()
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	type	PluginLifecycleEvent.Stage	enum PluginLifecycleEvent.Stage
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Methods	values	static PluginLifecycleEvent.Stage[] values()
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Methods	valueOf	static PluginLifecycleEvent.Stage valueOf(String name)
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	ENABLED	static final PluginLifecycleEvent.Stage ENABLED
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	DISABLING	static final PluginLifecycleEvent.Stage DISABLING
+com.jaiden.steorra.api.event	PluginLifecycleEvent.Stage	Fields	FAILED	static final PluginLifecycleEvent.Stage FAILED
+com.jaiden.steorra.api.event	EventBus	type	EventBus	class EventBus
+com.jaiden.steorra.api.event	EventBus	Constructors	EventBus	EventBus()
+com.jaiden.steorra.api.event	EventBus	Methods	register	<T extends Event> void register(Class<T> eventType, EventListener<T> listener)
+com.jaiden.steorra.api.event	EventBus	Methods	unregister	<T extends Event> boolean unregister(Class<T> eventType, EventListener<T> listener)
+com.jaiden.steorra.api.event	EventBus	Methods	call	<T extends Event> void call(T event)
+com.jaiden.steorra.api.event	EventBus	Methods	fireTickEvent	void fireTickEvent()
+com.jaiden.steorra.api.event	EventBus	Methods	clear	void clear()
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	type	PlayerPvPHitEvent	class PlayerPvPHitEvent extends Event
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	arrow	boolean arrow()
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim)
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	projectile	boolean projectile()
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim, boolean projectile)
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Constructors	PlayerPvPHitEvent	PlayerPvPHitEvent(SteorraPlayer attacker, SteorraPlayer victim, boolean projectile, boolean arrow)
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	attacker	SteorraPlayer attacker()
+com.jaiden.steorra.api.event	PlayerPvPHitEvent	Methods	victim	SteorraPlayer victim()
+com.jaiden.steorra.api.event	EntityTargetEvent	type	EntityTargetEvent	class EntityTargetEvent extends Event
+com.jaiden.steorra.api.event	EntityTargetEvent	Constructors	EntityTargetEvent	EntityTargetEvent(World world, long runtimeId, long targetRuntimeId)
+com.jaiden.steorra.api.event	EntityTargetEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntityTargetEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntityTargetEvent	Methods	targetRuntimeId	long targetRuntimeId()
+com.jaiden.steorra.api.event	PlayerLocation	type	PlayerLocation	record PlayerLocation
+com.jaiden.steorra.api.event	PlayerLocation	Constructors	PlayerLocation	PlayerLocation(World world, float x, float y, float z, float yaw, float pitch)
+com.jaiden.steorra.api.event	PlayerLocation	Methods	isInWorld	boolean isInWorld(World candidate)
+com.jaiden.steorra.api.event	PlayerLocation	Methods	world	World world()
+com.jaiden.steorra.api.event	PlayerLocation	Methods	x	float x()
+com.jaiden.steorra.api.event	PlayerLocation	Methods	y	float y()
+com.jaiden.steorra.api.event	PlayerLocation	Methods	z	float z()
+com.jaiden.steorra.api.event	PlayerLocation	Methods	yaw	float yaw()
+com.jaiden.steorra.api.event	PlayerLocation	Methods	pitch	float pitch()
+com.jaiden.steorra.api.event	ProjectileHitEvent	type	ProjectileHitEvent	class ProjectileHitEvent extends Event
+com.jaiden.steorra.api.event	ProjectileHitEvent	Constructors	ProjectileHitEvent	ProjectileHitEvent(World world, long projectileRuntimeId, BlockPosition position, long targetRuntimeId)
+com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	projectileRuntimeId	long projectileRuntimeId()
+com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	ProjectileHitEvent	Methods	targetRuntimeId	long targetRuntimeId()
+com.jaiden.steorra.api.event	PlayerRespawnEvent	type	PlayerRespawnEvent	class PlayerRespawnEvent extends Event
+com.jaiden.steorra.api.event	PlayerRespawnEvent	Constructors	PlayerRespawnEvent	PlayerRespawnEvent(SteorraPlayer player, PlayerLocation location)
+com.jaiden.steorra.api.event	PlayerRespawnEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerRespawnEvent	Methods	location	PlayerLocation location()
+com.jaiden.steorra.api.event	InventoryCloseEvent	type	InventoryCloseEvent	class InventoryCloseEvent extends Event
+com.jaiden.steorra.api.event	InventoryCloseEvent	Constructors	InventoryCloseEvent	InventoryCloseEvent(SteorraPlayer player, World world, BlockPosition position, String kind)
+com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	kind	String kind()
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	type	PlayerArmorChangeEvent	class PlayerArmorChangeEvent extends Event
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Constructors	PlayerArmorChangeEvent	PlayerArmorChangeEvent(SteorraPlayer player, int slot, BuildingInventory.Stack before, BuildingInventory.Stack after)
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	slot	int slot()
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	before	BuildingInventory.Stack before()
+com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	after	BuildingInventory.Stack after()
+com.jaiden.steorra.api.event	FluidFlowEvent	type	FluidFlowEvent	class FluidFlowEvent extends Event
+com.jaiden.steorra.api.event	FluidFlowEvent	Constructors	FluidFlowEvent	FluidFlowEvent(World world, BlockPosition position, BlockState before, BlockState after)
+com.jaiden.steorra.api.event	FluidFlowEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	FluidFlowEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	FluidFlowEvent	Methods	before	BlockState before()
+com.jaiden.steorra.api.event	FluidFlowEvent	Methods	after	BlockState after()
+com.jaiden.steorra.api.event	ItemConsumedEvent	type	ItemConsumedEvent	class ItemConsumedEvent extends Event
+com.jaiden.steorra.api.event	ItemConsumedEvent	Constructors	ItemConsumedEvent	ItemConsumedEvent(SteorraPlayer player, BuildingInventory.Stack item)
+com.jaiden.steorra.api.event	ItemConsumedEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	ItemConsumedEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	ItemConsumeEvent	type	ItemConsumeEvent	class ItemConsumeEvent extends Event
+com.jaiden.steorra.api.event	ItemConsumeEvent	Constructors	ItemConsumeEvent	ItemConsumeEvent(SteorraPlayer player, BuildingInventory.Stack item)
+com.jaiden.steorra.api.event	ItemConsumeEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	ItemConsumeEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	Event	type	Event	class Event
+com.jaiden.steorra.api.event	Event	Constructors	Event	Event()
+com.jaiden.steorra.api.event	Event	Methods	isCancelled	boolean isCancelled()
+com.jaiden.steorra.api.event	Event	Methods	setCancelled	void setCancelled(boolean cancel)
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	type	PlayerHotbarChangeEvent	class PlayerHotbarChangeEvent extends Event
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Constructors	PlayerHotbarChangeEvent	PlayerHotbarChangeEvent(SteorraPlayer player, int before, int after)
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Methods	player	SteorraPlayer player()
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Methods	before	int before()
 com.jaiden.steorra.api.event	PlayerHotbarChangeEvent	Methods	after	int after()
-com.jaiden.steorra.api.event	PlayerHealEvent	type	PlayerHealEvent	class PlayerHealEvent extends Event
-com.jaiden.steorra.api.event	PlayerHealEvent	Constructors	PlayerHealEvent	PlayerHealEvent(SteorraPlayer player, int amount, String cause)
-com.jaiden.steorra.api.event	PlayerHealEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerHealEvent	Methods	amount	int amount()
-com.jaiden.steorra.api.event	PlayerHealEvent	Methods	cause	String cause()
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	type	BlockBreakCompleteEvent	class BlockBreakCompleteEvent extends Event
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Constructors	BlockBreakCompleteEvent	BlockBreakCompleteEvent(SteorraPlayer player, World world, BlockPosition position, BlockState before)
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	before	BlockState before()
+com.jaiden.steorra.api.event	TickEvent	type	TickEvent	class TickEvent extends Event
+com.jaiden.steorra.api.event	TickEvent	Constructors	TickEvent	TickEvent()
+com.jaiden.steorra.api.event	PlayerChatEvent	type	PlayerChatEvent	class PlayerChatEvent extends Event
+com.jaiden.steorra.api.event	PlayerChatEvent	Constructors	PlayerChatEvent	PlayerChatEvent(SteorraPlayer player, String message)
+com.jaiden.steorra.api.event	PlayerChatEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerChatEvent	Methods	message	String message()
+com.jaiden.steorra.api.event	PlayerChatEvent	Methods	setMessage	void setMessage(String message)
+com.jaiden.steorra.api.event	PlayerJoinEvent	type	PlayerJoinEvent	class PlayerJoinEvent extends Event
+com.jaiden.steorra.api.event	PlayerJoinEvent	Constructors	PlayerJoinEvent	PlayerJoinEvent(SteorraPlayer player)
+com.jaiden.steorra.api.event	PlayerJoinEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerScreenSelectEvent	type	PlayerScreenSelectEvent	class PlayerScreenSelectEvent extends Event
+com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Constructors	PlayerScreenSelectEvent	PlayerScreenSelectEvent(SteorraPlayer player, PluginScreen screen, int index)
+com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	screen	PluginScreen screen()
+com.jaiden.steorra.api.event	PlayerScreenSelectEvent	Methods	index	int index()
+com.jaiden.steorra.api.event	PlayerItemUseEvent	type	PlayerItemUseEvent	class PlayerItemUseEvent extends Event
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Constructors	PlayerItemUseEvent	PlayerItemUseEvent(SteorraPlayer player, int itemId, int slot, String action, BlockPosition clickedPosition)
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	itemId	int itemId()
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	slot	int slot()
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	action	String action()
+com.jaiden.steorra.api.event	PlayerItemUseEvent	Methods	clickedPosition	BlockPosition clickedPosition()
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	type	PlayerWorldChangeEvent	class PlayerWorldChangeEvent extends Event
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	netherPortal	boolean netherPortal()
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Constructors	PlayerWorldChangeEvent	PlayerWorldChangeEvent(SteorraPlayer player, World from, World to)
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Constructors	PlayerWorldChangeEvent	PlayerWorldChangeEvent(SteorraPlayer player, World from, World to, boolean netherPortal)
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	from	World from()
+com.jaiden.steorra.api.event	PlayerWorldChangeEvent	Methods	to	World to()
+com.jaiden.steorra.api.event	BlockPhysicsEvent	type	BlockPhysicsEvent	class BlockPhysicsEvent extends Event
+com.jaiden.steorra.api.event	BlockPhysicsEvent	Constructors	BlockPhysicsEvent	BlockPhysicsEvent(World world, BlockPosition position, BlockPosition destination, BlockState state)
+com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	destination	BlockPosition destination()
+com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	state	BlockState state()
+com.jaiden.steorra.api.event	PlayerCommandEvent	type	PlayerCommandEvent	class PlayerCommandEvent extends Event
+com.jaiden.steorra.api.event	PlayerCommandEvent	Constructors	PlayerCommandEvent	PlayerCommandEvent(SteorraPlayer player, String command)
+com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	command	String command()
+com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	setCommand	void setCommand(String command)
+com.jaiden.steorra.api.event	PlayerLoginEvent	type	PlayerLoginEvent	class PlayerLoginEvent extends Event
+com.jaiden.steorra.api.event	PlayerLoginEvent	Constructors	PlayerLoginEvent	PlayerLoginEvent(UUID identity, String username, String xuid)
+com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	deny	void deny(String message)
+com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	denialMessage	String denialMessage()
+com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	identity	UUID identity()
+com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	username	String username()
+com.jaiden.steorra.api.event	PlayerLoginEvent	Methods	xuid	String xuid()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	type	PlayerPvPDamageEvent	class PlayerPvPDamageEvent extends Event
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	reflected	boolean reflected()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage)
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	projectile	boolean projectile()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile)
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile, SplashPotion potion)
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Constructors	PlayerPvPDamageEvent	PlayerPvPDamageEvent(SteorraPlayer attacker, SteorraPlayer victim, World world, int damage, boolean projectile, SplashPotion potion, boolean reflected)
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	attacker	SteorraPlayer attacker()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	victim	SteorraPlayer victim()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	potion	SplashPotion potion()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	damage	int damage()
+com.jaiden.steorra.api.event	PlayerPvPDamageEvent	Methods	setDamage	void setDamage(int damage)
+com.jaiden.steorra.api.event	InventoryPickupEvent	type	InventoryPickupEvent	class InventoryPickupEvent extends Event
+com.jaiden.steorra.api.event	InventoryPickupEvent	Constructors	InventoryPickupEvent	InventoryPickupEvent(SteorraPlayer player, long dropId, BuildingInventory.Stack item)
+com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	dropId	long dropId()
+com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	CustomBlockEvent	type	CustomBlockEvent	class CustomBlockEvent extends Event
+com.jaiden.steorra.api.event	CustomBlockEvent	Constructors	CustomBlockEvent	CustomBlockEvent(CustomBlock block, World world, BlockPosition position, boolean placed)
+com.jaiden.steorra.api.event	CustomBlockEvent	Methods	block	CustomBlock block()
+com.jaiden.steorra.api.event	CustomBlockEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	CustomBlockEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	CustomBlockEvent	Methods	placed	boolean placed()
+com.jaiden.steorra.api.event	PlayerTeleportEvent	type	PlayerTeleportEvent	class PlayerTeleportEvent extends Event
+com.jaiden.steorra.api.event	PlayerTeleportEvent	Constructors	PlayerTeleportEvent	PlayerTeleportEvent(SteorraPlayer player, PlayerLocation from, PlayerLocation to)
+com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	from	PlayerLocation from()
+com.jaiden.steorra.api.event	PlayerTeleportEvent	Methods	to	PlayerLocation to()
+com.jaiden.steorra.api.event	PlayerQuitEvent	type	PlayerQuitEvent	class PlayerQuitEvent extends Event
+com.jaiden.steorra.api.event	PlayerQuitEvent	Constructors	PlayerQuitEvent	PlayerQuitEvent(SteorraPlayer player)
+com.jaiden.steorra.api.event	PlayerQuitEvent	Constructors	PlayerQuitEvent	PlayerQuitEvent(SteorraPlayer player, boolean serverStopping)
+com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	serverStopping	boolean serverStopping()
+com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	dropInventory	void dropInventory()
+com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	shouldDropInventory	boolean shouldDropInventory()
+com.jaiden.steorra.api.event	PlayerQuitEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	WorldLifecycleEvent	type	WorldLifecycleEvent	class WorldLifecycleEvent extends Event
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Constructors	WorldLifecycleEvent	WorldLifecycleEvent(World world, WorldLifecycleEvent.Action action)
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	WorldLifecycleEvent	Methods	action	WorldLifecycleEvent.Action action()
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	type	WorldLifecycleEvent.Action	enum WorldLifecycleEvent.Action
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	values	static WorldLifecycleEvent.Action[] values()
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Methods	valueOf	static WorldLifecycleEvent.Action valueOf(String name)
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	LOAD	static final WorldLifecycleEvent.Action LOAD
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	SAVE	static final WorldLifecycleEvent.Action SAVE
+com.jaiden.steorra.api.event	WorldLifecycleEvent.Action	Fields	UNLOAD	static final WorldLifecycleEvent.Action UNLOAD
 com.jaiden.steorra.api.event	PlayerGameModeChangeEvent	type	PlayerGameModeChangeEvent	class PlayerGameModeChangeEvent extends Event
 com.jaiden.steorra.api.event	PlayerGameModeChangeEvent	Constructors	PlayerGameModeChangeEvent	PlayerGameModeChangeEvent(SteorraPlayer player, int before, int after)
 com.jaiden.steorra.api.event	PlayerGameModeChangeEvent	Methods	player	SteorraPlayer player()
 com.jaiden.steorra.api.event	PlayerGameModeChangeEvent	Methods	before	int before()
 com.jaiden.steorra.api.event	PlayerGameModeChangeEvent	Methods	after	int after()
+com.jaiden.steorra.api.event	PlayerItemPickupEvent	type	PlayerItemPickupEvent	class PlayerItemPickupEvent extends Event
+com.jaiden.steorra.api.event	PlayerItemPickupEvent	Constructors	PlayerItemPickupEvent	PlayerItemPickupEvent(SteorraPlayer player, long dropId, BuildingInventory.Stack item)
+com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	dropId	long dropId()
+com.jaiden.steorra.api.event	PlayerItemPickupEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	PlayerItemDropEvent	type	PlayerItemDropEvent	class PlayerItemDropEvent extends Event
+com.jaiden.steorra.api.event	PlayerItemDropEvent	Constructors	PlayerItemDropEvent	PlayerItemDropEvent(SteorraPlayer player, BuildingInventory.Stack item)
+com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerItemDropEvent	Methods	item	BuildingInventory.Stack item()
+com.jaiden.steorra.api.event	PlayerThrowEvent	type	PlayerThrowEvent	class PlayerThrowEvent extends Event
+com.jaiden.steorra.api.event	PlayerThrowEvent	Constructors	PlayerThrowEvent	PlayerThrowEvent(SteorraPlayer player, int itemId, boolean launched)
+com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	itemId	int itemId()
+com.jaiden.steorra.api.event	PlayerThrowEvent	Methods	launched	boolean launched()
+com.jaiden.steorra.api.event	PlayerSignEditEvent	type	PlayerSignEditEvent	class PlayerSignEditEvent extends Event
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Constructors	PlayerSignEditEvent	PlayerSignEditEvent(SteorraPlayer player, World world, BlockPosition position, String before, String after)
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	before	String before()
+com.jaiden.steorra.api.event	PlayerSignEditEvent	Methods	after	String after()
+com.jaiden.steorra.api.event	InventoryOpenEvent	type	InventoryOpenEvent	class InventoryOpenEvent extends Event
+com.jaiden.steorra.api.event	InventoryOpenEvent	Constructors	InventoryOpenEvent	InventoryOpenEvent(SteorraPlayer player, World world, BlockPosition position, String kind)
+com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	kind	String kind()
+com.jaiden.steorra.api.event	BlockBurnEvent	type	BlockBurnEvent	class BlockBurnEvent extends Event
+com.jaiden.steorra.api.event	BlockBurnEvent	Constructors	BlockBurnEvent	BlockBurnEvent(World world, BlockPosition position, BlockState previousState)
+com.jaiden.steorra.api.event	BlockBurnEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockBurnEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	BlockBurnEvent	Methods	previousState	BlockState previousState()
+com.jaiden.steorra.api.event	EntityExplodeEvent	type	EntityExplodeEvent	class EntityExplodeEvent extends Event
+com.jaiden.steorra.api.event	EntityExplodeEvent	Constructors	EntityExplodeEvent	EntityExplodeEvent(World world, long runtimeId, BlockPosition position)
+com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	position	BlockPosition position()
 com.jaiden.steorra.api.event	PlayerDeathEvent	type	PlayerDeathEvent	class PlayerDeathEvent extends Event
 com.jaiden.steorra.api.event	PlayerDeathEvent	Constructors	PlayerDeathEvent	PlayerDeathEvent(SteorraPlayer player, String reason)
 com.jaiden.steorra.api.event	PlayerDeathEvent	Constructors	PlayerDeathEvent	PlayerDeathEvent(SteorraPlayer player, String reason, boolean keepInventory)
@@ -293,16 +430,24 @@ com.jaiden.steorra.api.event	PlayerDamageEvent	Methods	player	SteorraPlayer play
 com.jaiden.steorra.api.event	PlayerDamageEvent	Methods	damage	int damage()
 com.jaiden.steorra.api.event	PlayerDamageEvent	Methods	cause	String cause()
 com.jaiden.steorra.api.event	PlayerDamageEvent	Methods	setDamage	void setDamage(int damage)
-com.jaiden.steorra.api.event	PlayerCommandEvent	type	PlayerCommandEvent	class PlayerCommandEvent extends Event
-com.jaiden.steorra.api.event	PlayerCommandEvent	Constructors	PlayerCommandEvent	PlayerCommandEvent(SteorraPlayer player, String command)
-com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	command	String command()
-com.jaiden.steorra.api.event	PlayerCommandEvent	Methods	setCommand	void setCommand(String command)
-com.jaiden.steorra.api.event	PlayerChatEvent	type	PlayerChatEvent	class PlayerChatEvent extends Event
-com.jaiden.steorra.api.event	PlayerChatEvent	Constructors	PlayerChatEvent	PlayerChatEvent(SteorraPlayer player, String message)
-com.jaiden.steorra.api.event	PlayerChatEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerChatEvent	Methods	message	String message()
-com.jaiden.steorra.api.event	PlayerChatEvent	Methods	setMessage	void setMessage(String message)
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	type	PlayerBlockBreakEvent	class PlayerBlockBreakEvent extends Event
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Constructors	PlayerBlockBreakEvent	PlayerBlockBreakEvent(SteorraPlayer player, World world, BlockPosition position, BlockState state, PlayerBlockBreakEvent.Cause cause)
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	state	BlockState state()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	cause	PlayerBlockBreakEvent.Cause cause()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	type	PlayerBlockBreakEvent.Cause	enum PlayerBlockBreakEvent.Cause
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Methods	values	static PlayerBlockBreakEvent.Cause[] values()
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Methods	valueOf	static PlayerBlockBreakEvent.Cause valueOf(String name)
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	MINING	static final PlayerBlockBreakEvent.Cause MINING
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	CREATIVE	static final PlayerBlockBreakEvent.Cause CREATIVE
+com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	BUCKET	static final PlayerBlockBreakEvent.Cause BUCKET
+com.jaiden.steorra.api.event	InventoryTransactionEvent	type	InventoryTransactionEvent	class InventoryTransactionEvent extends Event
+com.jaiden.steorra.api.event	InventoryTransactionEvent	Constructors	InventoryTransactionEvent	InventoryTransactionEvent(SteorraPlayer player, BuildingInventory before, BuildingInventory after)
+com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	before	BuildingInventory before()
+com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	after	BuildingInventory after()
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent	type	PlayerBlockPlaceEvent	class PlayerBlockPlaceEvent extends Event
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent	Constructors	PlayerBlockPlaceEvent	PlayerBlockPlaceEvent(SteorraPlayer player, World world, List<PlayerBlockPlaceEvent.Edit> edits, PlayerBlockPlaceEvent.Cause cause)
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent	Methods	player	SteorraPlayer player()
@@ -320,68 +465,74 @@ com.jaiden.steorra.api.event	PlayerBlockPlaceEvent.Cause	Methods	valueOf	static 
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent.Cause	Fields	ITEM	static final PlayerBlockPlaceEvent.Cause ITEM
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent.Cause	Fields	SEED	static final PlayerBlockPlaceEvent.Cause SEED
 com.jaiden.steorra.api.event	PlayerBlockPlaceEvent.Cause	Fields	BUCKET	static final PlayerBlockPlaceEvent.Cause BUCKET
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	type	PlayerBlockInteractEvent	class PlayerBlockInteractEvent extends Event
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Constructors	PlayerBlockInteractEvent	PlayerBlockInteractEvent(SteorraPlayer player, World world, BlockPosition position, BlockState state)
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	state	BlockState state()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	type	PlayerBlockBreakEvent	class PlayerBlockBreakEvent extends Event
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Constructors	PlayerBlockBreakEvent	PlayerBlockBreakEvent(SteorraPlayer player, World world, BlockPosition position, BlockState state, PlayerBlockBreakEvent.Cause cause)
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	state	BlockState state()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent	Methods	cause	PlayerBlockBreakEvent.Cause cause()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	type	PlayerBlockBreakEvent.Cause	enum PlayerBlockBreakEvent.Cause
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Methods	values	static PlayerBlockBreakEvent.Cause[] values()
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Methods	valueOf	static PlayerBlockBreakEvent.Cause valueOf(String name)
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	MINING	static final PlayerBlockBreakEvent.Cause MINING
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	CREATIVE	static final PlayerBlockBreakEvent.Cause CREATIVE
-com.jaiden.steorra.api.event	PlayerBlockBreakEvent.Cause	Fields	BUCKET	static final PlayerBlockBreakEvent.Cause BUCKET
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	type	PlayerArmorChangeEvent	class PlayerArmorChangeEvent extends Event
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Constructors	PlayerArmorChangeEvent	PlayerArmorChangeEvent(SteorraPlayer player, int slot, BuildingInventory.Stack before, BuildingInventory.Stack after)
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	slot	int slot()
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	before	BuildingInventory.Stack before()
-com.jaiden.steorra.api.event	PlayerArmorChangeEvent	Methods	after	BuildingInventory.Stack after()
-com.jaiden.steorra.api.event	ItemCraftEvent	type	ItemCraftEvent	class ItemCraftEvent extends Event
-com.jaiden.steorra.api.event	ItemCraftEvent	Constructors	ItemCraftEvent	ItemCraftEvent(SteorraPlayer player, String recipe, BuildingInventory.Stack result)
-com.jaiden.steorra.api.event	ItemCraftEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	ItemCraftEvent	Methods	recipe	String recipe()
-com.jaiden.steorra.api.event	ItemCraftEvent	Methods	result	BuildingInventory.Stack result()
-com.jaiden.steorra.api.event	ItemConsumeEvent	type	ItemConsumeEvent	class ItemConsumeEvent extends Event
-com.jaiden.steorra.api.event	ItemConsumeEvent	Constructors	ItemConsumeEvent	ItemConsumeEvent(SteorraPlayer player, BuildingInventory.Stack item)
-com.jaiden.steorra.api.event	ItemConsumeEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	ItemConsumeEvent	Methods	item	BuildingInventory.Stack item()
-com.jaiden.steorra.api.event	InventoryTransactionEvent	type	InventoryTransactionEvent	class InventoryTransactionEvent extends Event
-com.jaiden.steorra.api.event	InventoryTransactionEvent	Constructors	InventoryTransactionEvent	InventoryTransactionEvent(SteorraPlayer player, BuildingInventory before, BuildingInventory after)
-com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	before	BuildingInventory before()
-com.jaiden.steorra.api.event	InventoryTransactionEvent	Methods	after	BuildingInventory after()
-com.jaiden.steorra.api.event	InventoryPickupEvent	type	InventoryPickupEvent	class InventoryPickupEvent extends Event
-com.jaiden.steorra.api.event	InventoryPickupEvent	Constructors	InventoryPickupEvent	InventoryPickupEvent(SteorraPlayer player, long dropId, BuildingInventory.Stack item)
-com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	dropId	long dropId()
-com.jaiden.steorra.api.event	InventoryPickupEvent	Methods	item	BuildingInventory.Stack item()
-com.jaiden.steorra.api.event	InventoryOpenEvent	type	InventoryOpenEvent	class InventoryOpenEvent extends Event
-com.jaiden.steorra.api.event	InventoryOpenEvent	Constructors	InventoryOpenEvent	InventoryOpenEvent(SteorraPlayer player, World world, BlockPosition position, String kind)
-com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	InventoryOpenEvent	Methods	kind	String kind()
+com.jaiden.steorra.api.event	BlockExplodeEvent	type	BlockExplodeEvent	class BlockExplodeEvent extends Event
+com.jaiden.steorra.api.event	BlockExplodeEvent	Constructors	BlockExplodeEvent	BlockExplodeEvent(World world, BlockPosition origin, List<BlockPosition> affected)
+com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	origin	BlockPosition origin()
+com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	affected	List<BlockPosition> affected()
+com.jaiden.steorra.api.event	EntitySpawnEvent	type	EntitySpawnEvent	class EntitySpawnEvent extends Event
+com.jaiden.steorra.api.event	EntitySpawnEvent	Constructors	EntitySpawnEvent	EntitySpawnEvent(World world, long runtimeId, String entityType, float x, float feetY, float z)
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	x	float x()
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	feetY	float feetY()
+com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	z	float z()
+com.jaiden.steorra.api.event	EntityDespawnEvent	type	EntityDespawnEvent	class EntityDespawnEvent extends Event
+com.jaiden.steorra.api.event	EntityDespawnEvent	Constructors	EntityDespawnEvent	EntityDespawnEvent(World world, long runtimeId, String entityType)
+com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	EntityDeathEvent	type	EntityDeathEvent	class EntityDeathEvent extends Event
+com.jaiden.steorra.api.event	EntityDeathEvent	Constructors	EntityDeathEvent	EntityDeathEvent(World world, long runtimeId, String entityType)
+com.jaiden.steorra.api.event	EntityDeathEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntityDeathEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntityDeathEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	PlayerHealEvent	type	PlayerHealEvent	class PlayerHealEvent extends Event
+com.jaiden.steorra.api.event	PlayerHealEvent	Constructors	PlayerHealEvent	PlayerHealEvent(SteorraPlayer player, int amount, String cause)
+com.jaiden.steorra.api.event	PlayerHealEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerHealEvent	Methods	amount	int amount()
+com.jaiden.steorra.api.event	PlayerHealEvent	Methods	cause	String cause()
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	type	BlockPlaceCompleteEvent	class BlockPlaceCompleteEvent extends Event
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	customId	String customId()
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Constructors	BlockPlaceCompleteEvent	BlockPlaceCompleteEvent(SteorraPlayer player, World world, List<PlayerBlockPlaceEvent.Edit> edits)
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Constructors	BlockPlaceCompleteEvent	BlockPlaceCompleteEvent(SteorraPlayer player, World world, List<PlayerBlockPlaceEvent.Edit> edits, String customId)
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	edits	List<PlayerBlockPlaceEvent.Edit> edits()
+com.jaiden.steorra.api.event	EventListener	type	EventListener	interface EventListener<T extends Event>
+com.jaiden.steorra.api.event	EventListener	Methods	onEvent	void onEvent(T event)
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	type	InventoryMoveItemEvent	class InventoryMoveItemEvent extends Event
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	Constructors	InventoryMoveItemEvent	InventoryMoveItemEvent(SteorraPlayer player, int fromSlot, int toSlot, BuildingInventory.Stack item)
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	Methods	player	SteorraPlayer player()
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	Methods	fromSlot	int fromSlot()
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	Methods	toSlot	int toSlot()
 com.jaiden.steorra.api.event	InventoryMoveItemEvent	Methods	item	BuildingInventory.Stack item()
-com.jaiden.steorra.api.event	InventoryCloseEvent	type	InventoryCloseEvent	class InventoryCloseEvent extends Event
-com.jaiden.steorra.api.event	InventoryCloseEvent	Constructors	InventoryCloseEvent	InventoryCloseEvent(SteorraPlayer player, World world, BlockPosition position, String kind)
-com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	InventoryCloseEvent	Methods	kind	String kind()
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	type	PlayerBlockInteractEvent	class PlayerBlockInteractEvent extends Event
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Constructors	PlayerBlockInteractEvent	PlayerBlockInteractEvent(SteorraPlayer player, World world, BlockPosition position, BlockState state)
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.event	PlayerBlockInteractEvent	Methods	state	BlockState state()
+com.jaiden.steorra.api.event	EntityDamageEvent	type	EntityDamageEvent	class EntityDamageEvent extends Event
+com.jaiden.steorra.api.event	EntityDamageEvent	Methods	attackerId	UUID attackerId()
+com.jaiden.steorra.api.event	EntityDamageEvent	Constructors	EntityDamageEvent	EntityDamageEvent(World world, long runtimeId, String entityType, int damage)
+com.jaiden.steorra.api.event	EntityDamageEvent	Constructors	EntityDamageEvent	EntityDamageEvent(World world, long runtimeId, String entityType, int damage, UUID attacker)
+com.jaiden.steorra.api.event	EntityDamageEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	EntityDamageEvent	Methods	runtimeId	long runtimeId()
+com.jaiden.steorra.api.event	EntityDamageEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	EntityDamageEvent	Methods	damage	int damage()
+com.jaiden.steorra.api.event	ItemCraftEvent	type	ItemCraftEvent	class ItemCraftEvent extends Event
+com.jaiden.steorra.api.event	ItemCraftEvent	Constructors	ItemCraftEvent	ItemCraftEvent(SteorraPlayer player, String recipe, BuildingInventory.Stack result)
+com.jaiden.steorra.api.event	ItemCraftEvent	Methods	player	SteorraPlayer player()
+com.jaiden.steorra.api.event	ItemCraftEvent	Methods	recipe	String recipe()
+com.jaiden.steorra.api.event	ItemCraftEvent	Methods	result	BuildingInventory.Stack result()
+com.jaiden.steorra.api.event	BlockSpreadEvent	type	BlockSpreadEvent	class BlockSpreadEvent extends Event
+com.jaiden.steorra.api.event	BlockSpreadEvent	Constructors	BlockSpreadEvent	BlockSpreadEvent(World world, BlockPosition source, BlockPosition destination, BlockState newState)
+com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	source	BlockPosition source()
+com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	destination	BlockPosition destination()
+com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	newState	BlockState newState()
 com.jaiden.steorra.api.event	HopperTransferEvent	type	HopperTransferEvent	class HopperTransferEvent extends Event
 com.jaiden.steorra.api.event	HopperTransferEvent	Constructors	HopperTransferEvent	HopperTransferEvent(World world, HopperTransferEvent.Action action, BlockPosition source, BlockPosition destination, BuildingInventory.Stack item)
 com.jaiden.steorra.api.event	HopperTransferEvent	Methods	world	World world()
@@ -395,136 +546,15 @@ com.jaiden.steorra.api.event	HopperTransferEvent.Action	Methods	valueOf	static H
 com.jaiden.steorra.api.event	HopperTransferEvent.Action	Fields	PUSH	static final HopperTransferEvent.Action PUSH
 com.jaiden.steorra.api.event	HopperTransferEvent.Action	Fields	PULL	static final HopperTransferEvent.Action PULL
 com.jaiden.steorra.api.event	HopperTransferEvent.Action	Fields	PICKUP	static final HopperTransferEvent.Action PICKUP
-com.jaiden.steorra.api.event	FluidFlowEvent	type	FluidFlowEvent	class FluidFlowEvent extends Event
-com.jaiden.steorra.api.event	FluidFlowEvent	Constructors	FluidFlowEvent	FluidFlowEvent(World world, BlockPosition position, BlockState before, BlockState after)
-com.jaiden.steorra.api.event	FluidFlowEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	FluidFlowEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	FluidFlowEvent	Methods	before	BlockState before()
-com.jaiden.steorra.api.event	FluidFlowEvent	Methods	after	BlockState after()
-com.jaiden.steorra.api.event	EventListener	type	EventListener	interface EventListener<T extends Event>
-com.jaiden.steorra.api.event	EventListener	Methods	onEvent	void onEvent(T event)
-com.jaiden.steorra.api.event	EventBus	type	EventBus	class EventBus
-com.jaiden.steorra.api.event	EventBus	Constructors	EventBus	EventBus()
-com.jaiden.steorra.api.event	EventBus	Methods	register	<T extends Event> void register(Class<T> eventType, EventListener<T> listener)
-com.jaiden.steorra.api.event	EventBus	Methods	unregister	<T extends Event> boolean unregister(Class<T> eventType, EventListener<T> listener)
-com.jaiden.steorra.api.event	EventBus	Methods	call	<T extends Event> void call(T event)
-com.jaiden.steorra.api.event	EventBus	Methods	fireTickEvent	void fireTickEvent()
-com.jaiden.steorra.api.event	EventBus	Methods	clear	void clear()
-com.jaiden.steorra.api.event	Event	type	Event	class Event
-com.jaiden.steorra.api.event	Event	Constructors	Event	Event()
-com.jaiden.steorra.api.event	Event	Methods	isCancelled	boolean isCancelled()
-com.jaiden.steorra.api.event	Event	Methods	setCancelled	void setCancelled(boolean cancel)
-com.jaiden.steorra.api.event	EntityTargetEvent	type	EntityTargetEvent	class EntityTargetEvent extends Event
-com.jaiden.steorra.api.event	EntityTargetEvent	Constructors	EntityTargetEvent	EntityTargetEvent(World world, long runtimeId, long targetRuntimeId)
-com.jaiden.steorra.api.event	EntityTargetEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntityTargetEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntityTargetEvent	Methods	targetRuntimeId	long targetRuntimeId()
-com.jaiden.steorra.api.event	EntitySpawnEvent	type	EntitySpawnEvent	class EntitySpawnEvent extends Event
-com.jaiden.steorra.api.event	EntitySpawnEvent	Constructors	EntitySpawnEvent	EntitySpawnEvent(World world, long runtimeId, String entityType, float x, float feetY, float z)
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	entityType	String entityType()
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	x	float x()
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	feetY	float feetY()
-com.jaiden.steorra.api.event	EntitySpawnEvent	Methods	z	float z()
-com.jaiden.steorra.api.event	EntityExplodeEvent	type	EntityExplodeEvent	class EntityExplodeEvent extends Event
-com.jaiden.steorra.api.event	EntityExplodeEvent	Constructors	EntityExplodeEvent	EntityExplodeEvent(World world, long runtimeId, BlockPosition position)
-com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntityExplodeEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	EntityDespawnEvent	type	EntityDespawnEvent	class EntityDespawnEvent extends Event
-com.jaiden.steorra.api.event	EntityDespawnEvent	Constructors	EntityDespawnEvent	EntityDespawnEvent(World world, long runtimeId, String entityType)
-com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntityDespawnEvent	Methods	entityType	String entityType()
-com.jaiden.steorra.api.event	EntityDeathEvent	type	EntityDeathEvent	class EntityDeathEvent extends Event
-com.jaiden.steorra.api.event	EntityDeathEvent	Constructors	EntityDeathEvent	EntityDeathEvent(World world, long runtimeId, String entityType)
-com.jaiden.steorra.api.event	EntityDeathEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntityDeathEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntityDeathEvent	Methods	entityType	String entityType()
-com.jaiden.steorra.api.event	EntityDamageEvent	type	EntityDamageEvent	class EntityDamageEvent extends Event
-com.jaiden.steorra.api.event	EntityDamageEvent	Constructors	EntityDamageEvent	EntityDamageEvent(World world, long runtimeId, String entityType, int damage)
-com.jaiden.steorra.api.event	EntityDamageEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	EntityDamageEvent	Methods	runtimeId	long runtimeId()
-com.jaiden.steorra.api.event	EntityDamageEvent	Methods	entityType	String entityType()
-com.jaiden.steorra.api.event	EntityDamageEvent	Methods	damage	int damage()
-com.jaiden.steorra.api.event	CustomBlockEvent	type	CustomBlockEvent	class CustomBlockEvent extends Event
-com.jaiden.steorra.api.event	CustomBlockEvent	Constructors	CustomBlockEvent	CustomBlockEvent(CustomBlock block, World world, BlockPosition position, boolean placed)
-com.jaiden.steorra.api.event	CustomBlockEvent	Methods	block	CustomBlock block()
-com.jaiden.steorra.api.event	CustomBlockEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	CustomBlockEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	CustomBlockEvent	Methods	placed	boolean placed()
-com.jaiden.steorra.api.event	BlockSpreadEvent	type	BlockSpreadEvent	class BlockSpreadEvent extends Event
-com.jaiden.steorra.api.event	BlockSpreadEvent	Constructors	BlockSpreadEvent	BlockSpreadEvent(World world, BlockPosition source, BlockPosition destination, BlockState newState)
-com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	source	BlockPosition source()
-com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	destination	BlockPosition destination()
-com.jaiden.steorra.api.event	BlockSpreadEvent	Methods	newState	BlockState newState()
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	type	BlockPlaceCompleteEvent	class BlockPlaceCompleteEvent extends Event
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	customId	String customId()
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Constructors	BlockPlaceCompleteEvent	BlockPlaceCompleteEvent(SteorraPlayer player, World world, List<PlayerBlockPlaceEvent.Edit> edits)
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Constructors	BlockPlaceCompleteEvent	BlockPlaceCompleteEvent(SteorraPlayer player, World world, List<PlayerBlockPlaceEvent.Edit> edits, String customId)
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockPlaceCompleteEvent	Methods	edits	List<PlayerBlockPlaceEvent.Edit> edits()
-com.jaiden.steorra.api.event	BlockPhysicsEvent	type	BlockPhysicsEvent	class BlockPhysicsEvent extends Event
-com.jaiden.steorra.api.event	BlockPhysicsEvent	Constructors	BlockPhysicsEvent	BlockPhysicsEvent(World world, BlockPosition position, BlockPosition destination, BlockState state)
-com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	destination	BlockPosition destination()
-com.jaiden.steorra.api.event	BlockPhysicsEvent	Methods	state	BlockState state()
-com.jaiden.steorra.api.event	BlockGrowEvent	type	BlockGrowEvent	class BlockGrowEvent extends Event
-com.jaiden.steorra.api.event	BlockGrowEvent	Constructors	BlockGrowEvent	BlockGrowEvent(World world, BlockPosition position, BlockState before, BlockState after)
-com.jaiden.steorra.api.event	BlockGrowEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockGrowEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	BlockGrowEvent	Methods	before	BlockState before()
-com.jaiden.steorra.api.event	BlockGrowEvent	Methods	after	BlockState after()
-com.jaiden.steorra.api.event	BlockExplodeEvent	type	BlockExplodeEvent	class BlockExplodeEvent extends Event
-com.jaiden.steorra.api.event	BlockExplodeEvent	Constructors	BlockExplodeEvent	BlockExplodeEvent(World world, BlockPosition origin, List<BlockPosition> affected)
-com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	origin	BlockPosition origin()
-com.jaiden.steorra.api.event	BlockExplodeEvent	Methods	affected	List<BlockPosition> affected()
-com.jaiden.steorra.api.event	BlockBurnEvent	type	BlockBurnEvent	class BlockBurnEvent extends Event
-com.jaiden.steorra.api.event	BlockBurnEvent	Constructors	BlockBurnEvent	BlockBurnEvent(World world, BlockPosition position, BlockState previousState)
-com.jaiden.steorra.api.event	BlockBurnEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockBurnEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	BlockBurnEvent	Methods	previousState	BlockState previousState()
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	type	BlockBreakCompleteEvent	class BlockBreakCompleteEvent extends Event
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Constructors	BlockBreakCompleteEvent	BlockBreakCompleteEvent(SteorraPlayer player, World world, BlockPosition position, BlockState before)
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	player	SteorraPlayer player()
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	world	World world()
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.event	BlockBreakCompleteEvent	Methods	before	BlockState before()
-com.jaiden.steorra.api.item	VanillaEnchantments	type	VanillaEnchantments	class VanillaEnchantments
-com.jaiden.steorra.api.item	VanillaEnchantments	Methods	id	static int id(String name)
-com.jaiden.steorra.api.item	NativeItemRegistry	type	NativeItemRegistry	class NativeItemRegistry
-com.jaiden.steorra.api.item	NativeItemRegistry	Constructors	NativeItemRegistry	NativeItemRegistry()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	global	static NativeItemRegistry global()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	register	NativeItemRegistry.Entry register(String identifier, String baseMaterial, int maxStackSize)
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	rollbackPoint	Runnable rollbackPoint()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	entries	List<NativeItemRegistry.Entry> entries()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	find	NativeItemRegistry.Entry find(String identifier)
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	find	NativeItemRegistry.Entry find(int runtimeId)
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	freeze	void freeze()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	frozen	boolean frozen()
-com.jaiden.steorra.api.item	NativeItemRegistry	Methods	packId	UUID packId()
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	type	NativeItemRegistry.Entry	record NativeItemRegistry.Entry
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Constructors	Entry	Entry(String identifier, int runtimeId, int baseMaterialIndex, int maxStackSize)
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	identifier	String identifier()
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	runtimeId	int runtimeId()
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	baseMaterialIndex	int baseMaterialIndex()
-com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	maxStackSize	int maxStackSize()
-com.jaiden.steorra.api.item	ItemSerialization	type	ItemSerialization	class ItemSerialization
-com.jaiden.steorra.api.item	ItemSerialization	Methods	encode	static byte[] encode(BuildingInventory.Stack stack)
-com.jaiden.steorra.api.item	ItemSerialization	Methods	decode	static BuildingInventory.Stack decode(byte[] bytes)
-com.jaiden.steorra.api.item	ItemMetadataCodec	type	ItemMetadataCodec	class ItemMetadataCodec
-com.jaiden.steorra.api.item	ItemMetadataCodec	Fields	MAX_BYTES	static final int MAX_BYTES = 16384
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	encode	static byte[] encode(ItemMetadata metadata)
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	decode	static ItemMetadata decode(byte[] bytes)
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	toTag	static CompoundTag toTag(ItemMetadata metadata)
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	fromTag	static ItemMetadata fromTag(CompoundTag tag)
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	toBedrockTag	static CompoundTag toBedrockTag(ItemMetadata metadata, int damage)
-com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	fromBedrockTag	static ItemMetadata fromBedrockTag(CompoundTag tag)
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	type	SpawnerSpawnEvent	class SpawnerSpawnEvent extends Event
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Constructors	SpawnerSpawnEvent	SpawnerSpawnEvent(World world, BlockPosition spawner, String entityType)
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Constructors	SpawnerSpawnEvent	SpawnerSpawnEvent(World world, BlockPosition spawner, String entityType, float x, float y, float z)
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	world	World world()
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	spawner	BlockPosition spawner()
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	entityType	String entityType()
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	x	float x()
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	y	float y()
+com.jaiden.steorra.api.event	SpawnerSpawnEvent	Methods	z	float z()
 com.jaiden.steorra.api.item	ItemMetadata	type	ItemMetadata	record ItemMetadata
 com.jaiden.steorra.api.item	ItemMetadata	Constructors	ItemMetadata	ItemMetadata(String customId, String name, List<String> lore, CompoundTag persistentData, CompoundTag customNbt, Map<String,Integer> enchantments, boolean glow, boolean unbreakable, int maxDurability, UUID uniqueId, int maxStackSize)
 com.jaiden.steorra.api.item	ItemMetadata	Fields	EMPTY	static final ItemMetadata EMPTY
@@ -541,37 +571,12 @@ com.jaiden.steorra.api.item	ItemMetadata	Methods	unbreakable	boolean unbreakable
 com.jaiden.steorra.api.item	ItemMetadata	Methods	maxDurability	int maxDurability()
 com.jaiden.steorra.api.item	ItemMetadata	Methods	uniqueId	UUID uniqueId()
 com.jaiden.steorra.api.item	ItemMetadata	Methods	maxStackSize	int maxStackSize()
-com.jaiden.steorra.api.item	ItemDropTables	type	ItemDropTables	class ItemDropTables
-com.jaiden.steorra.api.item	ItemDropTables	Constructors	ItemDropTables	ItemDropTables()
-com.jaiden.steorra.api.item	ItemDropTables	Methods	block	AutoCloseable block(String identifier, ItemDropTables.BlockDrops drops)
-com.jaiden.steorra.api.item	ItemDropTables	Methods	mob	AutoCloseable mob(String identifier, ItemDropTables.MobDrops drops)
-com.jaiden.steorra.api.item	ItemDropTables	Methods	blockDrops	List<BuildingInventory.Stack> blockDrops(BlockChange change)
-com.jaiden.steorra.api.item	ItemDropTables	Methods	mobDrops	List<BuildingInventory.Stack> mobDrops(World world, MobSpecies species)
-com.jaiden.steorra.api.item	ItemDropTables.MobDrops	type	ItemDropTables.MobDrops	interface ItemDropTables.MobDrops
-com.jaiden.steorra.api.item	ItemDropTables.MobDrops	Methods	drops	List<BuildingInventory.Stack> drops(World world, MobSpecies species)
-com.jaiden.steorra.api.item	ItemDropTables.BlockDrops	type	ItemDropTables.BlockDrops	interface ItemDropTables.BlockDrops
-com.jaiden.steorra.api.item	ItemDropTables.BlockDrops	Methods	drops	List<BuildingInventory.Stack> drops(BlockChange change)
 com.jaiden.steorra.api.item	ItemComparison	type	ItemComparison	class ItemComparison
 com.jaiden.steorra.api.item	ItemComparison	Methods	sameItem	static boolean sameItem(BuildingInventory.Stack left, BuildingInventory.Stack right)
 com.jaiden.steorra.api.item	ItemComparison	Methods	exactlyEqual	static boolean exactlyEqual(BuildingInventory.Stack left, BuildingInventory.Stack right)
-com.jaiden.steorra.api.item	ItemBuilder	type	ItemBuilder	class ItemBuilder
-com.jaiden.steorra.api.item	ItemBuilder	Methods	of	static ItemBuilder of(String identifier)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	of	static ItemBuilder of(int materialIndex)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	count	ItemBuilder count(int count)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	damage	ItemBuilder damage(int damage)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	customId	ItemBuilder customId(String customId)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	name	ItemBuilder name(String name)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	lore	ItemBuilder lore(List<String> lore)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	persistentData	ItemBuilder persistentData(CompoundTag data)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	customNbt	ItemBuilder customNbt(CompoundTag data)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	enchant	ItemBuilder enchant(String identifier, int level)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	glow	ItemBuilder glow(boolean glow)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	unbreakable	ItemBuilder unbreakable(boolean unbreakable)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	maxDurability	ItemBuilder maxDurability(int value)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	uniqueId	ItemBuilder uniqueId(UUID value)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	newUniqueId	ItemBuilder newUniqueId()
-com.jaiden.steorra.api.item	ItemBuilder	Methods	maxStackSize	ItemBuilder maxStackSize(int value)
-com.jaiden.steorra.api.item	ItemBuilder	Methods	build	BuildingInventory.Stack build()
+com.jaiden.steorra.api.item	ItemSerialization	type	ItemSerialization	class ItemSerialization
+com.jaiden.steorra.api.item	ItemSerialization	Methods	encode	static byte[] encode(BuildingInventory.Stack stack)
+com.jaiden.steorra.api.item	ItemSerialization	Methods	decode	static BuildingInventory.Stack decode(byte[] bytes)
 com.jaiden.steorra.api.item	EnchantmentRegistry	type	EnchantmentRegistry	class EnchantmentRegistry
 com.jaiden.steorra.api.item	EnchantmentRegistry	Constructors	EnchantmentRegistry	EnchantmentRegistry()
 com.jaiden.steorra.api.item	EnchantmentRegistry	Methods	global	static EnchantmentRegistry global()
@@ -604,70 +609,61 @@ com.jaiden.steorra.api.item	EnchantmentRegistry.DamageKind	Fields	VOID	static fi
 com.jaiden.steorra.api.item	EnchantmentRegistry.DamageKind	Fields	STARVATION	static final EnchantmentRegistry.DamageKind STARVATION
 com.jaiden.steorra.api.item	EnchantmentRegistry.DamageKind	Fields	OTHER	static final EnchantmentRegistry.DamageKind OTHER
 com.jaiden.steorra.api.item	EnchantmentRegistry.DamageKind	Methods	usesArmor	boolean usesArmor()
-com.jaiden.steorra.api.nbt	StringTag	type	StringTag	record StringTag implements NbtTag
-com.jaiden.steorra.api.nbt	StringTag	Constructors	StringTag	StringTag(String value)
-com.jaiden.steorra.api.nbt	StringTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	StringTag	Methods	value	String value()
-com.jaiden.steorra.api.nbt	ShortTag	type	ShortTag	record ShortTag implements NbtTag
-com.jaiden.steorra.api.nbt	ShortTag	Constructors	ShortTag	ShortTag(short value)
-com.jaiden.steorra.api.nbt	ShortTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	ShortTag	Methods	value	short value()
-com.jaiden.steorra.api.nbt	NbtType	type	NbtType	enum NbtType
-com.jaiden.steorra.api.nbt	NbtType	Methods	values	static NbtType[] values()
-com.jaiden.steorra.api.nbt	NbtType	Methods	valueOf	static NbtType valueOf(String name)
-com.jaiden.steorra.api.nbt	NbtType	Fields	END	static final NbtType END
-com.jaiden.steorra.api.nbt	NbtType	Fields	BYTE	static final NbtType BYTE
-com.jaiden.steorra.api.nbt	NbtType	Fields	SHORT	static final NbtType SHORT
-com.jaiden.steorra.api.nbt	NbtType	Fields	INT	static final NbtType INT
-com.jaiden.steorra.api.nbt	NbtType	Fields	LONG	static final NbtType LONG
-com.jaiden.steorra.api.nbt	NbtType	Fields	FLOAT	static final NbtType FLOAT
-com.jaiden.steorra.api.nbt	NbtType	Fields	DOUBLE	static final NbtType DOUBLE
-com.jaiden.steorra.api.nbt	NbtType	Fields	BYTE_ARRAY	static final NbtType BYTE_ARRAY
-com.jaiden.steorra.api.nbt	NbtType	Fields	STRING	static final NbtType STRING
-com.jaiden.steorra.api.nbt	NbtType	Fields	LIST	static final NbtType LIST
-com.jaiden.steorra.api.nbt	NbtType	Fields	COMPOUND	static final NbtType COMPOUND
-com.jaiden.steorra.api.nbt	NbtType	Fields	INT_ARRAY	static final NbtType INT_ARRAY
-com.jaiden.steorra.api.nbt	NbtType	Fields	LONG_ARRAY	static final NbtType LONG_ARRAY
-com.jaiden.steorra.api.nbt	NbtType	Methods	id	int id()
-com.jaiden.steorra.api.nbt	NbtType	Methods	fromId	static NbtType fromId(int id)
-com.jaiden.steorra.api.nbt	NbtTag	type	NbtTag	interface NbtTag
-com.jaiden.steorra.api.nbt	NbtTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	NbtIo	type	NbtIo	class NbtIo
-com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_DEPTH	static final int DEFAULT_MAX_DEPTH = 64
-com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_COLLECTION_LENGTH	static final int DEFAULT_MAX_COLLECTION_LENGTH = 1048576
-com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_STRING_BYTES	static final int DEFAULT_MAX_STRING_BYTES = 1048576
-com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_BYTES	static final long DEFAULT_MAX_BYTES = 67108864L
-com.jaiden.steorra.api.nbt	NbtIo	Methods	write	static byte[] write(NbtDocument document, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	writeUnnamed	static byte[] writeUnnamed(NbtTag root, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	write	static void write(OutputStream output, NbtDocument document, NbtFormat format) throws IOException
-com.jaiden.steorra.api.nbt	NbtIo	Methods	writeGzip	static byte[] writeGzip(NbtDocument document, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	read	static NbtDocument read(byte[] data, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	readAll	static List<NbtDocument> readAll(byte[] data, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	readGzip	static NbtDocument readGzip(byte[] data, NbtFormat format)
-com.jaiden.steorra.api.nbt	NbtIo	Methods	read	static NbtDocument read(InputStream input, NbtFormat format, long maxBytes) throws IOException
-com.jaiden.steorra.api.nbt	NbtIo	Methods	readAll	static List<NbtDocument> readAll(InputStream input, NbtFormat format, long maxBytes) throws IOException
-com.jaiden.steorra.api.nbt	NbtFormat	type	NbtFormat	enum NbtFormat
-com.jaiden.steorra.api.nbt	NbtFormat	Methods	values	static NbtFormat[] values()
-com.jaiden.steorra.api.nbt	NbtFormat	Methods	valueOf	static NbtFormat valueOf(String name)
-com.jaiden.steorra.api.nbt	NbtFormat	Fields	BIG_ENDIAN	static final NbtFormat BIG_ENDIAN
-com.jaiden.steorra.api.nbt	NbtFormat	Fields	LITTLE_ENDIAN	static final NbtFormat LITTLE_ENDIAN
-com.jaiden.steorra.api.nbt	NbtFormat	Fields	NETWORK	static final NbtFormat NETWORK
-com.jaiden.steorra.api.nbt	NbtDocument	type	NbtDocument	record NbtDocument
-com.jaiden.steorra.api.nbt	NbtDocument	Constructors	NbtDocument	NbtDocument(String name, NbtTag root)
-com.jaiden.steorra.api.nbt	NbtDocument	Methods	unnamed	static NbtDocument unnamed(NbtTag root)
-com.jaiden.steorra.api.nbt	NbtDocument	Methods	name	String name()
-com.jaiden.steorra.api.nbt	NbtDocument	Methods	root	NbtTag root()
-com.jaiden.steorra.api.nbt	LongTag	type	LongTag	record LongTag implements NbtTag
-com.jaiden.steorra.api.nbt	LongTag	Constructors	LongTag	LongTag(long value)
-com.jaiden.steorra.api.nbt	LongTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	LongTag	Methods	value	long value()
-com.jaiden.steorra.api.nbt	LongArrayTag	type	LongArrayTag	class LongArrayTag implements NbtTag
-com.jaiden.steorra.api.nbt	LongArrayTag	Constructors	LongArrayTag	LongArrayTag(long[] value)
-com.jaiden.steorra.api.nbt	LongArrayTag	Methods	value	long[] value()
-com.jaiden.steorra.api.nbt	LongArrayTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	LongArrayTag	Methods	equals	boolean equals(Object other)
-com.jaiden.steorra.api.nbt	LongArrayTag	Methods	hashCode	int hashCode()
-com.jaiden.steorra.api.nbt	LongArrayTag	Methods	toString	String toString()
+com.jaiden.steorra.api.item	VanillaEnchantments	type	VanillaEnchantments	class VanillaEnchantments
+com.jaiden.steorra.api.item	VanillaEnchantments	Methods	id	static int id(String name)
+com.jaiden.steorra.api.item	ItemDropTables	type	ItemDropTables	class ItemDropTables
+com.jaiden.steorra.api.item	ItemDropTables	Constructors	ItemDropTables	ItemDropTables()
+com.jaiden.steorra.api.item	ItemDropTables	Methods	block	AutoCloseable block(String identifier, ItemDropTables.BlockDrops drops)
+com.jaiden.steorra.api.item	ItemDropTables	Methods	mob	AutoCloseable mob(String identifier, ItemDropTables.MobDrops drops)
+com.jaiden.steorra.api.item	ItemDropTables	Methods	blockDrops	List<BuildingInventory.Stack> blockDrops(BlockChange change)
+com.jaiden.steorra.api.item	ItemDropTables	Methods	mobDrops	List<BuildingInventory.Stack> mobDrops(World world, MobSpecies species)
+com.jaiden.steorra.api.item	ItemDropTables.MobDrops	type	ItemDropTables.MobDrops	interface ItemDropTables.MobDrops
+com.jaiden.steorra.api.item	ItemDropTables.MobDrops	Methods	drops	List<BuildingInventory.Stack> drops(World world, MobSpecies species)
+com.jaiden.steorra.api.item	ItemDropTables.BlockDrops	type	ItemDropTables.BlockDrops	interface ItemDropTables.BlockDrops
+com.jaiden.steorra.api.item	ItemDropTables.BlockDrops	Methods	drops	List<BuildingInventory.Stack> drops(BlockChange change)
+com.jaiden.steorra.api.item	ItemBuilder	type	ItemBuilder	class ItemBuilder
+com.jaiden.steorra.api.item	ItemBuilder	Methods	of	static ItemBuilder of(String identifier)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	of	static ItemBuilder of(int materialIndex)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	count	ItemBuilder count(int count)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	damage	ItemBuilder damage(int damage)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	customId	ItemBuilder customId(String customId)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	name	ItemBuilder name(String name)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	lore	ItemBuilder lore(List<String> lore)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	persistentData	ItemBuilder persistentData(CompoundTag data)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	customNbt	ItemBuilder customNbt(CompoundTag data)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	enchant	ItemBuilder enchant(String identifier, int level)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	glow	ItemBuilder glow(boolean glow)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	unbreakable	ItemBuilder unbreakable(boolean unbreakable)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	maxDurability	ItemBuilder maxDurability(int value)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	uniqueId	ItemBuilder uniqueId(UUID value)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	newUniqueId	ItemBuilder newUniqueId()
+com.jaiden.steorra.api.item	ItemBuilder	Methods	maxStackSize	ItemBuilder maxStackSize(int value)
+com.jaiden.steorra.api.item	ItemBuilder	Methods	build	BuildingInventory.Stack build()
+com.jaiden.steorra.api.item	NativeItemRegistry	type	NativeItemRegistry	class NativeItemRegistry
+com.jaiden.steorra.api.item	NativeItemRegistry	Constructors	NativeItemRegistry	NativeItemRegistry()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	global	static NativeItemRegistry global()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	register	NativeItemRegistry.Entry register(String identifier, String baseMaterial, int maxStackSize)
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	rollbackPoint	Runnable rollbackPoint()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	entries	List<NativeItemRegistry.Entry> entries()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	find	NativeItemRegistry.Entry find(String identifier)
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	find	NativeItemRegistry.Entry find(int runtimeId)
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	freeze	void freeze()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	frozen	boolean frozen()
+com.jaiden.steorra.api.item	NativeItemRegistry	Methods	packId	UUID packId()
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	type	NativeItemRegistry.Entry	record NativeItemRegistry.Entry
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Constructors	Entry	Entry(String identifier, int runtimeId, int baseMaterialIndex, int maxStackSize)
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	identifier	String identifier()
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	runtimeId	int runtimeId()
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	baseMaterialIndex	int baseMaterialIndex()
+com.jaiden.steorra.api.item	NativeItemRegistry.Entry	Methods	maxStackSize	int maxStackSize()
+com.jaiden.steorra.api.item	ItemMetadataCodec	type	ItemMetadataCodec	class ItemMetadataCodec
+com.jaiden.steorra.api.item	ItemMetadataCodec	Fields	MAX_BYTES	static final int MAX_BYTES = 16384
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	encode	static byte[] encode(ItemMetadata metadata)
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	decode	static ItemMetadata decode(byte[] bytes)
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	toTag	static CompoundTag toTag(ItemMetadata metadata)
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	fromTag	static ItemMetadata fromTag(CompoundTag tag)
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	toBedrockTag	static CompoundTag toBedrockTag(ItemMetadata metadata, int damage)
+com.jaiden.steorra.api.item	ItemMetadataCodec	Methods	fromBedrockTag	static ItemMetadata fromBedrockTag(CompoundTag tag)
 com.jaiden.steorra.api.nbt	ListTag	type	ListTag	class ListTag implements NbtTag
 com.jaiden.steorra.api.nbt	ListTag	Constructors	ListTag	ListTag(NbtType elementType, List<? extends NbtTag> value)
 com.jaiden.steorra.api.nbt	ListTag	Methods	empty	static ListTag empty()
@@ -691,14 +687,91 @@ com.jaiden.steorra.api.nbt	IntArrayTag	Methods	type	NbtType type()
 com.jaiden.steorra.api.nbt	IntArrayTag	Methods	equals	boolean equals(Object other)
 com.jaiden.steorra.api.nbt	IntArrayTag	Methods	hashCode	int hashCode()
 com.jaiden.steorra.api.nbt	IntArrayTag	Methods	toString	String toString()
-com.jaiden.steorra.api.nbt	FloatTag	type	FloatTag	record FloatTag implements NbtTag
-com.jaiden.steorra.api.nbt	FloatTag	Constructors	FloatTag	FloatTag(float value)
-com.jaiden.steorra.api.nbt	FloatTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	FloatTag	Methods	value	float value()
+com.jaiden.steorra.api.nbt	StringTag	type	StringTag	record StringTag implements NbtTag
+com.jaiden.steorra.api.nbt	StringTag	Constructors	StringTag	StringTag(String value)
+com.jaiden.steorra.api.nbt	StringTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	StringTag	Methods	value	String value()
+com.jaiden.steorra.api.nbt	NbtIo	type	NbtIo	class NbtIo
+com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_DEPTH	static final int DEFAULT_MAX_DEPTH = 64
+com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_COLLECTION_LENGTH	static final int DEFAULT_MAX_COLLECTION_LENGTH = 1048576
+com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_STRING_BYTES	static final int DEFAULT_MAX_STRING_BYTES = 1048576
+com.jaiden.steorra.api.nbt	NbtIo	Fields	DEFAULT_MAX_BYTES	static final long DEFAULT_MAX_BYTES = 67108864L
+com.jaiden.steorra.api.nbt	NbtIo	Methods	write	static byte[] write(NbtDocument document, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	writeUnnamed	static byte[] writeUnnamed(NbtTag root, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	write	static void write(OutputStream output, NbtDocument document, NbtFormat format) throws IOException
+com.jaiden.steorra.api.nbt	NbtIo	Methods	writeGzip	static byte[] writeGzip(NbtDocument document, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	read	static NbtDocument read(byte[] data, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	readAll	static List<NbtDocument> readAll(byte[] data, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	readGzip	static NbtDocument readGzip(byte[] data, NbtFormat format)
+com.jaiden.steorra.api.nbt	NbtIo	Methods	read	static NbtDocument read(InputStream input, NbtFormat format, long maxBytes) throws IOException
+com.jaiden.steorra.api.nbt	NbtIo	Methods	readAll	static List<NbtDocument> readAll(InputStream input, NbtFormat format, long maxBytes) throws IOException
+com.jaiden.steorra.api.nbt	LongArrayTag	type	LongArrayTag	class LongArrayTag implements NbtTag
+com.jaiden.steorra.api.nbt	LongArrayTag	Constructors	LongArrayTag	LongArrayTag(long[] value)
+com.jaiden.steorra.api.nbt	LongArrayTag	Methods	value	long[] value()
+com.jaiden.steorra.api.nbt	LongArrayTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	LongArrayTag	Methods	equals	boolean equals(Object other)
+com.jaiden.steorra.api.nbt	LongArrayTag	Methods	hashCode	int hashCode()
+com.jaiden.steorra.api.nbt	LongArrayTag	Methods	toString	String toString()
 com.jaiden.steorra.api.nbt	DoubleTag	type	DoubleTag	record DoubleTag implements NbtTag
 com.jaiden.steorra.api.nbt	DoubleTag	Constructors	DoubleTag	DoubleTag(double value)
 com.jaiden.steorra.api.nbt	DoubleTag	Methods	type	NbtType type()
 com.jaiden.steorra.api.nbt	DoubleTag	Methods	value	double value()
+com.jaiden.steorra.api.nbt	ShortTag	type	ShortTag	record ShortTag implements NbtTag
+com.jaiden.steorra.api.nbt	ShortTag	Constructors	ShortTag	ShortTag(short value)
+com.jaiden.steorra.api.nbt	ShortTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	ShortTag	Methods	value	short value()
+com.jaiden.steorra.api.nbt	LongTag	type	LongTag	record LongTag implements NbtTag
+com.jaiden.steorra.api.nbt	LongTag	Constructors	LongTag	LongTag(long value)
+com.jaiden.steorra.api.nbt	LongTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	LongTag	Methods	value	long value()
+com.jaiden.steorra.api.nbt	NbtType	type	NbtType	enum NbtType
+com.jaiden.steorra.api.nbt	NbtType	Methods	values	static NbtType[] values()
+com.jaiden.steorra.api.nbt	NbtType	Methods	valueOf	static NbtType valueOf(String name)
+com.jaiden.steorra.api.nbt	NbtType	Fields	END	static final NbtType END
+com.jaiden.steorra.api.nbt	NbtType	Fields	BYTE	static final NbtType BYTE
+com.jaiden.steorra.api.nbt	NbtType	Fields	SHORT	static final NbtType SHORT
+com.jaiden.steorra.api.nbt	NbtType	Fields	INT	static final NbtType INT
+com.jaiden.steorra.api.nbt	NbtType	Fields	LONG	static final NbtType LONG
+com.jaiden.steorra.api.nbt	NbtType	Fields	FLOAT	static final NbtType FLOAT
+com.jaiden.steorra.api.nbt	NbtType	Fields	DOUBLE	static final NbtType DOUBLE
+com.jaiden.steorra.api.nbt	NbtType	Fields	BYTE_ARRAY	static final NbtType BYTE_ARRAY
+com.jaiden.steorra.api.nbt	NbtType	Fields	STRING	static final NbtType STRING
+com.jaiden.steorra.api.nbt	NbtType	Fields	LIST	static final NbtType LIST
+com.jaiden.steorra.api.nbt	NbtType	Fields	COMPOUND	static final NbtType COMPOUND
+com.jaiden.steorra.api.nbt	NbtType	Fields	INT_ARRAY	static final NbtType INT_ARRAY
+com.jaiden.steorra.api.nbt	NbtType	Fields	LONG_ARRAY	static final NbtType LONG_ARRAY
+com.jaiden.steorra.api.nbt	NbtType	Methods	id	int id()
+com.jaiden.steorra.api.nbt	NbtType	Methods	fromId	static NbtType fromId(int id)
+com.jaiden.steorra.api.nbt	NbtFormat	type	NbtFormat	enum NbtFormat
+com.jaiden.steorra.api.nbt	NbtFormat	Methods	values	static NbtFormat[] values()
+com.jaiden.steorra.api.nbt	NbtFormat	Methods	valueOf	static NbtFormat valueOf(String name)
+com.jaiden.steorra.api.nbt	NbtFormat	Fields	BIG_ENDIAN	static final NbtFormat BIG_ENDIAN
+com.jaiden.steorra.api.nbt	NbtFormat	Fields	LITTLE_ENDIAN	static final NbtFormat LITTLE_ENDIAN
+com.jaiden.steorra.api.nbt	NbtFormat	Fields	NETWORK	static final NbtFormat NETWORK
+com.jaiden.steorra.api.nbt	FloatTag	type	FloatTag	record FloatTag implements NbtTag
+com.jaiden.steorra.api.nbt	FloatTag	Constructors	FloatTag	FloatTag(float value)
+com.jaiden.steorra.api.nbt	FloatTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	FloatTag	Methods	value	float value()
+com.jaiden.steorra.api.nbt	ByteTag	type	ByteTag	record ByteTag implements NbtTag
+com.jaiden.steorra.api.nbt	ByteTag	Constructors	ByteTag	ByteTag(byte value)
+com.jaiden.steorra.api.nbt	ByteTag	Methods	of	static ByteTag of(boolean value)
+com.jaiden.steorra.api.nbt	ByteTag	Methods	booleanValue	boolean booleanValue()
+com.jaiden.steorra.api.nbt	ByteTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	ByteTag	Methods	value	byte value()
+com.jaiden.steorra.api.nbt	NbtDocument	type	NbtDocument	record NbtDocument
+com.jaiden.steorra.api.nbt	NbtDocument	Constructors	NbtDocument	NbtDocument(String name, NbtTag root)
+com.jaiden.steorra.api.nbt	NbtDocument	Methods	unnamed	static NbtDocument unnamed(NbtTag root)
+com.jaiden.steorra.api.nbt	NbtDocument	Methods	name	String name()
+com.jaiden.steorra.api.nbt	NbtDocument	Methods	root	NbtTag root()
+com.jaiden.steorra.api.nbt	ByteArrayTag	type	ByteArrayTag	class ByteArrayTag implements NbtTag
+com.jaiden.steorra.api.nbt	ByteArrayTag	Constructors	ByteArrayTag	ByteArrayTag(byte[] value)
+com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	value	byte[] value()
+com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	type	NbtType type()
+com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	equals	boolean equals(Object other)
+com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	hashCode	int hashCode()
+com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	toString	String toString()
+com.jaiden.steorra.api.nbt	NbtTag	type	NbtTag	interface NbtTag
+com.jaiden.steorra.api.nbt	NbtTag	Methods	type	NbtType type()
 com.jaiden.steorra.api.nbt	CompoundTag	type	CompoundTag	class CompoundTag implements NbtTag
 com.jaiden.steorra.api.nbt	CompoundTag	Constructors	CompoundTag	CompoundTag(Map<String,? extends NbtTag> value)
 com.jaiden.steorra.api.nbt	CompoundTag	Methods	empty	static CompoundTag empty()
@@ -733,23 +806,89 @@ com.jaiden.steorra.api.nbt	CompoundTag.Builder	Methods	putByteArray	CompoundTag.
 com.jaiden.steorra.api.nbt	CompoundTag.Builder	Methods	putIntArray	CompoundTag.Builder putIntArray(String name, int[] value)
 com.jaiden.steorra.api.nbt	CompoundTag.Builder	Methods	putLongArray	CompoundTag.Builder putLongArray(String name, long[] value)
 com.jaiden.steorra.api.nbt	CompoundTag.Builder	Methods	build	CompoundTag build()
-com.jaiden.steorra.api.nbt	ByteTag	type	ByteTag	record ByteTag implements NbtTag
-com.jaiden.steorra.api.nbt	ByteTag	Constructors	ByteTag	ByteTag(byte value)
-com.jaiden.steorra.api.nbt	ByteTag	Methods	of	static ByteTag of(boolean value)
-com.jaiden.steorra.api.nbt	ByteTag	Methods	booleanValue	boolean booleanValue()
-com.jaiden.steorra.api.nbt	ByteTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	ByteTag	Methods	value	byte value()
-com.jaiden.steorra.api.nbt	ByteArrayTag	type	ByteArrayTag	class ByteArrayTag implements NbtTag
-com.jaiden.steorra.api.nbt	ByteArrayTag	Constructors	ByteArrayTag	ByteArrayTag(byte[] value)
-com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	value	byte[] value()
-com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	type	NbtType type()
-com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	equals	boolean equals(Object other)
-com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	hashCode	int hashCode()
-com.jaiden.steorra.api.nbt	ByteArrayTag	Methods	toString	String toString()
-com.jaiden.steorra.api.plugin	Sidebar	type	Sidebar	record Sidebar
-com.jaiden.steorra.api.plugin	Sidebar	Constructors	Sidebar	Sidebar(String title, List<String> lines)
-com.jaiden.steorra.api.plugin	Sidebar	Methods	title	String title()
-com.jaiden.steorra.api.plugin	Sidebar	Methods	lines	List<String> lines()
+com.jaiden.steorra.api.player	TemporaryEffects	type	TemporaryEffects	class TemporaryEffects
+com.jaiden.steorra.api.player	TemporaryEffects	Constructors	TemporaryEffects	TemporaryEffects()
+com.jaiden.steorra.api.player	TemporaryEffects	Methods	replace	void replace(String source, Map<TemporaryEffects.Type,Integer> values)
+com.jaiden.steorra.api.player	TemporaryEffects	Methods	level	int level(TemporaryEffects.Type type)
+com.jaiden.steorra.api.player	TemporaryEffects	Methods	levels	Map<TemporaryEffects.Type,Integer> levels()
+com.jaiden.steorra.api.player	TemporaryEffects	Methods	clear	void clear()
+com.jaiden.steorra.api.player	TemporaryEffects.Type	type	TemporaryEffects.Type	enum TemporaryEffects.Type
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Methods	values	static TemporaryEffects.Type[] values()
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Methods	valueOf	static TemporaryEffects.Type valueOf(String name)
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	SPEED	static final TemporaryEffects.Type SPEED
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	HASTE	static final TemporaryEffects.Type HASTE
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	STRENGTH	static final TemporaryEffects.Type STRENGTH
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	JUMP	static final TemporaryEffects.Type JUMP
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	REGENERATION	static final TemporaryEffects.Type REGENERATION
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	RESISTANCE	static final TemporaryEffects.Type RESISTANCE
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	FIRE_RESISTANCE	static final TemporaryEffects.Type FIRE_RESISTANCE
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	NIGHT_VISION	static final TemporaryEffects.Type NIGHT_VISION
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	id	final int id
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Fields	family	final SplashPotion family
+com.jaiden.steorra.api.player	TemporaryEffects.Type	Methods	of	static TemporaryEffects.Type of(SplashPotion family)
+com.jaiden.steorra.api.plugin	CustomBlock	type	CustomBlock	class CustomBlock
+com.jaiden.steorra.api.plugin	CustomBlock	Methods	identifier	String identifier()
+com.jaiden.steorra.api.plugin	CustomBlock	Methods	base	String base()
+com.jaiden.steorra.api.plugin	CustomBlock	Methods	item	ItemBuilder item()
+com.jaiden.steorra.api.plugin	CustomBlock	Methods	matches	boolean matches(World w, BlockPosition p)
+com.jaiden.steorra.api.plugin	CustomBlock	Methods	place	boolean place(World w, BlockPosition p)
+com.jaiden.steorra.api.plugin	PluginManager	type	PluginManager	class PluginManager
+com.jaiden.steorra.api.plugin	PluginManager	Constructors	PluginManager	PluginManager(Scheduler scheduler, EventBus events, CommandManager commands, PluginServer server)
+com.jaiden.steorra.api.plugin	PluginManager	Methods	init	void init(File folder, Consumer<String> diagnostics)
+com.jaiden.steorra.api.plugin	PluginManager	Methods	init	void init(File folder)
+com.jaiden.steorra.api.plugin	PluginManager	Methods	loadPlugins	void loadPlugins()
+com.jaiden.steorra.api.plugin	PluginManager	Methods	grantedByDefault	boolean grantedByDefault(String node)
+com.jaiden.steorra.api.plugin	PluginManager	Methods	find	Optional<Plugin> find(String name)
+com.jaiden.steorra.api.plugin	PluginManager	Methods	reloadPlugins	void reloadPlugins()
+com.jaiden.steorra.api.plugin	PluginManager	Methods	flushData	void flushData()
+com.jaiden.steorra.api.plugin	PluginManager	Methods	tickPlugins	void tickPlugins()
+com.jaiden.steorra.api.plugin	PluginManager	Methods	disableAll	void disableAll()
+com.jaiden.steorra.api.plugin	PluginManager	Methods	getPlugins	Collection<PluginManager.LoadedPlugin> getPlugins()
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	type	PluginManager.PluginMeta	class PluginManager.PluginMeta
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Constructors	PluginMeta	PluginMeta(String name, String version, List<String> dependencies, String apiVersion)
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Constructors	PluginMeta	PluginMeta(String name, String version, List<String> dependencies, String apiVersion, List<String> optional)
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getName	String getName()
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getVersion	String getVersion()
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getDependencies	List<String> getDependencies()
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getOptionalDependencies	List<String> getOptionalDependencies()
+com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getApiVersion	String getApiVersion()
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	type	PluginManager.LoadedPlugin	class PluginManager.LoadedPlugin
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Constructors	LoadedPlugin	LoadedPlugin(PluginManager.PluginMeta meta, Plugin instance, URLClassLoader classLoader, File sourceFile)
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getMeta	PluginManager.PluginMeta getMeta()
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getInstance	Plugin getInstance()
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getClassLoader	URLClassLoader getClassLoader()
+com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getSourceFile	File getSourceFile()
+com.jaiden.steorra.api.plugin	PluginApi	type	PluginApi	class PluginApi
+com.jaiden.steorra.api.plugin	PluginApi	Fields	VERSION	static final String VERSION = "1.2"
+com.jaiden.steorra.api.plugin	PluginApi	Fields	SUPPORTED	static final Set<String> SUPPORTED
+com.jaiden.steorra.api.plugin	PluginData	type	PluginData	class PluginData
+com.jaiden.steorra.api.plugin	PluginData	Methods	get	Optional<String> get(String key)
+com.jaiden.steorra.api.plugin	PluginData	Methods	snapshot	Map<String,String> snapshot()
+com.jaiden.steorra.api.plugin	PluginData	Methods	put	void put(String key, String value)
+com.jaiden.steorra.api.plugin	PluginData	Methods	remove	void remove(String key)
+com.jaiden.steorra.api.plugin	PluginData	Methods	flush	void flush()
+com.jaiden.steorra.api.plugin	PluginRegistration	type	PluginRegistration	interface PluginRegistration extends AutoCloseable
+com.jaiden.steorra.api.plugin	PluginRegistration	Methods	close	void close()
+com.jaiden.steorra.api.plugin	NameTagProvider	type	NameTagProvider	interface NameTagProvider
+com.jaiden.steorra.api.plugin	NameTagProvider	Fields	DEFAULT	static final NameTagProvider DEFAULT
+com.jaiden.steorra.api.plugin	NameTagProvider	Methods	format	String format(UUID viewer, UUID subject, String username)
+com.jaiden.steorra.api.plugin	Plugin	type	Plugin	class Plugin
+com.jaiden.steorra.api.plugin	Plugin	Constructors	Plugin	Plugin(String name)
+com.jaiden.steorra.api.plugin	Plugin	Methods	getName	String getName()
+com.jaiden.steorra.api.plugin	Plugin	Methods	init	void init(Scheduler scheduler)
+com.jaiden.steorra.api.plugin	Plugin	Methods	getScheduler	Scheduler getScheduler()
+com.jaiden.steorra.api.plugin	Plugin	Methods	getContext	PluginContext getContext()
+com.jaiden.steorra.api.plugin	Plugin	Methods	onLoad	void onLoad()
+com.jaiden.steorra.api.plugin	Plugin	Methods	onEnable	void onEnable()
+com.jaiden.steorra.api.plugin	Plugin	Methods	onTick	void onTick()
+com.jaiden.steorra.api.plugin	Plugin	Methods	onDisable	void onDisable()
+com.jaiden.steorra.api.plugin	CustomInventory	type	CustomInventory	class CustomInventory
+com.jaiden.steorra.api.plugin	CustomInventory	Fields	SIZE	static final int SIZE = 27
+com.jaiden.steorra.api.plugin	CustomInventory	Constructors	CustomInventory	CustomInventory(boolean readOnly)
+com.jaiden.steorra.api.plugin	CustomInventory	Methods	readOnly	boolean readOnly()
+com.jaiden.steorra.api.plugin	CustomInventory	Methods	contents	List<BuildingInventory.Stack> contents()
+com.jaiden.steorra.api.plugin	CustomInventory	Methods	set	void set(int slot, BuildingInventory.Stack item)
+com.jaiden.steorra.api.plugin	CustomInventory	Methods	replace	void replace(List<BuildingInventory.Stack> items)
 com.jaiden.steorra.api.plugin	PluginServer	type	PluginServer	class PluginServer
 com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServer(PlayerManager players, WorldManager worlds, Consumer<String> broadcast, Runnable refreshCommands)
 com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServer(PlayerManager players, WorldManager worlds, Consumer<String> broadcast, Runnable refreshCommands, PluginServer.SpawnerConfigurer spawners)
@@ -768,6 +907,7 @@ com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServe
 com.jaiden.steorra.api.plugin	PluginServer	Constructors	PluginServer	PluginServer(PlayerManager players, WorldManager worlds, Consumer<String> broadcast, Runnable refreshCommands, PluginServer.SpawnerConfigurer spawners, BiFunction<SteorraPlayer,World,CompletableFuture<Boolean>> worldTransfer, ItemDropTables dropTables, BiFunction<SteorraPlayer,BuildingInventory.Stack,CompletableFuture<BuildingInventory.Stack>> itemGranter, BiConsumer<UUID,String> messenger, PluginServer.Teleporter teleporter, BiConsumer<UUID,Sidebar> sidebars, Consumer<NameTagProvider> nameTags, PluginServer.PlayerActions actions, Function<PluginContext,WorldService> services)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	onlinePlayers	Collection<SteorraPlayer> onlinePlayers()
 com.jaiden.steorra.api.plugin	PluginServer	Methods	player	Optional<SteorraPlayer> player(UUID id)
+com.jaiden.steorra.api.plugin	PluginServer	Methods	resolveOfflineDeath	boolean resolveOfflineDeath(SteorraPlayer session, World world, float x, float feetY, float z)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	world	Optional<World> world(String name)
 com.jaiden.steorra.api.plugin	PluginServer	Methods	worlds	Collection<World> worlds()
 com.jaiden.steorra.api.plugin	PluginServer	Methods	registerWorld	void registerWorld(World world)
@@ -792,43 +932,10 @@ com.jaiden.steorra.api.plugin	PluginServer.PlayerActions	Methods	show	Completabl
 com.jaiden.steorra.api.plugin	PluginServer.PlayerActions	Methods	hasPermission	boolean hasPermission(SteorraPlayer player, String node)
 com.jaiden.steorra.api.plugin	PluginServer.PlayerActions	Methods	logout	CompletableFuture<Boolean> logout(SteorraPlayer player, BooleanSupplier guard)
 com.jaiden.steorra.api.plugin	PluginServer.PlayerActions	Methods	applyEffect	void applyEffect(SteorraPlayer player, SplashPotion effect, int ticks)
-com.jaiden.steorra.api.plugin	PluginScreen	type	PluginScreen	interface PluginScreen
-com.jaiden.steorra.api.plugin	PluginScreen.Chest	type	PluginScreen.Chest	record PluginScreen.Chest implements PluginScreen
-com.jaiden.steorra.api.plugin	PluginScreen.Chest	Constructors	Chest	Chest(BlockPosition anchor, CustomInventory inventory)
-com.jaiden.steorra.api.plugin	PluginScreen.Chest	Methods	anchor	BlockPosition anchor()
-com.jaiden.steorra.api.plugin	PluginScreen.Chest	Methods	inventory	CustomInventory inventory()
-com.jaiden.steorra.api.plugin	PluginScreen.Form	type	PluginScreen.Form	record PluginScreen.Form implements PluginScreen
-com.jaiden.steorra.api.plugin	PluginScreen.Form	Constructors	Form	Form(String title, String body, List<String> buttons)
-com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	title	String title()
-com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	body	String body()
-com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	buttons	List<String> buttons()
-com.jaiden.steorra.api.plugin	PluginRegistration	type	PluginRegistration	interface PluginRegistration extends AutoCloseable
-com.jaiden.steorra.api.plugin	PluginRegistration	Methods	close	void close()
-com.jaiden.steorra.api.plugin	PluginManager	type	PluginManager	class PluginManager
-com.jaiden.steorra.api.plugin	PluginManager	Constructors	PluginManager	PluginManager(Scheduler scheduler, EventBus events, CommandManager commands, PluginServer server)
-com.jaiden.steorra.api.plugin	PluginManager	Methods	init	void init(File folder)
-com.jaiden.steorra.api.plugin	PluginManager	Methods	loadPlugins	void loadPlugins()
-com.jaiden.steorra.api.plugin	PluginManager	Methods	grantedByDefault	boolean grantedByDefault(String node)
-com.jaiden.steorra.api.plugin	PluginManager	Methods	find	Optional<Plugin> find(String name)
-com.jaiden.steorra.api.plugin	PluginManager	Methods	reloadPlugins	void reloadPlugins()
-com.jaiden.steorra.api.plugin	PluginManager	Methods	flushData	void flushData()
-com.jaiden.steorra.api.plugin	PluginManager	Methods	tickPlugins	void tickPlugins()
-com.jaiden.steorra.api.plugin	PluginManager	Methods	disableAll	void disableAll()
-com.jaiden.steorra.api.plugin	PluginManager	Methods	getPlugins	Collection<PluginManager.LoadedPlugin> getPlugins()
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	type	PluginManager.PluginMeta	class PluginManager.PluginMeta
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Constructors	PluginMeta	PluginMeta(String name, String version, List<String> dependencies, String apiVersion)
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Constructors	PluginMeta	PluginMeta(String name, String version, List<String> dependencies, String apiVersion, List<String> optional)
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getName	String getName()
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getVersion	String getVersion()
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getDependencies	List<String> getDependencies()
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getOptionalDependencies	List<String> getOptionalDependencies()
-com.jaiden.steorra.api.plugin	PluginManager.PluginMeta	Methods	getApiVersion	String getApiVersion()
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	type	PluginManager.LoadedPlugin	class PluginManager.LoadedPlugin
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Constructors	LoadedPlugin	LoadedPlugin(PluginManager.PluginMeta meta, Plugin instance, URLClassLoader classLoader, File sourceFile)
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getMeta	PluginManager.PluginMeta getMeta()
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getInstance	Plugin getInstance()
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getClassLoader	URLClassLoader getClassLoader()
-com.jaiden.steorra.api.plugin	PluginManager.LoadedPlugin	Methods	getSourceFile	File getSourceFile()
+com.jaiden.steorra.api.plugin	Sidebar	type	Sidebar	record Sidebar
+com.jaiden.steorra.api.plugin	Sidebar	Constructors	Sidebar	Sidebar(String title, List<String> lines)
+com.jaiden.steorra.api.plugin	Sidebar	Methods	title	String title()
+com.jaiden.steorra.api.plugin	Sidebar	Methods	lines	List<String> lines()
 com.jaiden.steorra.api.plugin	PluginEntity	type	PluginEntity	interface PluginEntity extends AutoCloseable
 com.jaiden.steorra.api.plugin	PluginEntity	Methods	runtimeId	long runtimeId()
 com.jaiden.steorra.api.plugin	PluginEntity	Methods	type	PluginEntity.Type type()
@@ -848,12 +955,16 @@ com.jaiden.steorra.api.plugin	PluginEntity.Type	Constructors	Type	Type(String id
 com.jaiden.steorra.api.plugin	PluginEntity.Type	Methods	identifier	String identifier()
 com.jaiden.steorra.api.plugin	PluginEntity.Type	Methods	appearance	String appearance()
 com.jaiden.steorra.api.plugin	PluginEntity.Type	Methods	maxHealth	int maxHealth()
-com.jaiden.steorra.api.plugin	PluginData	type	PluginData	class PluginData
-com.jaiden.steorra.api.plugin	PluginData	Methods	get	Optional<String> get(String key)
-com.jaiden.steorra.api.plugin	PluginData	Methods	snapshot	Map<String,String> snapshot()
-com.jaiden.steorra.api.plugin	PluginData	Methods	put	void put(String key, String value)
-com.jaiden.steorra.api.plugin	PluginData	Methods	remove	void remove(String key)
-com.jaiden.steorra.api.plugin	PluginData	Methods	flush	void flush()
+com.jaiden.steorra.api.plugin	PluginScreen	type	PluginScreen	interface PluginScreen
+com.jaiden.steorra.api.plugin	PluginScreen.Chest	type	PluginScreen.Chest	record PluginScreen.Chest implements PluginScreen
+com.jaiden.steorra.api.plugin	PluginScreen.Chest	Constructors	Chest	Chest(BlockPosition anchor, CustomInventory inventory)
+com.jaiden.steorra.api.plugin	PluginScreen.Chest	Methods	anchor	BlockPosition anchor()
+com.jaiden.steorra.api.plugin	PluginScreen.Chest	Methods	inventory	CustomInventory inventory()
+com.jaiden.steorra.api.plugin	PluginScreen.Form	type	PluginScreen.Form	record PluginScreen.Form implements PluginScreen
+com.jaiden.steorra.api.plugin	PluginScreen.Form	Constructors	Form	Form(String title, String body, List<String> buttons)
+com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	title	String title()
+com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	body	String body()
+com.jaiden.steorra.api.plugin	PluginScreen.Form	Methods	buttons	List<String> buttons()
 com.jaiden.steorra.api.plugin	PluginContext	type	PluginContext	class PluginContext implements AutoCloseable
 com.jaiden.steorra.api.plugin	PluginContext	Methods	spawn	Optional<PluginEntity> spawn(PluginEntity.Type type, World world, float x, float y, float z)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	dependency	Optional<Plugin> dependency(String name)
@@ -880,43 +991,6 @@ com.jaiden.steorra.api.plugin	PluginContext	Methods	sync	Future<?> sync(Runnable
 com.jaiden.steorra.api.plugin	PluginContext	Methods	async	Future<?> async(Runnable task)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	repeatAsync	Future<?> repeatAsync(Runnable task, long ticks)
 com.jaiden.steorra.api.plugin	PluginContext	Methods	close	void close()
-com.jaiden.steorra.api.plugin	PluginApi	type	PluginApi	class PluginApi
-com.jaiden.steorra.api.plugin	PluginApi	Fields	VERSION	static final String VERSION = "1.2"
-com.jaiden.steorra.api.plugin	PluginApi	Fields	SUPPORTED	static final Set<String> SUPPORTED
-com.jaiden.steorra.api.plugin	Plugin	type	Plugin	class Plugin
-com.jaiden.steorra.api.plugin	Plugin	Constructors	Plugin	Plugin(String name)
-com.jaiden.steorra.api.plugin	Plugin	Methods	getName	String getName()
-com.jaiden.steorra.api.plugin	Plugin	Methods	init	void init(Scheduler scheduler)
-com.jaiden.steorra.api.plugin	Plugin	Methods	getScheduler	Scheduler getScheduler()
-com.jaiden.steorra.api.plugin	Plugin	Methods	getContext	PluginContext getContext()
-com.jaiden.steorra.api.plugin	Plugin	Methods	onLoad	void onLoad()
-com.jaiden.steorra.api.plugin	Plugin	Methods	onEnable	void onEnable()
-com.jaiden.steorra.api.plugin	Plugin	Methods	onTick	void onTick()
-com.jaiden.steorra.api.plugin	Plugin	Methods	onDisable	void onDisable()
-com.jaiden.steorra.api.plugin	NameTagProvider	type	NameTagProvider	interface NameTagProvider
-com.jaiden.steorra.api.plugin	NameTagProvider	Fields	DEFAULT	static final NameTagProvider DEFAULT
-com.jaiden.steorra.api.plugin	NameTagProvider	Methods	format	String format(UUID viewer, UUID subject, String username)
-com.jaiden.steorra.api.plugin	CustomInventory	type	CustomInventory	class CustomInventory
-com.jaiden.steorra.api.plugin	CustomInventory	Fields	SIZE	static final int SIZE = 27
-com.jaiden.steorra.api.plugin	CustomInventory	Constructors	CustomInventory	CustomInventory(boolean readOnly)
-com.jaiden.steorra.api.plugin	CustomInventory	Methods	readOnly	boolean readOnly()
-com.jaiden.steorra.api.plugin	CustomInventory	Methods	contents	List<BuildingInventory.Stack> contents()
-com.jaiden.steorra.api.plugin	CustomInventory	Methods	set	void set(int slot, BuildingInventory.Stack item)
-com.jaiden.steorra.api.plugin	CustomInventory	Methods	replace	void replace(List<BuildingInventory.Stack> items)
-com.jaiden.steorra.api.plugin	CustomBlock	type	CustomBlock	class CustomBlock
-com.jaiden.steorra.api.plugin	CustomBlock	Methods	identifier	String identifier()
-com.jaiden.steorra.api.plugin	CustomBlock	Methods	base	String base()
-com.jaiden.steorra.api.plugin	CustomBlock	Methods	item	ItemBuilder item()
-com.jaiden.steorra.api.plugin	CustomBlock	Methods	matches	boolean matches(World w, BlockPosition p)
-com.jaiden.steorra.api.plugin	CustomBlock	Methods	place	boolean place(World w, BlockPosition p)
-com.jaiden.steorra.api.scheduler	Task	type	Task	class Task
-com.jaiden.steorra.api.scheduler	Task	Constructors	Task	Task()
-com.jaiden.steorra.api.scheduler	Task	Methods	isCancelled	boolean isCancelled()
-com.jaiden.steorra.api.scheduler	Task	Methods	cancel	void cancel()
-com.jaiden.steorra.api.scheduler	Task	Methods	run	void run()
-com.jaiden.steorra.api.scheduler	SyncTask	type	SyncTask	class SyncTask extends Task
-com.jaiden.steorra.api.scheduler	SyncTask	Constructors	SyncTask	SyncTask()
-com.jaiden.steorra.api.scheduler	SyncTask	Methods	run	void run()
 com.jaiden.steorra.api.scheduler	Scheduler	type	Scheduler	class Scheduler
 com.jaiden.steorra.api.scheduler	Scheduler	Methods	submitDelayedTask	Future<?> submitDelayedTask(Runnable task, long ticks)
 com.jaiden.steorra.api.scheduler	Scheduler	Constructors	Scheduler	Scheduler()
@@ -930,72 +1004,36 @@ com.jaiden.steorra.api.scheduler	Scheduler	Methods	scheduleAsyncRepeatingTask	Sc
 com.jaiden.steorra.api.scheduler	Scheduler	Methods	getPendingTasksCount	int getPendingTasksCount()
 com.jaiden.steorra.api.scheduler	Scheduler	Methods	getPendingTasks	List<Future<?>> getPendingTasks()
 com.jaiden.steorra.api.scheduler	Scheduler	Methods	shutdown	void shutdown()
+com.jaiden.steorra.api.scheduler	Task	type	Task	class Task
+com.jaiden.steorra.api.scheduler	Task	Constructors	Task	Task()
+com.jaiden.steorra.api.scheduler	Task	Methods	isCancelled	boolean isCancelled()
+com.jaiden.steorra.api.scheduler	Task	Methods	cancel	void cancel()
+com.jaiden.steorra.api.scheduler	Task	Methods	run	void run()
+com.jaiden.steorra.api.scheduler	SyncTask	type	SyncTask	class SyncTask extends Task
+com.jaiden.steorra.api.scheduler	SyncTask	Constructors	SyncTask	SyncTask()
+com.jaiden.steorra.api.scheduler	SyncTask	Methods	run	void run()
 com.jaiden.steorra.api.scheduler	AsyncTask	type	AsyncTask	class AsyncTask extends Task
 com.jaiden.steorra.api.scheduler	AsyncTask	Constructors	AsyncTask	AsyncTask()
 com.jaiden.steorra.api.scheduler	AsyncTask	Methods	run	void run()
+com.jaiden.steorra.api.service	Service	type	Service	interface Service
 com.jaiden.steorra.api.service	ServiceManager	type	ServiceManager	class ServiceManager
 com.jaiden.steorra.api.service	ServiceManager	Constructors	ServiceManager	ServiceManager()
 com.jaiden.steorra.api.service	ServiceManager	Methods	register	static <T extends Service> void register(Class<T> cls, T service)
 com.jaiden.steorra.api.service	ServiceManager	Methods	get	static <T extends Service> T get(Class<T> cls)
-com.jaiden.steorra.api.service	Service	type	Service	interface Service
-com.jaiden.steorra.api.world	WorldSettings	type	WorldSettings	record WorldSettings
-com.jaiden.steorra.api.world	WorldSettings	Constructors	WorldSettings	WorldSettings(UUID id, String name, long seed, int dimensionId, int minY, int height, int defaultBiomeId, BlockPosition spawn)
-com.jaiden.steorra.api.world	WorldSettings	Methods	overworld	static WorldSettings overworld(String name, long seed, int defaultBiomeId, BlockPosition spawn)
-com.jaiden.steorra.api.world	WorldSettings	Methods	maxY	int maxY()
-com.jaiden.steorra.api.world	WorldSettings	Methods	id	UUID id()
-com.jaiden.steorra.api.world	WorldSettings	Methods	name	String name()
-com.jaiden.steorra.api.world	WorldSettings	Methods	seed	long seed()
-com.jaiden.steorra.api.world	WorldSettings	Methods	dimensionId	int dimensionId()
-com.jaiden.steorra.api.world	WorldSettings	Methods	minY	int minY()
-com.jaiden.steorra.api.world	WorldSettings	Methods	height	int height()
-com.jaiden.steorra.api.world	WorldSettings	Methods	defaultBiomeId	int defaultBiomeId()
-com.jaiden.steorra.api.world	WorldSettings	Methods	spawn	BlockPosition spawn()
-com.jaiden.steorra.api.world	WorldService	type	WorldService	interface WorldService
-com.jaiden.steorra.api.world	WorldService	Methods	loaded	List<World> loaded()
-com.jaiden.steorra.api.world	WorldService	Methods	stored	List<WorldService.Definition> stored()
-com.jaiden.steorra.api.world	WorldService	Methods	state	WorldService.State state(String name)
-com.jaiden.steorra.api.world	WorldService	Methods	create	CompletableFuture<World> create(String name, long seed, WorldService.Preset preset)
-com.jaiden.steorra.api.world	WorldService	Methods	createCustom	CompletableFuture<World> createCustom(String name, long seed, String generatorId, BlockPosition spawn, WorldGenerator generator)
-com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name, WorldGenerator generator)
-com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name)
-com.jaiden.steorra.api.world	WorldService	Methods	adoptLegacy	CompletableFuture<World> adoptLegacy(String name, long seed, WorldService.Preset preset)
-com.jaiden.steorra.api.world	WorldService	Methods	save	CompletableFuture<Void> save(World world)
-com.jaiden.steorra.api.world	WorldService	Methods	unload	CompletableFuture<Void> unload(World world)
-com.jaiden.steorra.api.world	WorldService.Definition	type	WorldService.Definition	record WorldService.Definition
-com.jaiden.steorra.api.world	WorldService.Definition	Constructors	Definition	Definition(UUID id, String name, long seed, String generator, BlockPosition spawn)
-com.jaiden.steorra.api.world	WorldService.Definition	Methods	id	UUID id()
-com.jaiden.steorra.api.world	WorldService.Definition	Methods	name	String name()
-com.jaiden.steorra.api.world	WorldService.Definition	Methods	seed	long seed()
-com.jaiden.steorra.api.world	WorldService.Definition	Methods	generator	String generator()
-com.jaiden.steorra.api.world	WorldService.Definition	Methods	spawn	BlockPosition spawn()
-com.jaiden.steorra.api.world	WorldService.State	type	WorldService.State	enum WorldService.State
-com.jaiden.steorra.api.world	WorldService.State	Methods	values	static WorldService.State[] values()
-com.jaiden.steorra.api.world	WorldService.State	Methods	valueOf	static WorldService.State valueOf(String name)
-com.jaiden.steorra.api.world	WorldService.State	Fields	ABSENT	static final WorldService.State ABSENT
-com.jaiden.steorra.api.world	WorldService.State	Fields	LOADING	static final WorldService.State LOADING
-com.jaiden.steorra.api.world	WorldService.State	Fields	READY	static final WorldService.State READY
-com.jaiden.steorra.api.world	WorldService.State	Fields	SAVING	static final WorldService.State SAVING
-com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSING	static final WorldService.State CLOSING
-com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSED	static final WorldService.State CLOSED
-com.jaiden.steorra.api.world	WorldService.State	Fields	FAILED	static final WorldService.State FAILED
-com.jaiden.steorra.api.world	WorldService.Preset	type	WorldService.Preset	enum WorldService.Preset
-com.jaiden.steorra.api.world	WorldService.Preset	Methods	values	static WorldService.Preset[] values()
-com.jaiden.steorra.api.world	WorldService.Preset	Methods	valueOf	static WorldService.Preset valueOf(String name)
-com.jaiden.steorra.api.world	WorldService.Preset	Fields	OVERWORLD	static final WorldService.Preset OVERWORLD
-com.jaiden.steorra.api.world	WorldService.Preset	Fields	FLAT	static final WorldService.Preset FLAT
-com.jaiden.steorra.api.world	WorldService.Preset	Fields	SURVIVAL_FLAT	static final WorldService.Preset SURVIVAL_FLAT
-com.jaiden.steorra.api.world	WorldService.Preset	Fields	VOID	static final WorldService.Preset VOID
-com.jaiden.steorra.api.world	WorldRules	type	WorldRules	record WorldRules
-com.jaiden.steorra.api.world	WorldRules	Constructors	WorldRules	WorldRules(int borderRadius, boolean daylightCycle, boolean weatherCycle, boolean fireTick, boolean fallDamage, boolean naturalRegeneration)
-com.jaiden.steorra.api.world	WorldRules	Fields	DEFAULT	static final WorldRules DEFAULT
-com.jaiden.steorra.api.world	WorldRules	Methods	contains	boolean contains(double x, double z)
-com.jaiden.steorra.api.world	WorldRules	Methods	containsPlayer	boolean containsPlayer(double x, double z)
-com.jaiden.steorra.api.world	WorldRules	Methods	borderRadius	int borderRadius()
-com.jaiden.steorra.api.world	WorldRules	Methods	daylightCycle	boolean daylightCycle()
-com.jaiden.steorra.api.world	WorldRules	Methods	weatherCycle	boolean weatherCycle()
-com.jaiden.steorra.api.world	WorldRules	Methods	fireTick	boolean fireTick()
-com.jaiden.steorra.api.world	WorldRules	Methods	fallDamage	boolean fallDamage()
-com.jaiden.steorra.api.world	WorldRules	Methods	naturalRegeneration	boolean naturalRegeneration()
+com.jaiden.steorra.api.world	BlockPosition	type	BlockPosition	record BlockPosition
+com.jaiden.steorra.api.world	BlockPosition	Constructors	BlockPosition	BlockPosition(int x, int y, int z)
+com.jaiden.steorra.api.world	BlockPosition	Methods	x	int x()
+com.jaiden.steorra.api.world	BlockPosition	Methods	y	int y()
+com.jaiden.steorra.api.world	BlockPosition	Methods	z	int z()
+com.jaiden.steorra.api.world	BlockChange	type	BlockChange	record BlockChange
+com.jaiden.steorra.api.world	BlockChange	Constructors	BlockChange	BlockChange(World world, BlockPosition position, int oldStateId, int newStateId, long chunkRevision)
+com.jaiden.steorra.api.world	BlockChange	Methods	oldState	BlockState oldState()
+com.jaiden.steorra.api.world	BlockChange	Methods	newState	BlockState newState()
+com.jaiden.steorra.api.world	BlockChange	Methods	world	World world()
+com.jaiden.steorra.api.world	BlockChange	Methods	position	BlockPosition position()
+com.jaiden.steorra.api.world	BlockChange	Methods	oldStateId	int oldStateId()
+com.jaiden.steorra.api.world	BlockChange	Methods	newStateId	int newStateId()
+com.jaiden.steorra.api.world	BlockChange	Methods	chunkRevision	long chunkRevision()
 com.jaiden.steorra.api.world	WorldManager	type	WorldManager	class WorldManager implements AutoCloseable
 com.jaiden.steorra.api.world	WorldManager	Constructors	WorldManager	WorldManager()
 com.jaiden.steorra.api.world	WorldManager	Methods	tickMaintenance	void tickMaintenance(long idleNanos, boolean scan, boolean autosave)
@@ -1069,18 +1107,6 @@ com.jaiden.steorra.api.world	World.Weather	Methods	valueOf	static World.Weather 
 com.jaiden.steorra.api.world	World.Weather	Fields	CLEAR	static final World.Weather CLEAR
 com.jaiden.steorra.api.world	World.Weather	Fields	RAIN	static final World.Weather RAIN
 com.jaiden.steorra.api.world	World.Weather	Fields	THUNDER	static final World.Weather THUNDER
-com.jaiden.steorra.api.world	VanillaBiomeIds	type	VanillaBiomeIds	class VanillaBiomeIds
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	OCEAN	static final int OCEAN = 0
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	PLAINS	static final int PLAINS = 1
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DESERT	static final int DESERT = 2
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MOUNTAINS	static final int MOUNTAINS = 3
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	TAIGA	static final int TAIGA = 5
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	RIVER	static final int RIVER = 7
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	NETHER	static final int NETHER = 8
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	END	static final int END = 9
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FOREST	static final int FOREST = 4
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	ICE_PLAINS	static final int ICE_PLAINS = 12
-com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	BEACH	static final int BEACH = 16
 com.jaiden.steorra.api.world	ChunkPos	type	ChunkPos	record ChunkPos
 com.jaiden.steorra.api.world	ChunkPos	Constructors	ChunkPos	ChunkPos(int x, int z)
 com.jaiden.steorra.api.world	ChunkPos	Methods	key	long key()
@@ -1088,24 +1114,116 @@ com.jaiden.steorra.api.world	ChunkPos	Methods	key	static long key(int x, int z)
 com.jaiden.steorra.api.world	ChunkPos	Methods	fromKey	static ChunkPos fromKey(long key)
 com.jaiden.steorra.api.world	ChunkPos	Methods	x	int x()
 com.jaiden.steorra.api.world	ChunkPos	Methods	z	int z()
-com.jaiden.steorra.api.world	BlockPosition	type	BlockPosition	record BlockPosition
-com.jaiden.steorra.api.world	BlockPosition	Constructors	BlockPosition	BlockPosition(int x, int y, int z)
-com.jaiden.steorra.api.world	BlockPosition	Methods	x	int x()
-com.jaiden.steorra.api.world	BlockPosition	Methods	y	int y()
-com.jaiden.steorra.api.world	BlockPosition	Methods	z	int z()
+com.jaiden.steorra.api.world	WorldRules	type	WorldRules	record WorldRules
+com.jaiden.steorra.api.world	WorldRules	Constructors	WorldRules	WorldRules(int borderRadius, boolean daylightCycle, boolean weatherCycle, boolean fireTick, boolean fallDamage, boolean naturalRegeneration)
+com.jaiden.steorra.api.world	WorldRules	Fields	DEFAULT	static final WorldRules DEFAULT
+com.jaiden.steorra.api.world	WorldRules	Methods	contains	boolean contains(double x, double z)
+com.jaiden.steorra.api.world	WorldRules	Methods	containsPlayer	boolean containsPlayer(double x, double z)
+com.jaiden.steorra.api.world	WorldRules	Methods	borderRadius	int borderRadius()
+com.jaiden.steorra.api.world	WorldRules	Methods	daylightCycle	boolean daylightCycle()
+com.jaiden.steorra.api.world	WorldRules	Methods	weatherCycle	boolean weatherCycle()
+com.jaiden.steorra.api.world	WorldRules	Methods	fireTick	boolean fireTick()
+com.jaiden.steorra.api.world	WorldRules	Methods	fallDamage	boolean fallDamage()
+com.jaiden.steorra.api.world	WorldRules	Methods	naturalRegeneration	boolean naturalRegeneration()
 com.jaiden.steorra.api.world	BlockChangeListener	type	BlockChangeListener	interface BlockChangeListener
 com.jaiden.steorra.api.world	BlockChangeListener	Methods	onBlockChanged	void onBlockChanged(BlockChange change)
-com.jaiden.steorra.api.world	BlockChange	type	BlockChange	record BlockChange
-com.jaiden.steorra.api.world	BlockChange	Constructors	BlockChange	BlockChange(World world, BlockPosition position, int oldStateId, int newStateId, long chunkRevision)
-com.jaiden.steorra.api.world	BlockChange	Methods	oldState	BlockState oldState()
-com.jaiden.steorra.api.world	BlockChange	Methods	newState	BlockState newState()
-com.jaiden.steorra.api.world	BlockChange	Methods	world	World world()
-com.jaiden.steorra.api.world	BlockChange	Methods	position	BlockPosition position()
-com.jaiden.steorra.api.world	BlockChange	Methods	oldStateId	int oldStateId()
-com.jaiden.steorra.api.world	BlockChange	Methods	newStateId	int newStateId()
-com.jaiden.steorra.api.world	BlockChange	Methods	chunkRevision	long chunkRevision()
+com.jaiden.steorra.api.world	VanillaBiomeIds	type	VanillaBiomeIds	class VanillaBiomeIds
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	OCEAN	static final int OCEAN = 0
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	PLAINS	static final int PLAINS = 1
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DESERT	static final int DESERT = 2
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MOUNTAINS	static final int MOUNTAINS = 3
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FOREST	static final int FOREST = 4
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	TAIGA	static final int TAIGA = 5
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	SWAMPLAND	static final int SWAMPLAND = 6
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	RIVER	static final int RIVER = 7
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	NETHER	static final int NETHER = 8
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	END	static final int END = 9
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FROZEN_RIVER	static final int FROZEN_RIVER = 11
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	ICE_PLAINS	static final int ICE_PLAINS = 12
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MUSHROOM_ISLAND	static final int MUSHROOM_ISLAND = 14
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	BEACH	static final int BEACH = 16
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	JUNGLE	static final int JUNGLE = 21
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	JUNGLE_EDGE	static final int JUNGLE_EDGE = 23
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DEEP_OCEAN	static final int DEEP_OCEAN = 24
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	STONE_BEACH	static final int STONE_BEACH = 25
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	COLD_BEACH	static final int COLD_BEACH = 26
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	BIRCH_FOREST	static final int BIRCH_FOREST = 27
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	ROOFED_FOREST	static final int ROOFED_FOREST = 29
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	COLD_TAIGA	static final int COLD_TAIGA = 30
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MEGA_TAIGA	static final int MEGA_TAIGA = 32
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	EXTREME_HILLS_PLUS_TREES	static final int EXTREME_HILLS_PLUS_TREES = 34
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	SAVANNA	static final int SAVANNA = 35
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	SAVANNA_PLATEAU	static final int SAVANNA_PLATEAU = 36
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MESA	static final int MESA = 37
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MESA_PLATEAU_STONE	static final int MESA_PLATEAU_STONE = 38
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	WARM_OCEAN	static final int WARM_OCEAN = 40
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	LUKEWARM_OCEAN	static final int LUKEWARM_OCEAN = 42
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DEEP_LUKEWARM_OCEAN	static final int DEEP_LUKEWARM_OCEAN = 43
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	COLD_OCEAN	static final int COLD_OCEAN = 44
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DEEP_COLD_OCEAN	static final int DEEP_COLD_OCEAN = 45
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FROZEN_OCEAN	static final int FROZEN_OCEAN = 46
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DEEP_FROZEN_OCEAN	static final int DEEP_FROZEN_OCEAN = 47
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	BAMBOO_JUNGLE	static final int BAMBOO_JUNGLE = 48
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FLOWER_FOREST	static final int FLOWER_FOREST = 132
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	JAGGED_PEAKS	static final int JAGGED_PEAKS = 182
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	FROZEN_PEAKS	static final int FROZEN_PEAKS = 183
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	SNOWY_SLOPES	static final int SNOWY_SLOPES = 184
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	GROVE	static final int GROVE = 185
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MEADOW	static final int MEADOW = 186
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	LUSH_CAVES	static final int LUSH_CAVES = 187
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	DRIPSTONE_CAVES	static final int DRIPSTONE_CAVES = 188
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	STONY_PEAKS	static final int STONY_PEAKS = 189
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	MANGROVE_SWAMP	static final int MANGROVE_SWAMP = 191
+com.jaiden.steorra.api.world	VanillaBiomeIds	Fields	CHERRY_GROVE	static final int CHERRY_GROVE = 192
 com.jaiden.steorra.api.world	BlockBreakProgressListener	type	BlockBreakProgressListener	interface BlockBreakProgressListener
 com.jaiden.steorra.api.world	BlockBreakProgressListener	Methods	onBlockBreakProgress	void onBlockBreakProgress(BlockBreakProgress progress)
+com.jaiden.steorra.api.world	WorldSettings	type	WorldSettings	record WorldSettings
+com.jaiden.steorra.api.world	WorldSettings	Constructors	WorldSettings	WorldSettings(UUID id, String name, long seed, int dimensionId, int minY, int height, int defaultBiomeId, BlockPosition spawn)
+com.jaiden.steorra.api.world	WorldSettings	Methods	overworld	static WorldSettings overworld(String name, long seed, int defaultBiomeId, BlockPosition spawn)
+com.jaiden.steorra.api.world	WorldSettings	Methods	maxY	int maxY()
+com.jaiden.steorra.api.world	WorldSettings	Methods	id	UUID id()
+com.jaiden.steorra.api.world	WorldSettings	Methods	name	String name()
+com.jaiden.steorra.api.world	WorldSettings	Methods	seed	long seed()
+com.jaiden.steorra.api.world	WorldSettings	Methods	dimensionId	int dimensionId()
+com.jaiden.steorra.api.world	WorldSettings	Methods	minY	int minY()
+com.jaiden.steorra.api.world	WorldSettings	Methods	height	int height()
+com.jaiden.steorra.api.world	WorldSettings	Methods	defaultBiomeId	int defaultBiomeId()
+com.jaiden.steorra.api.world	WorldSettings	Methods	spawn	BlockPosition spawn()
+com.jaiden.steorra.api.world	WorldService	type	WorldService	interface WorldService
+com.jaiden.steorra.api.world	WorldService	Methods	loaded	List<World> loaded()
+com.jaiden.steorra.api.world	WorldService	Methods	stored	List<WorldService.Definition> stored()
+com.jaiden.steorra.api.world	WorldService	Methods	state	WorldService.State state(String name)
+com.jaiden.steorra.api.world	WorldService	Methods	create	CompletableFuture<World> create(String name, long seed, WorldService.Preset preset)
+com.jaiden.steorra.api.world	WorldService	Methods	createCustom	CompletableFuture<World> createCustom(String name, long seed, String generatorId, BlockPosition spawn, WorldGenerator generator)
+com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name, WorldGenerator generator)
+com.jaiden.steorra.api.world	WorldService	Methods	open	CompletableFuture<World> open(String name)
+com.jaiden.steorra.api.world	WorldService	Methods	adoptLegacy	CompletableFuture<World> adoptLegacy(String name, long seed, WorldService.Preset preset)
+com.jaiden.steorra.api.world	WorldService	Methods	save	CompletableFuture<Void> save(World world)
+com.jaiden.steorra.api.world	WorldService	Methods	unload	CompletableFuture<Void> unload(World world)
+com.jaiden.steorra.api.world	WorldService.Definition	type	WorldService.Definition	record WorldService.Definition
+com.jaiden.steorra.api.world	WorldService.Definition	Constructors	Definition	Definition(UUID id, String name, long seed, String generator, BlockPosition spawn)
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	id	UUID id()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	name	String name()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	seed	long seed()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	generator	String generator()
+com.jaiden.steorra.api.world	WorldService.Definition	Methods	spawn	BlockPosition spawn()
+com.jaiden.steorra.api.world	WorldService.State	type	WorldService.State	enum WorldService.State
+com.jaiden.steorra.api.world	WorldService.State	Methods	values	static WorldService.State[] values()
+com.jaiden.steorra.api.world	WorldService.State	Methods	valueOf	static WorldService.State valueOf(String name)
+com.jaiden.steorra.api.world	WorldService.State	Fields	ABSENT	static final WorldService.State ABSENT
+com.jaiden.steorra.api.world	WorldService.State	Fields	LOADING	static final WorldService.State LOADING
+com.jaiden.steorra.api.world	WorldService.State	Fields	READY	static final WorldService.State READY
+com.jaiden.steorra.api.world	WorldService.State	Fields	SAVING	static final WorldService.State SAVING
+com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSING	static final WorldService.State CLOSING
+com.jaiden.steorra.api.world	WorldService.State	Fields	CLOSED	static final WorldService.State CLOSED
+com.jaiden.steorra.api.world	WorldService.State	Fields	FAILED	static final WorldService.State FAILED
+com.jaiden.steorra.api.world	WorldService.Preset	type	WorldService.Preset	enum WorldService.Preset
+com.jaiden.steorra.api.world	WorldService.Preset	Methods	values	static WorldService.Preset[] values()
+com.jaiden.steorra.api.world	WorldService.Preset	Methods	valueOf	static WorldService.Preset valueOf(String name)
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	OVERWORLD	static final WorldService.Preset OVERWORLD
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	FLAT	static final WorldService.Preset FLAT
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	SURVIVAL_FLAT	static final WorldService.Preset SURVIVAL_FLAT
+com.jaiden.steorra.api.world	WorldService.Preset	Fields	VOID	static final WorldService.Preset VOID
 com.jaiden.steorra.api.world	BlockBreakProgress	type	BlockBreakProgress	record BlockBreakProgress
 com.jaiden.steorra.api.world	BlockBreakProgress	Constructors	BlockBreakProgress	BlockBreakProgress(World world, BlockPosition position, BlockBreakProgress.Phase phase, int ticksToBreak)
 com.jaiden.steorra.api.world	BlockBreakProgress	Methods	world	World world()
@@ -1140,6 +1258,18 @@ com.jaiden.steorra.api.world.chunk	SubChunk	Methods	dirty	boolean dirty()
 com.jaiden.steorra.api.world.chunk	SubChunk	Methods	markClean	void markClean()
 com.jaiden.steorra.api.world.chunk	SubChunk	Methods	addBlockLayer	int addBlockLayer(int defaultStateId)
 com.jaiden.steorra.api.world.chunk	SubChunk	Methods	index	static int index(int x, int y, int z)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	type	PackedBitArray	class PackedBitArray
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Constructors	PackedBitArray	PackedBitArray(int size, int bitsPerEntry)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	fromWords	static PackedBitArray fromWords(int size, int bitsPerEntry, int[] words)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	size	int size()
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	bitsPerEntry	int bitsPerEntry()
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	wordCount	int wordCount()
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	get	int get(int index)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	set	void set(int index, int value)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	words	int[] words()
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	repack	PackedBitArray repack(int newBitsPerEntry)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	bitsForPaletteSize	static int bitsForPaletteSize(int paletteSize)
+com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	isSupportedBits	static boolean isSupportedBits(int bits)
 com.jaiden.steorra.api.world.chunk	PaletteStorage	type	PaletteStorage	class PaletteStorage
 com.jaiden.steorra.api.world.chunk	PaletteStorage	Constructors	PaletteStorage	PaletteStorage(int size, int defaultValue)
 com.jaiden.steorra.api.world.chunk	PaletteStorage	Methods	size	int size()
@@ -1153,18 +1283,6 @@ com.jaiden.steorra.api.world.chunk	PaletteStorage	Methods	fill	void fill(int val
 com.jaiden.steorra.api.world.chunk	PaletteStorage	Methods	set	void set(int index, int value)
 com.jaiden.steorra.api.world.chunk	PaletteStorage	Methods	copyFrom	void copyFrom(PaletteStorage source)
 com.jaiden.steorra.api.world.chunk	PaletteStorage	Methods	compact	void compact()
-com.jaiden.steorra.api.world.chunk	PackedBitArray	type	PackedBitArray	class PackedBitArray
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Constructors	PackedBitArray	PackedBitArray(int size, int bitsPerEntry)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	fromWords	static PackedBitArray fromWords(int size, int bitsPerEntry, int[] words)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	size	int size()
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	bitsPerEntry	int bitsPerEntry()
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	wordCount	int wordCount()
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	get	int get(int index)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	set	void set(int index, int value)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	words	int[] words()
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	repack	PackedBitArray repack(int newBitsPerEntry)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	bitsForPaletteSize	static int bitsForPaletteSize(int paletteSize)
-com.jaiden.steorra.api.world.chunk	PackedBitArray	Methods	isSupportedBits	static boolean isSupportedBits(int bits)
 com.jaiden.steorra.api.world.chunk	ChunkSnapshot	type	ChunkSnapshot	class ChunkSnapshot
 com.jaiden.steorra.api.world.chunk	ChunkSnapshot	Constructors	ChunkSnapshot	ChunkSnapshot(int x, int z, int minY, int height, int airStateId, int[][][] blockLayers, int[][] biomes)
 com.jaiden.steorra.api.world.chunk	ChunkSnapshot	Methods	capture	static ChunkSnapshot capture(Chunk chunk)
@@ -1211,14 +1329,14 @@ com.jaiden.steorra.api.world.chunk	Chunk.BlockStateUpdate	type	Chunk.BlockStateU
 com.jaiden.steorra.api.world.chunk	Chunk.BlockStateUpdate	Constructors	BlockStateUpdate	BlockStateUpdate(int previousStateId, long revision)
 com.jaiden.steorra.api.world.chunk	Chunk.BlockStateUpdate	Methods	previousStateId	int previousStateId()
 com.jaiden.steorra.api.world.chunk	Chunk.BlockStateUpdate	Methods	revision	long revision()
-com.jaiden.steorra.api.world.generator	WorldGenerator	type	WorldGenerator	interface WorldGenerator
-com.jaiden.steorra.api.world.generator	WorldGenerator	Methods	generate	void generate(GenerationContext context, Chunk chunk)
-com.jaiden.steorra.api.world.generator	WorldGenerator	Methods	saveUnmodifiedChunks	boolean saveUnmodifiedChunks()
 com.jaiden.steorra.api.world.generator	GenerationContext	type	GenerationContext	record GenerationContext
 com.jaiden.steorra.api.world.generator	GenerationContext	Constructors	GenerationContext	GenerationContext(WorldSettings settings, BlockStateRegistry blockStates)
 com.jaiden.steorra.api.world.generator	GenerationContext	Methods	seed	long seed()
 com.jaiden.steorra.api.world.generator	GenerationContext	Methods	settings	WorldSettings settings()
 com.jaiden.steorra.api.world.generator	GenerationContext	Methods	blockStates	BlockStateRegistry blockStates()
+com.jaiden.steorra.api.world.generator	WorldGenerator	type	WorldGenerator	interface WorldGenerator
+com.jaiden.steorra.api.world.generator	WorldGenerator	Methods	generate	void generate(GenerationContext context, Chunk chunk)
+com.jaiden.steorra.api.world.generator	WorldGenerator	Methods	saveUnmodifiedChunks	boolean saveUnmodifiedChunks()
 com.jaiden.steorra.api.world.provider	WorldProvider	type	WorldProvider	interface WorldProvider extends AutoCloseable
 com.jaiden.steorra.api.world.provider	WorldProvider	Methods	loadChunk	Optional<Chunk> loadChunk(int chunkX, int chunkZ)
 com.jaiden.steorra.api.world.provider	WorldProvider	Methods	saveChunk	void saveChunk(Chunk chunk)

@@ -14,7 +14,7 @@ out=Path("public")
 parser=argparse.ArgumentParser()
 parser.add_argument('--refresh',action='store_true',help='Refresh the API index and downloads from a built SteorraBE checkout')
 parser.add_argument('--server',type=Path,default=Path('../SteorraBE'))
-parser.add_argument('--refresh-api',action='store_true',help='Update API references, events and downloads without rebuilding converter assets')
+parser.add_argument('--refresh-api',action='store_true',help='Update API references and downloads without rebuilding converter assets')
 args=parser.parse_args()
 dist=Path('dist')
 dist.mkdir(exist_ok=True)
@@ -40,8 +40,6 @@ if args.refresh or args.refresh_api:
     shutil.copyfile(root/'dist'/kit,out/'downloads'/kit)
     shutil.copyfile(f'{artifact}-plugin-api.jar',out/'downloads'/jar)
     shutil.copyfile(root/'LICENSE',out/'downloads/LICENSE.txt')
-    shutil.copyfile(root/'docs/events.md','events.md')
-    shutil.copyfile(root/'docs/phase-2-world-api.md','worlds.md')
 
 from guides import groups, guides
 icons=json.loads(Path('icons.json').read_text())
@@ -104,7 +102,7 @@ def page(key,content,desc,name=''):
 <div id="results"></div><div class="hint">↑ ↓ &nbsp; Navigate &nbsp; &nbsp; ↵ &nbsp; Open result &nbsp; &nbsp; Esc &nbsp; Close</div></dialog>
 <template id="resulticon">{ic("hash")}</template></body></html>'''
     (folder/'index.html').write_text(html,encoding='utf8')
-desc='Build Java plugins for Minecraft Bedrock servers. Create commands, handle events, and customize your world.'
+desc='Build Java plugins for Steorra 1.2.2 on Minecraft Bedrock 1.26.70. Create commands, handle events, and customize your world.'
 home=f'''<section class="hero"><div class="intro"><div class="version"><div class="badge">API v1.2</div><span></span>Java 21</div>
 <h1>Steorra Plugin <span>API</span></h1><p>{desc}</p>
 <div class="actions"><a class="btn primary" href="/quickstart/">Get started {ic("arrow-right")}</a><a href="/downloads/{kit}" class="btn" download>{ic("download")}Download kit</a></div></div>
@@ -168,7 +166,6 @@ def change_page():
         content += '</section>'
     page('changes',content,'Explore new signatures, event actions and migration examples by server version.', 'Changes')
 
-change_page()
 plugins=Path('plugins.html').read_text(encoding='utf8')
 plugins=re.sub(r'@([a-z-]+)@',lambda m:ic(m.group(1)),plugins)
 page('plugins',plugins,'Browse approved SteorraBE plugins, submit a GitHub release and track staff reviews.', 'Plugins')
@@ -203,6 +200,12 @@ for line in Path('symbols.tsv').read_text(encoding='utf8').splitlines():
         packages[pkg.split('.api.')[1]].append(name)
     else:members[name].append((category,key,sig))
 notes={
+'CommandTargets':'Resolve player names and selectors against a snapshot of initialized, connected players.',
+'CommandOverload':'One accepted sequence of named command parameters. The first matching overload wins.',
+'CommandParameter':'A required or optional argument in a command overload.',
+'CommandPosition':'Resolve coordinates relative to a position and viewing direction.',
+'TemporaryEffects':'Combine temporary effects from independent sources. The highest level for each effect wins.',
+'TemporaryEffects.Type':'An effect supported by the temporary effects API.',
 'Plugin':'Base class for the entry point named in plugin.yml.',
 'PluginContext':'Owns registrations, background work, metadata and screens for a single plugin.',
 'PluginServer':'Server operations available to a plugin through getContext().server().',
@@ -245,6 +248,17 @@ methodnotes={'worlds':'Manage persistent worlds for this plugin. See the <a href
 'onClose':'Add a cleanup action. Actions run in reverse registration order.',
 'data':'Return the plugin’s persistent key-value store.',
 'server':'Access player, world and server actions for this plugin.'}
+member_notes = {
+    ('PlayerLocation','isInWorld'): 'Checks for the same World instance. A reloaded world with the same name is a different instance.',
+    ('CommandTargets','select'): 'Returns all matches. A null selector defaults to @s. Throws IllegalArgumentException if there are no matches.',
+    ('CommandTargets','single'): 'Throws IllegalArgumentException unless exactly one player matches.',
+    ('CommandNode','of'): 'Create a command with typed overloads and an action. See the <a href="/commands/">command examples</a>.',
+    ('CommandContext','argument'): 'Returns the parsed value or null if the named argument is absent.',
+    ('TemporaryEffects','replace'): 'Replace one source with levels from 1 to 4. An empty map removes that source.',
+    ('TemporaryEffects','clear'): 'Removes every source. Use replace with an empty map to remove only your own effects.',
+    ('TemporaryEffects','level'): 'Returns the highest active level, or zero if the effect is absent.',
+    ('PluginServer','resolveOfflineDeath'): 'Use the original disconnected session and feet coordinates. See <a href="/changes/#v1.2.2">offline death handling</a>.',
+}
 def linktypes(text,own):
     return re.sub(r'\b[A-Z][\w]*(?:\.[A-Z]\w*)*\b',lambda m: f'<a href="/reference/{m[0]}/">{m[0]}</a>' if m[0] in types and m[0]!=own else m[0],esc(text))
 index='<input class="filter" type="search" aria-label="Filter types" placeholder="Filter by class or package"><p hidden id="empty">No matching types.</p>'
@@ -259,7 +273,7 @@ for name,(pkg,decl) in types.items():
     section=pkg.split('.api.')[1]
     target='reference/'+name
     search.append([name,section,url(target),pkg+' '+notes.get(name,'')])
-    guide={'event':'events','item':'items','world':'players','block':'items','command':'commands','scheduler':'tasks','nbt':'data','plugin':'lifecycle'}.get(section.split('.')[0],'structure')
+    guide={'event':'events','player':'players','item':'items','world':'players','block':'items','command':'commands','scheduler':'tasks','nbt':'data','plugin':'lifecycle'}.get(section.split('.')[0],'structure')
     if name.startswith(('WorldService','WorldLifecycleEvent')): guide='worlds'
     guide={'PluginScreen':'screens','PluginData':'data','PluginEntity':'entities','CustomBlock':'items','CustomInventory':'screens'}.get(name.split('.')[0],guide)
     content=f'<div class="ref sign">{linktypes(decl,name)}</div>'+snippet('java','import '+pkg+'.'+name+';','Import')+mini(url(guide),'Guide · '+titles[guide])
@@ -275,6 +289,7 @@ for name,(pkg,decl) in types.items():
             if group!='Constructors' and counts[key]==1:search.append([title,group[:-1],url(target)+'#'+anchor,sig])
             text=linktypes(sig,name)
             note=methodnotes.get(key) if name=='PluginContext' else None
+            note=member_notes.get((name,key),note)
             if name=='WorldService':
                 note='See <a href="/worlds/">persistent worlds</a> for ownership, thread rules and examples.'
             if (name,key)==('WorldManager','tickMaintenance'):
@@ -286,6 +301,7 @@ for name,(pkg,decl) in types.items():
             content+=f'<div class="ref" id="{anchor}"><a class="anchor" aria-label="Link to {key}" href="#{anchor}">{ic("link")}</a>{text}'+(f'<p>{note}</p>' if note else '')+'</div>'
     content+=f'<div class="pager">{mini("/reference/#"+section,"Back to "+section)}</div>'
     page(target,content,esc(notes.get(name,pkg)),name)
+change_page()
 (out/'assets/search.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 print(len(types),'types,',len(search),'search records')
 

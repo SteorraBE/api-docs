@@ -10,8 +10,9 @@ The API classes below are available in `com.jaiden.steorra.api.event`. **Reserve
 | --- | --- |
 | `PlayerJoinEvent` | Active, after player initialization |
 | `PlayerQuitEvent` | Active before removal and save. Check `serverStopping()` before applying disconnect penalties. If the penalty kills the player, `dropInventory()` requests death loot before removal. |
-| `PlayerPvPDamageEvent` | Cancellable before player melee, arrows, Thorns reflection or hostile splashes. `projectile()` includes arrows and potions. `potion()` identifies the splash variant and returns null for other attacks. Cancel timed splashes explicitly because their direct damage is already zero. |
-| `PlayerPvPHitEvent` | Notification after PvP damage is applied and before a possible death event. Cancelled hits and timed splash applications do not fire it. `projectile()` includes arrows and instant Harming. |
+| `ItemConsumedEvent` | Fires after the player eats food or drinks a potion. `item()` contains one consumed item. Cancellation cannot restore it. |
+| `PlayerPvPDamageEvent` | Cancellable before player melee, arrows, Thorns reflection or hostile splashes. `projectile()` includes arrows and potions. `potion()` identifies the splash variant and returns null for other attacks. Use `reflected()` to distinguish Thorns damage. Cancel timed splashes explicitly because their direct damage is already zero. |
+| `PlayerPvPHitEvent` | Notification after PvP damage is applied and before a possible death event. Cancelled hits and timed splash applications do not fire it. `projectile()` includes arrows and instant Harming. Use `arrow()` to identify arrows. |
 | `PlayerLoginEvent` | Active after authentication. Call `deny(message)` to reject the login with a client message. |
 | `PlayerChatEvent` | Active, cancellable and message can be changed, before ordinary chat broadcast |
 | `PlayerCommandEvent` | Active, cancellable and command can be changed, before command dispatch |
@@ -25,7 +26,7 @@ The API classes below are available in `com.jaiden.steorra.api.event`. **Reserve
 | `PlayerItemDropEvent` | Active, cancellable, for validated inventory transaction drops |
 | `PlayerItemPickupEvent` | Active, cancellable, before a nearby world drop enters player inventory |
 | `PlayerArmorChangeEvent` | Active, cancellable, for validated inventory transactions changing armor slots |
-| `PlayerWorldChangeEvent` | Cancellable before travel preparation for world commands, plugins and portals. A request does not guarantee arrival. |
+| `PlayerWorldChangeEvent` | Cancellable before travel preparation for world commands, plugins and portals. Check `netherPortal()` to identify Nether portal travel. A request does not guarantee arrival. |
 | `WorldLifecycleEvent` | Reports a completed plugin world operation. Read `world()` and `action()` for LOAD, SAVE or UNLOAD. Cancellation cannot undo it. |
 
 Movement cancellation corrects the player's position; other actions in the same Bedrock input packet may already have been processed. `PlayerDamageEvent.cause()` is currently a text cause. `PlayerTeleportEvent` does not cover the respawn relocation, which has its own notification.
@@ -59,7 +60,7 @@ The existing `PlayerBlockBreakEvent`, `PlayerBlockPlaceEvent`, and `PlayerBlockI
 | Event | Status and current firing point |
 | --- | --- |
 | `EntitySpawnEvent` | Active, cancellable, before a mob is added |
-| `EntityDamageEvent` | Active, cancellable, before a mob loses health |
+| `EntityDamageEvent` | Cancellable before a mob loses health. `attackerId()` returns a UUID when available and null otherwise. |
 | `EntityDeathEvent` | Active, after lethal mob damage |
 | `EntityDespawnEvent` | Active, after mob removal |
 | `EntityTargetEvent` | Active, cancellable, when a zombie selects a new player target |
@@ -88,6 +89,6 @@ Mob spawners now run while a player is within 16 blocks. They try up to four spa
 | `InventoryMoveItemEvent` | Active, cancellable, for transfers between player inventory slots in a validated transaction |
 | `HopperTransferEvent` | Cancellable before a hopper push, pull or loose item pickup. Use `action()`, `world()`, `source()`, `destination()` and `item()` to check both ends of a transfer. For `PICKUP`, the source is the block above the hopper. |
 | `ItemCraftEvent` | Active, cancellable, for validated crafting output transactions |
-| `ItemConsumeEvent` | Active, cancellable, before food consumption |
+| `ItemConsumeEvent` | Cancellable before eating food or drinking a potion. Use `ItemConsumedEvent` to observe success. |
 
 `InventoryTransactionEvent.before()` and `after()` describe the player's active inventory; they do not include chest contents or armor slots. The more specific inventory events run after transaction validation and before commit. `InventoryPickupEvent` and `PlayerItemPickupEvent` describe the same pickup at different API levels. `InventoryMoveItemEvent` currently covers direct player slot transfers, not container automation or every possible transaction shape.

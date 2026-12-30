@@ -25,11 +25,11 @@
 <h2 id="rename-a-plugin">Rename a plugin</h2>
 <p>Change the package declaration, class name, constructor and <code>super("MyPlugin")</code> together. Update <code>name</code> and <code>main</code> in the descriptor. Choose a simple name containing letters, numbers, underscores or hyphens. The plugin name also determines its data folder.</p>
 <h2 id="use-an-existing-project">Use an existing project</h2>
-<p>For an IntelliJ project without Maven, <a href="/downloads/steorra-api-1.2.jar">download the compile JAR</a> and add it as a provided library. In a Maven project, use the kit's <code>repo/</code> and copy its repository declaration into your POM.</p>
+<p>For an IntelliJ project without Maven, <a href="/downloads/steorra-api-1.2.jar">download the compile JAR</a> and add it as a provided library. In a Maven project, use the kit's <code>repo/</code> and copy its repository declaration into your POM. The Maven version identifies the kit build (<code>1.2.2</code>). The descriptor identifies the API version (<code>1.2</code>).</p>
 <div class="snippet"><div class="codebar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m5 12-3 3 3 3" /> <path d="m9 18 3-3-3-3" /></svg>pom.xml<button class="copy" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span>Copy</span></button></div><pre><code><span class="nt">&lt;dependency&gt;</span>
 <span class="w">    </span><span class="nt">&lt;groupId&gt;</span>com.jaiden.steorra<span class="nt">&lt;/groupId&gt;</span>
 <span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>steorra-api<span class="nt">&lt;/artifactId&gt;</span>
-<span class="w">    </span><span class="nt">&lt;version&gt;</span>1.2<span class="nt">&lt;/version&gt;</span>
+<span class="w">    </span><span class="nt">&lt;version&gt;</span>1.2.2<span class="nt">&lt;/version&gt;</span>
 <span class="w">    </span><span class="nt">&lt;scope&gt;</span>provided<span class="nt">&lt;/scope&gt;</span>
 <span class="nt">&lt;/dependency&gt;</span></code></pre></div>
 <h2 id="runtime-files">Runtime files</h2>

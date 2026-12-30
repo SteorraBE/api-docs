@@ -12,7 +12,15 @@ groups=[
  ('Resources',[('reference','API reference','book-open'),('examples','Examples','code-xml'),('migration','Migration to 1.2','layers')])]
 guides={
 'worlds':('Create, reopen and unload worlds with API 1.2.',Path('worlds.md').read_text(encoding='utf8').split('\n',1)[1]),
-'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''Use API 1.2 with [Steorra v1.2.0](https://github.com/SteorraBE/SteorraBE/releases/tag/v1.2.0). For v0.1.19 use the [API 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) or [1.1 JAR](/downloads/steorra-api-1.1.jar).
+'quickstart':('Start with the Java 21 kit and run your first command on a local Steorra server.', '''Use the [Steorra v1.2.2](https://github.com/SteorraBE/SteorraBE/releases/tag/v1.2.2) kit for Bedrock 1.26.70 (protocol 2259). Keep `api-version` at `1.2` in `plugin.yml`. The [v1.2.2 additions](/changes/#v1.2.2) require the matching server release. For v0.1.19 use the [API 1.1 kit](/downloads/Steorra-API-1.1-Plugin-Kit.zip) or [1.1 JAR](/downloads/steorra-api-1.1.jar).
+
+If your plugin supports an older server, compile against the oldest version you support.
+
+| Server | Plugin kit | API additions |
+| --- | --- | --- |
+| [v1.2.2 (latest)](/changes/#v1.2.2) | [v1.2.2 kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) | Typed commands, temporary effects and consumption notifications |
+| [v1.2.1](/changes/#v1.2.1) | [v1.2.1 kit](https://github.com/SteorraBE/SteorraBE/releases/download/v1.2.1/Steorra-API-1.2-Plugin-Kit.zip) | Player interactions with entities |
+| [v1.2.0](/changes/#v1.2.0) | [v1.2.0 kit](https://github.com/SteorraBE/SteorraBE/releases/download/v1.2.0/Steorra-API-1.2-Plugin-Kit.zip) | Persistent plugin worlds |
 
 ## 1. Open the starter
 [Download the plugin kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) and extract it. Open the folder containing `pom.xml` in IntelliJ IDEA. Set the project SDK and Maven runner to JDK 21, then reload the Maven project.
@@ -32,7 +40,7 @@ Run this in the folder that contains `pom.xml`.
 mvn package
 ```
 
-Copy `target/my-plugin-1.0.0.jar` into the server's `plugins/` folder. Start a Phase 8 server or restart one that is already running. Look for `Loaded plugin: MyPlugin` in the console.
+Copy `target/my-plugin-1.0.0.jar` into the server's `plugins/` folder. Start or restart Steorra. Look for `Loaded plugin: MyPlugin` in the console.
 
 ## 4. Try the command
 Enter `hello` in the console to see the API version. Join with a Bedrock client and run `/hello` to open the greeting menu. After selecting a greeting, the plugin stores your choice by UUID.
@@ -57,13 +65,13 @@ Maven compiles your Java classes and puts resources at the root of the JAR. Keep
 Change the package declaration, class name, constructor and `super("MyPlugin")` together. Update `name` and `main` in the descriptor. Choose a simple name containing letters, numbers, underscores or hyphens. The plugin name also determines its data folder.
 
 ## Use an existing project
-For an IntelliJ project without Maven, [download the compile JAR](/downloads/steorra-api-1.2.jar) and add it as a provided library. In a Maven project, use the kit's `repo/` and copy its repository declaration into your POM.
+For an IntelliJ project without Maven, [download the compile JAR](/downloads/steorra-api-1.2.jar) and add it as a provided library. In a Maven project, use the kit's `repo/` and copy its repository declaration into your POM. The Maven version identifies the kit build (`1.2.2`). The descriptor identifies the API version (`1.2`).
 
 ```xml
 <dependency>
     <groupId>com.jaiden.steorra</groupId>
     <artifactId>steorra-api</artifactId>
-    <version>1.2</version>
+    <version>1.2.2</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -112,6 +120,29 @@ Players enter `/online`. Console users enter `online`. Use a unique command labe
 ## Handle input
 [CommandContext](/reference/CommandContext/) supplies `getArgs()` and `getSender()`. Arguments exclude the command name. Check array length before indexing. Override `getUsage()` if the command accepts arguments.
 
+## Typed arguments and selectors
+
+For Steorra 1.2.2, import `CommandNode`, `CommandOverload`, `CommandParameter` and `CommandTargets` from `com.jaiden.steorra.api.command`. Add this inside `onEnable()`. Run `/whois @s` in game or `whois Alice` in the console.
+
+```java
+var target = CommandParameter.required("target", CommandParameter.Type.PLAYER);
+getContext().permission("example.whois", true);
+getContext().command(CommandNode.of("whois", "Show a player's name", "example.whois",
+    java.util.List.of(new CommandOverload(target)), context -> {
+        var sender = context.getSender();
+        try {
+            var player = CommandTargets.online(sender).single(context.argument("target"));
+            sender.sendMessage(player.username());
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage(error.getMessage());
+        }
+    }));
+```
+
+A `PLAYER` parameter captures the argument. [CommandTargets](/reference/CommandTargets/) resolves it against connected, initialized players. Use `select()` for multiple matches. The `@s` selector needs a player sender.
+
+Put required arguments before optional ones and give each a unique name. A `TEXT` argument takes all remaining words and must come last. A `POSITION` takes three coordinates. Resolve it with [CommandContext](/reference/CommandContext/).`position()` using the sender's origin, yaw and pitch.
+
 ## Player-only commands
 A console [CommandSender](/reference/CommandSender/) has a null `playerId()`. Check that ID before looking up an online player. A player may leave before an asynchronous action completes. See the [welcome menu](/examples/) for both paths.'''),
 'events':('React to server activity and decide which player actions should proceed.', '''## Register a listener
@@ -137,6 +168,19 @@ api.listen(PlayerChatEvent.class, event -> {
 | [PlayerBlockBreakEvent](/reference/PlayerBlockBreakEvent/) can prevent a break. | [BlockBreakCompleteEvent](/reference/BlockBreakCompleteEvent/) describes the removed block. |
 
 Cancellation has no effect on completion notifications. [Browse all event classes](/reference/#event).
+
+## Consumption and combat in 1.2.2
+
+Cancel [ItemConsumeEvent](/reference/ItemConsumeEvent/) to prevent consumption. Listen to [ItemConsumedEvent](/reference/ItemConsumedEvent/) to count successful uses. This example runs after the inventory change. Import `com.jaiden.steorra.api.event.ItemConsumedEvent`.
+
+```java
+getContext().listen(ItemConsumedEvent.class, event -> {
+    var player = event.player();
+    System.out.println(player.username() + " consumed material " + event.item().materialIndex());
+});
+```
+
+[PlayerPvPDamageEvent](/reference/PlayerPvPDamageEvent/) exposes `reflected()` for Thorns damage before a hit. After a hit, use [PlayerPvPHitEvent](/reference/PlayerPvPHitEvent/).`arrow()` to separate arrows from instant Harming potions. For damage to a mob, [EntityDamageEvent](/reference/EntityDamageEvent/).`attackerId()` can be null.
 
 ## World lifecycle in 1.2
 [WorldLifecycleEvent](/reference/WorldLifecycleEvent/) reports successful service operations. Read `action()` for `LOAD`, `SAVE` or `UNLOAD`. Use [PlayerWorldChangeEvent](/reference/PlayerWorldChangeEvent/) to cancel a travel request before preparation. [See the listener example](/changes/#v1.2.0-worldlifecycleevent).
@@ -229,6 +273,17 @@ api.listen(PlayerJoinEvent.class, event -> {
 ```
 
 A [Sidebar](/reference/Sidebar/) has a nonblank title and up to 15 lines. Call `clearSidebar(player.uniqueId())` when it's no longer needed.
+
+## Temporary effects in 1.2.2
+
+Use a distinct source key for each feature. With an online `player` and `com.jaiden.steorra.api.player.TemporaryEffects` imported, grant Speed II while a player is inside a course.
+
+```java
+player.temporaryEffects().replace("myplugin:course",
+    java.util.Map.of(TemporaryEffects.Type.SPEED, 2));
+```
+
+When the player leaves, call `player.temporaryEffects().replace("myplugin:course", java.util.Map.of())`. Also remove the source on plugin shutdown. [TemporaryEffects](/reference/TemporaryEffects/) accepts levels 1 through 4 and uses the highest active level for each type. Calling `clear()` removes every source, including those owned by other plugins.
 
 ## Change worlds
 Look up the destination with `api.server().world("arena")` just before the transfer. Handle an empty result if the world is unavailable. The server manages the lifetime of each [World](/reference/World/). Leave it open when your plugin finishes using it.
@@ -332,7 +387,7 @@ api.server().sendMessage(player.uniqueId(), message);
 ## Durability
 Metadata flushes on autosave, backup and disable. Call `flush()` when you must persist a change sooner. It performs file I/O. For larger datasets use `api.dataFolder()` with a storage format suited to the data. The file is `plugins/<name>/metadata.properties`.'''),
 'migration':('Move a plugin from API 1.0 or 1.1 to the API 1.2.', '''## Check compatibility
-Steorra 1.2.0 accepts `1.0`, `1.1` and `1.2`. Steorra 0.1.19 rejects a 1.2 descriptor. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
+Steorra 1.2.2 accepts `1.0`, `1.1` and `1.2`. Steorra 0.1.19 rejects a 1.2 descriptor. Omitting `api-version` selects `1.0`. Unsupported versions fail before the plugin class is initialized. A plugin's own `version` is independent of the API version.
 
 ## Upgrade a project
 1. Compile against [the 1.2 kit](/downloads/Steorra-API-1.2-Plugin-Kit.zip) with Java 21.
